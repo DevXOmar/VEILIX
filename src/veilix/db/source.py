@@ -183,7 +183,21 @@ class SourceSnapshot:
                     checks=len(inspector.get_check_constraints(name, schema=ns)),
                 )
             )
-        return Schema(source=config.id, namespace=ns, tables=tuple(tables))
+        if config.dialect == "sqlite":
+            revision = str(
+                self.connection.exec_driver_sql("PRAGMA main.schema_version").scalar_one()
+            )
+        else:
+            # OIDs change when a relation or named constraint is dropped and recreated.
+            rows = self.connection.exec_driver_sql(
+                "SELECT c.relname, c.oid, COALESCE(array_agg(k.oid ORDER BY k.oid), '{}') "
+                "FROM pg_namespace n JOIN pg_class c ON n.oid=c.relnamespace "
+                "LEFT JOIN pg_constraint k ON k.conrelid=c.oid WHERE n.nspname=%s "
+                "GROUP BY c.relname, c.oid ORDER BY c.relname",
+                (ns,),
+            )
+            revision = canonical([list(row) for row in rows if row[0] in names])
+        return Schema(source=config.id, namespace=ns, tables=tuple(tables), ddl_epoch=revision)
 
     def sample(self, table: Table, limit: int = 64) -> dict[str, list[Scalar]]:
         if not 1 <= limit <= 256:
@@ -225,6 +239,29 @@ class SourceSnapshot:
             yield
         finally:
             raw.set_progress_handler(None, 0)
+
+    @contextmanager
+    def restricted_statements(self, tables: set[str]) -> Generator[None]:
+        if self.source.config.dialect != "sqlite":
+            yield
+            return
+        raw = self.connection.connection.driver_connection
+        assert isinstance(raw, sqlite3.Connection)
+
+        def authorize(action, first, second, database, _origin):
+            if action == sqlite3.SQLITE_SELECT:
+                return sqlite3.SQLITE_OK
+            if action == sqlite3.SQLITE_READ and database == "main" and first in tables:
+                return sqlite3.SQLITE_OK
+            if action == sqlite3.SQLITE_FUNCTION and second in {"count", "abs"}:
+                return sqlite3.SQLITE_OK
+            return sqlite3.SQLITE_DENY
+
+        raw.set_authorizer(authorize)
+        try:
+            yield
+        finally:
+            raw.set_authorizer(None)
 
     def execute(
         self, approved_sql: str, parameters: Sequence[Scalar], max_rows: int, max_bytes: int

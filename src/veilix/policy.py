@@ -52,7 +52,17 @@ def decide(policy: Policy, principal: Principal, source: str, entry: Classificat
         return Permission(action=Action.DENY, computation=())
     if role == Role.SUPPORT and entry.table not in {"customers", "accounts", "transactions"}:
         return Permission(action=Action.DENY, computation=())
+    matches = [
+        rule
+        for rule in policy.overrides
+        if rule.role == role
+        and rule.source in {"*", source}
+        and rule.table in {"*", entry.table}
+        and rule.column in {"*", entry.column}
+    ]
     if Tag.UNKNOWN in tags:
+        if any(rule.action == Action.DENY for rule in matches):
+            return Permission(action=Action.DENY, computation=())
         return Permission(action=Action.REDACT, computation=(Operation.PROJECT,))
     restricted = {
         Kind.AADHAAR,
@@ -85,17 +95,16 @@ def decide(policy: Policy, principal: Principal, source: str, entry: Classificat
     else:
         action = Action.ALLOW
     if tags == (Tag.PUBLIC,):
-        operations += (Operation.FILTER, Operation.SORT, Operation.GROUP, Operation.DISTINCT)
+        operations += (
+            Operation.FILTER,
+            Operation.SORT,
+            Operation.GROUP,
+            Operation.DISTINCT,
+            Operation.AGGREGATE,
+            Operation.TRANSFORM,
+        )
     if kind in {Kind.PERSON_KEY, Kind.STRUCTURAL}:
         operations += (Operation.JOIN,)
-    matches = [
-        rule
-        for rule in policy.overrides
-        if rule.role == role
-        and rule.source in {"*", source}
-        and rule.table in {"*", entry.table}
-        and rule.column in {"*", entry.column}
-    ]
     # Stable order preserves deterministic precedence for equally specific rules.
     for rule in sorted(
         matches, key=lambda item: (item.source, item.table, item.column).count("*"), reverse=True

@@ -24,3 +24,12 @@ Next phase: query and release guards, audit and authenticated interfaces.
 - Generated and read a nine-table SQLite fixture with 100,000 transactions. This is a functional fixture. BankBench's larger entity counts and held-out benchmark are Phase 5 work.
 
 Next phase: relationship evidence, expanded SQL lineage and security regressions.
+
+## Phase 4 — Relationship evidence and SQL lineage
+
+- Inferred `transactions.payer_name` and `support_tickets.requester` from keyed overlap and FK row correspondence. A permuted-name test retained full value overlap but correctly failed propagation without row agreement.
+- SQLGlot scope and independent output lineage checks now cover approved wildcard, nested, UNION ALL and aggregation forms. Computation policy remains independent of masking. Added SQLite statement authorization and stricter schema drift checks.
+- Both engines passed 29 tests, including Hypothesis, the exact worked example, denied indirect dependencies, concurrent audit writes, tamper detection, drift and release-shape failure. The live Streamlit, CLI and 82-assertion Newman smoke passed again, with unchanged canonical source data.
+- SQL intentionally rejects recursive CTEs, joins on derived relations, arbitrary functions and unverified set operations.
+
+Next phase: verify upstream dataset provenance and build BankBench releases.

@@ -22,6 +22,7 @@ class OutputColumn(Model):
     column: str
     tags: tuple[str, ...]
     action: Action
+    lineage: tuple[tuple[str, str], ...]
 
 
 class QueryResult(Model):
@@ -56,13 +57,47 @@ class Service:
             raise Error("source_denied", 403)
         return self.sources[source]
 
+    @staticmethod
+    def preserve_review(observed, reviewed):
+        if reviewed is None:
+            return observed
+        tags = tuple(sorted((set(observed.tags) | set(reviewed.tags)) - {Tag.PUBLIC}))
+        decisions = tuple(item for item in reviewed.evidence if item.rule.startswith("review:"))
+        return observed.model_copy(
+            update={
+                "tags": tags,
+                "kind": Kind.FREE_TEXT,
+                "review": True,
+                "evidence": (*observed.evidence, *decisions),
+            }
+        )
+
     def discover(self, source_id: str, principal: Principal, request_id: str) -> Catalogue:
         self.require(principal, "catalogue:manage")
         source = self.source(source_id, principal)
         with source.snapshot() as snapshot:
-            catalogue = profile(snapshot)
+            catalogue = profile(snapshot, relationship_key=self.overlap_key)
         with self.control.connection() as conn:
             conn.execute("BEGIN IMMEDIATE")
+            previous = conn.execute(
+                "SELECT document FROM catalogues WHERE source=? ORDER BY version DESC LIMIT 1",
+                (source_id,),
+            ).fetchone()
+            if previous:
+                prior = Catalogue.model_validate_json(previous[0])
+                reviews = {
+                    (entry.table, entry.column): entry
+                    for entry in prior.columns
+                    if any(evidence.rule.startswith("review:") for evidence in entry.evidence)
+                }
+                catalogue = catalogue.model_copy(
+                    update={
+                        "columns": tuple(
+                            reviews.get((entry.table, entry.column), entry)
+                            for entry in catalogue.columns
+                        ),
+                    }
+                )
             saved = self.control.save_catalogue(catalogue, conn)
             self.ledger.append(
                 Event(
@@ -267,16 +302,18 @@ class Service:
                     self.settings.max_rows,
                 ).compile(sql)
                 if operation == "run":
-                    names, raw_rows = snapshot.execute(
-                        plan.sql,
-                        plan.parameters,
-                        self.settings.max_rows,
-                        self.settings.max_bytes,
-                    )
+                    allowed = {table.name for table in schema.tables}
+                    with snapshot.restricted_statements(allowed):
+                        names, raw_rows = snapshot.execute(
+                            plan.sql,
+                            plan.parameters,
+                            self.settings.max_rows,
+                            self.settings.max_bytes,
+                        )
                     rows = self.release(plan, names, raw_rows, principal)
         except Error as error:
             failure = error
-        except (ValueError, TypeError, RecursionError):
+        except (ValueError, TypeError, RecursionError, UnicodeError):
             failure = Error("query_rejected", 422)
         latency = round((monotonic() - start) * 1000, 3)
         try:
@@ -325,6 +362,7 @@ class Service:
                     column=out.reference.column,
                     tags=out.classification.tags,
                     action=out.permission.action,
+                    lineage=out.dependencies,
                 )
                 for out in plan.outputs
             ),

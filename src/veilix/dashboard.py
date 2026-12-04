@@ -10,10 +10,9 @@ import streamlit as st
 from veilix.client import csv_export, request
 from veilix.domain import Error
 
-DEMO_SQL = """SELECT c.full_name AS client, a.balance
-FROM customers c
-JOIN accounts a ON a.customer_id = c.id
-WHERE a.id = 1;"""
+DEMO_SQL = """SELECT t.payer_name AS client, a.balance
+FROM transactions t
+JOIN accounts a ON t.account_id = a.id;"""
 
 PAGES = (
     "Overview",
@@ -219,15 +218,39 @@ def graph(source: str, _identity: dict) -> None:
     if not graph_data:
         st.info("This source has no visible relationships.")
         return
+    focus = st.selectbox("Focus column", ["All columns", *sorted(graph_data)])
+    selected = [
+        edge
+        for edge in data["edges"]
+        if focus == "All columns" or focus in {edge["from"], edge["to"]}
+    ]
+    if focus != "All columns":
+        nodes = {focus, *(edge[side] for edge in selected for side in ("from", "to"))}
+        graph_data = graph_data.subgraph(nodes)
     positions = nx.spring_layout(graph_data, seed=14)
     figure = go.Figure()
-    xs, ys = [], []
-    for start, end in graph_data.edges:
-        xs.extend([positions[start][0], positions[end][0], None])
-        ys.extend([positions[start][1], positions[end][1], None])
-    figure.add_trace(
-        go.Scatter(x=xs, y=ys, mode="lines", line={"color": "#50728a"}, hoverinfo="skip")
-    )
+    for is_copy, label, color in (
+        (False, "Foreign keys", "#50728a"),
+        (True, "Sensitivity evidence", "#66d7c4"),
+    ):
+        xs, ys = [], []
+        for edge in selected:
+            if (edge["kind"] != "foreign_key") != is_copy:
+                continue
+            start, end = edge["from"], edge["to"]
+            xs.extend([positions[start][0], positions[end][0], None])
+            ys.extend([positions[start][1], positions[end][1], None])
+        if xs:
+            figure.add_trace(
+                go.Scatter(
+                    x=xs,
+                    y=ys,
+                    mode="lines",
+                    line={"color": color, "width": 2},
+                    name=label,
+                    hoverinfo="skip",
+                )
+            )
     figure.add_trace(
         go.Scatter(
             x=[position[0] for position in positions.values()],
@@ -237,17 +260,18 @@ def graph(source: str, _identity: dict) -> None:
             textposition="top center",
             marker={"size": 13, "color": "#66d7c4"},
             hoverinfo="text",
+            showlegend=False,
         )
     )
     figure.update_layout(
         height=430,
-        showlegend=False,
+        showlegend=True,
         margin=dict(t=20, b=15, l=15, r=15),
         xaxis={"visible": False},
         yaxis={"visible": False},
     )
     st.plotly_chart(figure, width="stretch")
-    st.dataframe(pd.DataFrame(data["edges"]), hide_index=True)
+    st.dataframe(pd.DataFrame(selected), hide_index=True)
 
 
 def policy(source: str, identity: dict) -> None:

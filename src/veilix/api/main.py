@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import Field, SecretStr
+from starlette.concurrency import run_in_threadpool
 
 from veilix.api.service import QueryResult, Service
 from veilix.audit import Checkpoint, Event
@@ -78,12 +79,25 @@ Runtime = Annotated[Service, Depends(service)]
 
 
 def session(
+    request: Request,
     runtime: Runtime,
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
 ) -> tuple[Principal, str]:
     if credentials is None:
         raise Error("authentication_required", 401)
-    return runtime.auth.resolve(credentials.credentials)
+    try:
+        return runtime.auth.resolve(credentials.credentials)
+    except Error as error:
+        if error.status == 401:
+            runtime.ledger.append(
+                Event(
+                    request_id=request.state.id,
+                    operation="authentication",
+                    decision="DENY",
+                    reason=error.code,
+                )
+            )
+        raise
 
 
 Session = Annotated[tuple[Principal, str], Depends(session)]
@@ -136,6 +150,32 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, _exception: RequestValidationError) -> Response:
+        runtime = request.app.state.service
+        path = request.url.path
+        if runtime is not None and path in {
+            "/v1/query/run",
+            "/v1/query/validate",
+            "/v1/query/explain",
+        }:
+            credentials = await bearer(request)
+            if credentials is not None:
+                try:
+                    principal, _ = await run_in_threadpool(
+                        runtime.auth.resolve, credentials.credentials
+                    )
+                    await run_in_threadpool(
+                        runtime.ledger.append,
+                        Event(
+                            request_id=request.state.id,
+                            operation=path.rsplit("/", 1)[1],
+                            decision="DENY",
+                            reason="invalid_request",
+                            principal=principal.id,
+                            role=principal.role,
+                        ),
+                    )
+                except Error as error:
+                    return format_error(request, error.code, error.status)
         return format_error(request, "invalid_request", 422)
 
     @app.get("/v1/health")
@@ -260,6 +300,32 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def graph(source_id: str, runtime: Runtime, principal: Identity) -> dict:
         with runtime.source(source_id, principal).snapshot() as snapshot:
             observed = snapshot.schema()
+        active = runtime.control.catalogue(source_id)
+        if (
+            active is not None
+            and active.schema_version == observed.version
+            and active.relationships
+        ):
+            return {
+                "nodes": sorted(
+                    {
+                        ".".join(node[-2:])
+                        for edge in active.relationships
+                        for node in (edge.origin, edge.target)
+                    }
+                ),
+                "edges": [
+                    {
+                        "from": ".".join(edge.origin[-2:]),
+                        "to": ".".join(edge.target[-2:]),
+                        "kind": edge.kind,
+                        "support": edge.support,
+                        "containment": edge.containment,
+                        "matched_rows": edge.matched_rows,
+                    }
+                    for edge in active.relationships
+                ],
+            }
         return {
             "nodes": [table.name for table in observed.tables],
             "edges": [

@@ -29,6 +29,7 @@ class Schema(Model):
     source: str
     namespace: str
     tables: tuple[Table, ...]
+    ddl_epoch: str = ""
 
     @property
     def version(self) -> str:

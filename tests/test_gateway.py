@@ -161,3 +161,78 @@ def test_audit_failure_and_policy_state(gateway, monkeypatch: pytest.MonkeyPatch
     assert result.status_code == 503
     assert "Anaya" not in result.text
     assert result.json()["error"]["code"] == "audit_unavailable"
+
+
+def test_expanded_sql_and_worked_example(gateway) -> None:
+    client, tokens, _runtime = gateway
+    sql = (
+        "SELECT t.payer_name AS client, a.balance FROM transactions t "
+        "JOIN accounts a ON t.account_id = a.id"
+    )
+
+    def run(statement: str, role: Role = Role.SUPPORT):
+        response = client.post(
+            "/v1/query/run",
+            json={"source": "bank", "sql": statement},
+            headers=tokens[role],
+        )
+        assert response.status_code == 200, response.json()
+        return response.json()
+
+    worked = run(sql)
+    assert worked["rows"] == [["A***", "REDACTED"]]
+    assert worked["columns"][0]["lineage"] == [["transactions", "payer_name"]]
+    assert ["Anaya", 42500] in run(sql, Role.AUDITOR)["rows"]
+    assert any(
+        row[0].startswith("v1_") and row[1] == 42500 for row in run(sql, Role.ANALYST)["rows"]
+    )
+    assert run(sql, Role.DBA)["rows"] == [["REDACTED", "REDACTED"]] * 8
+    assert run(
+        "WITH selected AS (SELECT balance AS amount FROM accounts) SELECT amount FROM selected"
+    )["rows"] == [["REDACTED"]]
+    assert run("SELECT x.amount FROM (SELECT balance AS amount FROM accounts) x")["rows"] == [
+        ["REDACTED"]
+    ]
+    assert run("SELECT a.* FROM accounts a")["rows"][0][0] == 1
+    result = run(
+        "SELECT channel, COUNT(id) AS total FROM transactions "
+        "GROUP BY channel HAVING COUNT(id) >= 5",
+        Role.AUDITOR,
+    )
+    assert result["rows"] == [["UPI", 8]]
+    assert run("SELECT COUNT(id) AS n FROM transactions")["rows"] == []
+    assert run("SELECT id FROM accounts UNION ALL SELECT id FROM accounts")["rows"] == [[1], [1]]
+    assert run("SELECT ABS(id) AS absolute_id FROM accounts ORDER BY id DESC", Role.AUDITOR)[
+        "rows"
+    ][0] == [8]
+
+
+def test_drift_and_malformed_release(gateway, monkeypatch: pytest.MonkeyPatch) -> None:
+    client, tokens, runtime = gateway
+    payload = {"source": "bank", "sql": PRESENTATION}
+    original = SourceSnapshot.execute
+
+    def wrong_shape(self, *args, **kwargs):
+        _columns, rows = original(self, *args, **kwargs)
+        return ("wrong", "balance"), rows
+
+    monkeypatch.setattr(SourceSnapshot, "execute", wrong_shape)
+    response = client.post("/v1/query/run", json=payload, headers=tokens[Role.AUDITOR])
+    assert response.json()["error"]["code"] == "result_shape_mismatch"
+    assert "Anaya" not in response.text
+    monkeypatch.setattr(SourceSnapshot, "execute", original)
+    config = runtime.sources["bank"].config
+    if config.dialect == "sqlite":
+        import sqlite3
+
+        with sqlite3.connect(config.location.get_secret_value()) as conn:
+            conn.execute("ALTER TABLE accounts ADD COLUMN introduced TEXT")
+    else:
+        owner = create_engine(os.environ["VEILIX_TEST_PG"])
+        with owner.begin() as conn:
+            conn.exec_driver_sql("ALTER TABLE phase3_test.accounts ADD COLUMN introduced TEXT")
+        owner.dispose()
+
+    response = client.post("/v1/query/run", json=payload, headers=tokens[Role.AUDITOR])
+    assert response.status_code == 409
+    assert response.json()["error"]["code"] == "schema_drift"

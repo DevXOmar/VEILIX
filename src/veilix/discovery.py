@@ -101,6 +101,16 @@ class Evidence(Model):
     total: int
 
 
+class Relationship(Model):
+    origin: tuple[str, str, str, str]
+    target: tuple[str, str, str, str]
+    kind: str
+    support: int = 0
+    containment: float | None = None
+    matched_rows: int = 0
+    comparable_rows: int = 0
+
+
 class Classification(Model):
     table: str
     column: str
@@ -112,6 +122,7 @@ class Classification(Model):
     distinct: int
     nulls: int
     review: bool = False
+    provenance: tuple[str, ...] = ()
 
 
 class Catalogue(Model):
@@ -120,6 +131,7 @@ class Catalogue(Model):
     detector_version: str = VERSION
     revision: int = 0
     columns: tuple[Classification, ...]
+    relationships: tuple[Relationship, ...] = ()
 
 
 def clean(value: str) -> str:
@@ -254,11 +266,18 @@ def classify(
     )
 
 
-def profile(snapshot: SourceSnapshot, ablation: Ablation = "checksum") -> Catalogue:
+def profile(
+    snapshot: SourceSnapshot,
+    ablation: Ablation = "checksum",
+    *,
+    relationship_key: bytes | None = None,
+) -> Catalogue:
     schema = snapshot.schema()
     entries = []
+    samples = {}
     for table in schema.tables:
         columns = snapshot.sample(table)
+        samples[table.name] = columns
         fk_columns = {name for fk in table.foreign_keys for name in fk.columns}
         entries.extend(
             classify(
@@ -270,4 +289,11 @@ def profile(snapshot: SourceSnapshot, ablation: Ablation = "checksum") -> Catalo
             )
             for column in table.columns
         )
-    return Catalogue(source=schema.source, schema_version=schema.version, columns=tuple(entries))
+    catalogue = Catalogue(
+        source=schema.source, schema_version=schema.version, columns=tuple(entries)
+    )
+    if relationship_key is not None:
+        from veilix.relationships import enrich
+
+        return enrich(schema, catalogue, samples, relationship_key)
+    return catalogue
