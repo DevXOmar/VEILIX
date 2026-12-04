@@ -237,3 +237,24 @@ def test_drift_and_malformed_release(gateway, monkeypatch: pytest.MonkeyPatch) -
     response = client.post("/v1/query/run", json=payload, headers=tokens[Role.AUDITOR])
     assert response.status_code == 409
     assert response.json()["error"]["code"] == "schema_drift"
+
+
+def test_audit_rejected_request_bodies(gateway) -> None:
+    client, tokens, runtime = gateway
+    partial = client.post(
+        "/v1/query/run",
+        headers=tokens[Role.SUPPORT],
+        json={"source": "bank"},
+    )
+    oversized = client.post(
+        "/v1/query/run",
+        headers=tokens[Role.SUPPORT],
+        json={"source": "bank", "sql": " " * 65536},
+    )
+    assert partial.status_code == 422
+    assert oversized.status_code == 413
+    events = runtime.ledger.search(limit=2, before=2**63 - 1)
+    assert [(event["principal"], event["operation"], event["reason"]) for event in events] == [
+        ("support", "run", "request_size_limit"),
+        ("support", "run", "invalid_request"),
+    ]

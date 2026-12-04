@@ -5,8 +5,18 @@ services:
       - "127.0.0.1:8000:8000"
     environment:
       VEILIX_CONTROL_PATH: /state/control.sqlite
+      VEILIX_BANKBENCH_PATH: /bench
+      VEILIX_SOURCES: ${VEILIX_SOURCES:-[]}
+      VEILIX_JWT_KEY: ${VEILIX_JWT_KEY:-}
+      VEILIX_OVERLAP_KEY: ${VEILIX_OVERLAP_KEY:-}
+      VEILIX_MASKING_KEYS: ${VEILIX_MASKING_KEYS:-}
+      VEILIX_MASKING_KEY_VERSION: ${VEILIX_MASKING_KEY_VERSION:-1}
+      VEILIX_AUDIT_KEYS: ${VEILIX_AUDIT_KEYS:-}
+      VEILIX_AUDIT_KEY_VERSION: ${VEILIX_AUDIT_KEY_VERSION:-1}
     volumes:
       - control:/state
+      - ./data/sources:/sources:ro
+      - ./data/bankbench:/bench:ro
   postgres:
     image: postgres:16
     environment:

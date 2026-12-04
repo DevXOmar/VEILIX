@@ -227,7 +227,10 @@ def graph(source: str, _identity: dict) -> None:
     if focus != "All columns":
         nodes = {focus, *(edge[side] for edge in selected for side in ("from", "to"))}
         graph_data = graph_data.subgraph(nodes)
-    positions = nx.spring_layout(graph_data, seed=14)
+    positions = nx.circular_layout(graph_data)
+    sensitive_nodes = {
+        edge[side] for edge in selected if edge["kind"] != "foreign_key" for side in ("from", "to")
+    }
     figure = go.Figure()
     for is_copy, label, color in (
         (False, "Foreign keys", "#50728a"),
@@ -255,11 +258,19 @@ def graph(source: str, _identity: dict) -> None:
         go.Scatter(
             x=[position[0] for position in positions.values()],
             y=[position[1] for position in positions.values()],
-            text=list(positions),
+            text=[
+                node if node in sensitive_nodes or focus != "All columns" else ""
+                for node in positions
+            ],
+            hovertext=list(positions),
             mode="markers+text",
             textposition="top center",
-            marker={"size": 13, "color": "#66d7c4"},
+            marker={
+                "size": 12,
+                "color": ["#66d7c4" if n in sensitive_nodes else "#6e94ad" for n in positions],
+            },
             hoverinfo="text",
+            cliponaxis=False,
             showlegend=False,
         )
     )
@@ -267,8 +278,8 @@ def graph(source: str, _identity: dict) -> None:
         height=430,
         showlegend=True,
         margin=dict(t=20, b=15, l=15, r=15),
-        xaxis={"visible": False},
-        yaxis={"visible": False},
+        xaxis={"visible": False, "range": [-1.35, 1.35]},
+        yaxis={"visible": False, "range": [-1.2, 1.2]},
     )
     st.plotly_chart(figure, width="stretch")
     st.dataframe(pd.DataFrame(selected), hide_index=True)
@@ -338,6 +349,24 @@ def audit(_source: str, identity: dict) -> None:
 
 def benchmark(source: str, identity: dict) -> None:
     heading("BankBench and Validation", "Recorded discovery timings for configured sources.")
+    data = api("/bankbench")
+    if data["available"]:
+        st.subheader("Installed editions")
+        st.dataframe(
+            pd.DataFrame(
+                {
+                    "Edition": edition["edition"],
+                    "Tables": edition["tables"],
+                    "Transactions": edition["counts"]["transactions"],
+                    "Total rows": edition["rows"],
+                }
+                for edition in data["editions"]
+            ),
+            hide_index=True,
+        )
+    else:
+        st.info("BankBench is not installed on this gateway.")
+    st.subheader("Discovery timings")
     if "benchmark:run" in identity["permissions"] and st.button(
         "Measure discovery", type="primary"
     ):

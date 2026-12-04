@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from pathlib import Path
 
@@ -43,3 +44,48 @@ def test_invalid_shard_is_rejected_and_resumable(tmp_path: Path) -> None:
     assert verify(root, "smoke")["status"] == "verified"
     with pytest.raises(ValueError, match="build specification"):
         generate(root, "smoke", seed=45)
+
+
+@pytest.mark.skipif(not os.getenv("VEILIX_TEST_PG"), reason="requires PostgreSQL")
+def test_bankbench_postgres_and_sqlite_parity(tmp_path: Path) -> None:
+    from sqlalchemy import create_engine, make_url
+
+    owner_url = os.environ["VEILIX_TEST_PG"]
+    release = tmp_path / "release"
+    generate(release, "smoke")
+    local = tmp_path / "bank.sqlite"
+    load_bank(release, "smoke", "test", local)
+    engine = create_engine(owner_url, hide_parameters=True)
+    with engine.begin() as conn:
+        conn.exec_driver_sql("CREATE SCHEMA bankbench_test")
+        conn.exec_driver_sql("CREATE ROLE bankbench_test_reader LOGIN")
+        conn.exec_driver_sql("GRANT USAGE ON SCHEMA bankbench_test TO bankbench_test_reader")
+    try:
+        load_bank(release, "smoke", "test", owner_url, "bankbench_test")
+        with engine.begin() as conn:
+            conn.exec_driver_sql(
+                "GRANT SELECT ON ALL TABLES IN SCHEMA bankbench_test TO bankbench_test_reader"
+            )
+        location = (
+            make_url(owner_url)
+            .set(username="bankbench_test_reader")
+            .render_as_string(hide_password=False)
+        )
+        postgres = SourceConfig(
+            id="pg",
+            dialect="postgres",
+            namespace="bankbench_test",
+            location=SecretStr(location),
+        )
+        sqlite = SourceConfig(
+            id="local",
+            dialect="sqlite",
+            namespace="main",
+            location=SecretStr(str(local)),
+        )
+        assert integrity_digest(ReadSource(postgres)) == integrity_digest(ReadSource(sqlite))
+    finally:
+        with engine.begin() as conn:
+            conn.exec_driver_sql("DROP SCHEMA bankbench_test CASCADE")
+            conn.exec_driver_sql("DROP ROLE bankbench_test_reader")
+        engine.dispose()

@@ -1,3 +1,4 @@
+import json
 import secrets
 from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import asynccontextmanager
@@ -130,26 +131,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False},
     )
 
-    @app.middleware("http")
-    async def sanitize(request: Request, call_next: Callback) -> Response:
-        request.state.id = secrets.token_hex(12)
-        length = request.headers.get("content-length")
-        if request.method in {"POST", "PUT", "PATCH"} and (
-            length is None or not length.isdecimal() or len(length) > 6 or int(length) > 65536
-        ):
-            return format_error(request, "request_size_limit", 413)
-        try:
-            response = await call_next(request)
-        except Error as error:
-            return format_error(request, error.code, error.status)
-        except Exception:
-            return format_error(request, "internal_error", 503)
-        response.headers["Cache-Control"] = "no-store"
-        response.headers["X-Request-ID"] = request.state.id
-        return response
-
-    @app.exception_handler(RequestValidationError)
-    async def invalid_request(request: Request, _exception: RequestValidationError) -> Response:
+    async def record_rejected_query(request: Request, reason: str) -> None:
         runtime = request.app.state.service
         path = request.url.path
         if runtime is not None and path in {
@@ -169,13 +151,37 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                             request_id=request.state.id,
                             operation=path.rsplit("/", 1)[1],
                             decision="DENY",
-                            reason="invalid_request",
+                            reason=reason,
                             principal=principal.id,
                             role=principal.role,
                         ),
                     )
                 except Error as error:
-                    return format_error(request, error.code, error.status)
+                    if error.status != 401:
+                        raise
+
+    @app.middleware("http")
+    async def sanitize(request: Request, call_next: Callback) -> Response:
+        request.state.id = secrets.token_hex(12)
+        length = request.headers.get("content-length")
+        try:
+            if request.method in {"POST", "PUT", "PATCH"} and (
+                length is None or not length.isdecimal() or len(length) > 6 or int(length) > 65536
+            ):
+                await record_rejected_query(request, "request_size_limit")
+                return format_error(request, "request_size_limit", 413)
+            response = await call_next(request)
+        except Error as error:
+            return format_error(request, error.code, error.status)
+        except Exception:
+            return format_error(request, "internal_error", 503)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Request-ID"] = request.state.id
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, _exception: RequestValidationError) -> Response:
+        await record_rejected_query(request, "invalid_request")
         return format_error(request, "invalid_request", 422)
 
     @app.get("/v1/health")
@@ -464,6 +470,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ).fetchall()
         results = [ProfileRun.model_validate_json(row[0]) for row in rows]
         return [result for result in results if result.source in principal.sources]
+
+    @app.get("/v1/bankbench")
+    def bankbench(runtime: Runtime, _principal: Identity) -> dict:
+        editions = []
+        for edition in ("smoke", "standard", "large", "stress"):
+            manifest = runtime.settings.bankbench_path / f"manifest-{edition}.json"
+            if not manifest.is_file() or manifest.stat().st_size > 1_048_576:
+                continue
+            data = json.loads(manifest.read_text())
+            editions.append(
+                {
+                    "edition": edition,
+                    "counts": data["counts"],
+                    "tables": len(data["counts"]),
+                    "rows": data["generated_rows"],
+                    "generator": data["generation"],
+                    "upstream_rows_ingested": data["upstream_rows_ingested"],
+                }
+            )
+        return {"available": bool(editions), "editions": editions}
 
     @app.post("/v1/benchmarks")
     def benchmark(payload: BenchmarkRequest, runtime: Runtime, principal: Identity) -> ProfileRun:

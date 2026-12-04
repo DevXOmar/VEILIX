@@ -42,3 +42,11 @@ Next phase: verify upstream dataset provenance and build BankBench releases.
 - Hugging Face confirmed account `ShaikOmar97` with a read-only token. Private staging failed and the repository lookup still returned 404. No saved alternate credential exists. A write-capable token is required before publishing.
 
 Next phase: evaluate the gateway and dataset, inspect the browser workflow and finalize release documentation.
+
+## Phase 6 — Integration and evaluation
+
+- Added reproducible BankBench evaluation, CI PostgreSQL service coverage, BankBench API/dashboard metadata and a Chrome smoke test.
+- Combined held-out sensitive-tag macro-F1 was 0.957. Four-class macro-F1 was 0.797. IndiaPII-Bench and OpenPII exact-span scores were reported separately.
+- Both engines matched 284 of 284 expected policy outcomes with complete case audit coverage, canonical parity and unchanged source digests. The output-only baseline allowed all 84 forbidden computations per engine.
+- Ruff, ty and all 35 tests passed locally. Newman passed 49 requests and 84 assertions. Playwright verified the running dashboard and captured desktop and mobile screenshots.
+- Runtime container startup remains unverified because the local Docker daemon is unavailable. Hugging Face publication remains blocked by the read-only token.

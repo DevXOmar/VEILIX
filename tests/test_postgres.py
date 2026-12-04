@@ -56,6 +56,11 @@ def test_postgres_read_only() -> None:
             assert snapshot.execute("SELECT count(*) FROM phase2_test.accounts", (), 1, 1024)[
                 1
             ] == [(8,)]
+        source.timeout_ms = 100
+        with pytest.raises(Error, match="source_operation_failed"), source.snapshot() as snapshot:
+            snapshot.connection.exec_driver_sql("SELECT pg_sleep(0.25)")
+        with source.snapshot() as snapshot:
+            assert snapshot.execute("SELECT 1", (), 1, 1024)[1] == [(1,)]
     finally:
         with owner.begin() as conn:
             conn.exec_driver_sql("DROP SCHEMA phase2_test CASCADE")

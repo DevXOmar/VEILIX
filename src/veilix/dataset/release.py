@@ -3,6 +3,7 @@ import json
 import os
 import re
 from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
 
 import pyarrow as pa
@@ -26,6 +27,7 @@ from veilix.dataset.generator import (
     record,
     rows,
 )
+from veilix.dataset.policy_cases import cases
 
 CHUNK = 25_000
 SAFE_FIELDS = {
@@ -131,6 +133,7 @@ def supplement(root: Path) -> None:
         }
     )
     write_shard(root / "labels" / "query_policy.parquet", policy)
+    write_shard(root / "labels" / "policy_evaluation.parquet", [asdict(case) for case in cases()])
     for split, templates in {
         "train": ["Email for receipts", "Write to", "Account correspondence"],
         "validation": ["ईमेल संपर्क", "पत्र प्राप्त करने हेतु", "पुष्टि भेजें"],

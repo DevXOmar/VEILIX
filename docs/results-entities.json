@@ -1,0 +1,98 @@
+[
+  {
+    "source": "maskflow-ai/indiapii-bench",
+    "revision": "eca9abbc42000198d8ad32c450b3e34a0d4b4171",
+    "split": "train",
+    "sample_rule": "first documents in pinned upstream split",
+    "documents": 2000,
+    "all_classes_exact_span_micro": {
+      "tp": 2930,
+      "fp": 600,
+      "fn": 9135,
+      "precision": 0.830028,
+      "recall": 0.242851,
+      "f1": 0.375761
+    },
+    "supported_classes_exact_span_micro": {
+      "tp": 2930,
+      "fp": 600,
+      "fn": 2287,
+      "precision": 0.830028,
+      "recall": 0.561625,
+      "f1": 0.669944
+    },
+    "observed_labels": {
+      "AADHAAR": 857,
+      "AADHAAR_MASKED": 285,
+      "ABHA_ADDRESS": 141,
+      "ABHA_NUMBER": 286,
+      "BANK_ACCOUNT_IN": 1142,
+      "DRIVING_LICENCE": 286,
+      "GSTIN": 114,
+      "IFSC": 1142,
+      "INDIAN_ADDRESS": 1230,
+      "INDIAN_MOBILE": 1790,
+      "INDIAN_PASSPORT": 101,
+      "NON_VERHOEFF_AADHAAR_SHAPED": 63,
+      "ORDER_ID_SHAPED": 564,
+      "PAN": 857,
+      "PAN_SHAPED_INVOICE_NO": 107,
+      "PERSON_NAME": 2001,
+      "PIN_CODE": 857,
+      "TIMESTAMP_SHAPED": 572,
+      "UPI_VPA": 571,
+      "VEHICLE_REG": 286,
+      "VOTER_ID": 119,
+      "VPA_SHAPED_EMAIL": 97
+    }
+  },
+  {
+    "source": "ai4privacy/pii-masking-openpii-1.5m",
+    "revision": "a785eb528e28be2693c3718a27e066970de5dadb",
+    "split": "validation",
+    "sample_rule": "first documents in pinned upstream split",
+    "documents": 500,
+    "all_classes_exact_span_micro": {
+      "tp": 187,
+      "fp": 20,
+      "fn": 3580,
+      "precision": 0.903382,
+      "recall": 0.049642,
+      "f1": 0.094112
+    },
+    "supported_classes_exact_span_micro": {
+      "tp": 187,
+      "fp": 20,
+      "fn": 419,
+      "precision": 0.903382,
+      "recall": 0.308581,
+      "f1": 0.460025
+    },
+    "observed_labels": {
+      "ACCOUNTNUM": 1,
+      "AGE": 183,
+      "AMOUNT": 1,
+      "BUILDINGNUM": 169,
+      "CITY": 261,
+      "COUNTRY": 1,
+      "CREDITCARDNUMBER": 125,
+      "CURRENCY": 2,
+      "DATE": 434,
+      "DRIVERLICENSENUM": 97,
+      "EMAIL": 272,
+      "GENDER": 100,
+      "GIVENNAME": 475,
+      "IDCARDNUM": 124,
+      "PASSPORTNUM": 70,
+      "SEX": 95,
+      "SOCIALNUM": 79,
+      "STREET": 175,
+      "SURNAME": 358,
+      "TAXNUM": 93,
+      "TELEPHONENUM": 209,
+      "TIME": 38,
+      "TITLE": 249,
+      "ZIPCODE": 156
+    }
+  }
+]

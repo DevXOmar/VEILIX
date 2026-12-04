@@ -264,7 +264,11 @@ class Service:
         start = monotonic()
         audit_key = self.ledger.keys[self.ledger.active]
         # A keyed digest correlates attempts without storing caller SQL.
-        digest = hmac.new(audit_key, b"veilix:query\x00" + sql.encode(), hashlib.sha256).hexdigest()
+        digest = hmac.new(
+            audit_key,
+            b"veilix:query\x00" + sql.encode("utf-8", errors="surrogatepass"),
+            hashlib.sha256,
+        ).hexdigest()
         base = {
             "request_id": request_id,
             "operation": operation,

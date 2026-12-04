@@ -19,10 +19,15 @@ class SourceConfig(Model):
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="VEILIX_", env_file=".env", extra="ignore", hide_input_in_errors=True
+        env_prefix="VEILIX_",
+        env_file=".env",
+        extra="ignore",
+        hide_input_in_errors=True,
+        env_ignore_empty=True,
     )
 
     control_path: Path = Path("data/control.sqlite")
+    bankbench_path: Path = Path("data/bankbench")
     sources: tuple[SourceConfig, ...] = ()
     demo: bool = False
     jwt_key: SecretStr | None = None

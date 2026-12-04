@@ -1611,6 +1611,35 @@
       ]
     },
     {
+      "name": "BankBench installation metadata",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/bankbench",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{dbaToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Availability is reported by the server', () => pm.expect(pm.response.json().available).to.be.a('boolean'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Revoke support session",
       "request": {
         "method": "POST",

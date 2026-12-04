@@ -175,3 +175,18 @@ def test_ledger_concurrency_and_external_checkpoint(tmp_path: Path) -> None:
         conn.execute("DELETE FROM audit WHERE sequence=18")
     with pytest.raises(Error, match="audit_integrity_failed"):
         ledger.verify(anchor)
+
+
+def test_sqlite_statement_deadline(tmp_path: Path) -> None:
+    path = tmp_path / "deadline.sqlite"
+    provision(path, fixture())
+    source = ReadSource(
+        SourceConfig(id="bank", dialect="sqlite", namespace="main", location=SecretStr(str(path))),
+        timeout_ms=100,
+    )
+    # This internal adapter test performs only bounded reads against the synthetic fixture.
+    from_clause = ", ".join(f"transactions AS t{i}" for i in range(8))
+    with pytest.raises(Error, match="source_operation_failed"), source.snapshot() as snapshot:
+        snapshot.execute("SELECT COUNT(*) FROM " + from_clause, (), 1, 1024)
+    with source.snapshot() as snapshot:
+        assert snapshot.execute("SELECT COUNT(*) FROM transactions", (), 1, 1024)[1] == [(8,)]

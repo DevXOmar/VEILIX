@@ -9,7 +9,7 @@ from veilix.db.source import Scalar, SourceSnapshot
 from veilix.domain import Kind, Model, Tag
 
 VERSION = "rules-1"
-type Ablation = Literal["schema", "regex", "checksum"]
+type Ablation = Literal["schema", "regex", "checksum", "regex-only"]
 
 ALIASES = {
     Kind.NAME: {"name", "full_name", "first_name", "last_name", "customer_name"},
@@ -217,15 +217,35 @@ def classify(
         context = Kind.PERSON_KEY
     elif context == Kind.OTHER and structural:
         context = Kind.STRUCTURAL
+    if ablation == "regex-only":
+        context = Kind.OTHER
     nonnull = [clean(str(value)) for value in samples if value is not None and str(value).strip()]
     distinct = len(set(nonnull))
     evidence = []
     if context != Kind.OTHER:
         evidence.append(Evidence(rule=f"schema:{context}", count=1, total=1))
     hits: Counter[Kind] = Counter()
+    embedded = 0
     if ablation != "schema":
+        from veilix.entities import LABELS, detect_entities
+
+        entity_kinds = {label: kind for kind, label in LABELS.items()}
         for value in nonnull:
-            hits.update(sample_kind(value, context, ablation))
+            direct = sample_kind(value, context, ablation)
+            hits.update(direct)
+            if not direct and any(char.isspace() for char in value):
+                entities = {
+                    entity_kinds[label]
+                    for _, _, label in detect_entities(value, ablation == "checksum")
+                    if entity_kinds[label] in PII
+                }
+                if entities:
+                    embedded += 1
+                    hits.update(entities)
+    if embedded:
+        evidence.append(
+            Evidence(rule="sample:embedded_entities", count=embedded, total=len(nonnull))
+        )
     evidence.extend(
         Evidence(rule=f"sample:{kind}:{ablation}", count=count, total=len(nonnull))
         for kind, count in sorted(hits.items())
@@ -246,7 +266,7 @@ def classify(
     detected = sorted(kinds & PII, key=lambda kind: (-hits[kind], kind))
     kind = detected[0] if detected and context not in PII else context
     mixed = len(kinds & PII) > 1 or len(tags) > 1
-    if mixed and Tag.PII in tags:
+    if (mixed or embedded) and Tag.PII in tags:
         kind = Kind.FREE_TEXT
     review = Tag.UNKNOWN in tags or mixed or (context in PATTERNS and not hits[context])
     confidence = 0.90 if context != Kind.OTHER else 0.45

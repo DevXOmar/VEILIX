@@ -35,6 +35,7 @@ def dataset_card(editions: list[str], reports: list[dict]) -> str:
             "column_labels": {"train": "labels/columns.parquet"},
             "relationship_labels": {"train": "labels/relationships.parquet"},
             "query_policy": {"train": "labels/query_policy.parquet"},
+            "policy_evaluation": {"train": "labels/policy_evaluation.parquet"},
             "text_entities": {split: f"labels/text/{split}.parquet" for split in SPLITS},
             "relational_challenges": {
                 split: f"labels/relational/{split}.parquet" for split in SPLITS
@@ -151,6 +152,7 @@ def publish(root: Path, make_public: bool = False) -> dict:
         "labels/columns.parquet",
         "labels/relationships.parquet",
         "labels/query_policy.parquet",
+        "labels/policy_evaluation.parquet",
         *(f"labels/text/{split}.parquet" for split in SPLITS),
         *(f"labels/relational/{split}.parquet" for split in SPLITS),
     ]

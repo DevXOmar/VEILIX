@@ -7,8 +7,8 @@ setup:
 	uv sync --locked
 
 lint:
-	uv run --locked ruff check src tests
-	uv run --locked ruff format --check src tests
+	uv run --locked ruff check src tests scripts
+	uv run --locked ruff format --check src tests scripts
 	uv run --locked ty check src tests
 
 test:
@@ -23,3 +23,22 @@ demo:
 
 dashboard:
 	uv run --locked streamlit run src/veilix/dashboard.py
+
+.PHONY: bankbench bankbench-verify evaluate browser-check
+bankbench:
+	uv run --locked veilix dataset generate smoke --provenance docs/bankbench/sources.json
+	uv run --locked veilix dataset generate standard --provenance docs/bankbench/sources.json
+	uv run --locked veilix dataset generate large --provenance docs/bankbench/sources.json
+	uv run --locked veilix dataset generate stress --provenance docs/bankbench/sources.json
+
+bankbench-verify:
+	uv run --locked veilix dataset verify smoke --reproducible
+	uv run --locked veilix dataset verify standard --reproducible
+	uv run --locked veilix dataset verify large --reproducible
+	uv run --locked veilix dataset verify stress --reproducible
+
+evaluate:
+	bash scripts/evaluate.sh
+
+browser-check:
+	uv run --locked python scripts/browser-smoke.py
