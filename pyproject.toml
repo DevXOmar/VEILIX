@@ -5,8 +5,13 @@ description = "Relationship-aware SQL privacy enforcement for banking data"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "argon2-cffi>=25.1.0",
     "fastapi>=0.165.1",
+    "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pyjwt>=2.15.1",
+    "sqlalchemy>=2.1.9",
     "uvicorn>=0.55.0",
 ]
 
@@ -31,6 +36,7 @@ python-version = "3.12"
 [dependency-groups]
 dev = [
     "httpx>=0.29.0",
+    "hypothesis>=6.170.28",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
     "ty>=1.1.0",
