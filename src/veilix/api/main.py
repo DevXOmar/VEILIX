@@ -1,20 +1,415 @@
-from typing import Literal
+import secrets
+from collections.abc import AsyncGenerator, Awaitable, Callable
+from contextlib import asynccontextmanager
+from typing import Annotated, Literal
 
-from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi import Depends, FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import Field, SecretStr
+
+from veilix.api.service import QueryResult, Service
+from veilix.audit import Checkpoint, Event
+from veilix.benchmark import ProfileRun, run_profile
+from veilix.config import Settings
+from veilix.db.models import Schema
+from veilix.discovery import Catalogue
+from veilix.domain import Error, Model, Role, Tag
+from veilix.policy import Policy, Principal, Rule, decide
 
 
-class Health(BaseModel):
+class Health(Model):
     status: Literal["ok"] = "ok"
 
 
-app = FastAPI(
-    title="VEILIX",
-    version="0.1.0",
-    telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False},
-)
+class Credentials(Model):
+    username: str = Field(min_length=1, max_length=64)
+    password: SecretStr
 
 
-@app.get("/v1/health")
-def health() -> Health:
-    return Health()
+class Token(Model):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+
+
+class SQLRequest(Model):
+    source: str = Field(min_length=1, max_length=32)
+    sql: str = Field(min_length=1, max_length=8192)
+
+
+class Review(Model):
+    expected_revision: int = Field(ge=1)
+    table: str = Field(min_length=1, max_length=128)
+    column: str = Field(min_length=1, max_length=128)
+    tag: Literal[Tag.PII, Tag.FINANCIAL, Tag.UNKNOWN]
+
+
+class PolicyUpdate(Model):
+    expected_version: int = Field(ge=1)
+    overrides: tuple[Rule, ...] = Field(max_length=250)
+
+
+class BenchmarkRequest(Model):
+    source: str = Field(min_length=1, max_length=32)
+    repetitions: int = Field(default=3, ge=1, le=10)
+
+
+bearer = HTTPBearer(auto_error=False)
+type Callback = Callable[[Request], Awaitable[Response]]
+
+
+def format_error(request: Request, code: str, status: int) -> JSONResponse:
+    return JSONResponse(
+        {"error": {"code": code, "request_id": request.state.id}},
+        status_code=status,
+        headers={"Cache-Control": "no-store", "X-Request-ID": request.state.id},
+    )
+
+
+def service(request: Request) -> Service:
+    runtime = request.app.state.service
+    if runtime is None:
+        raise Error("gateway_unconfigured", 503)
+    return runtime
+
+
+Runtime = Annotated[Service, Depends(service)]
+
+
+def session(
+    runtime: Runtime,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+) -> tuple[Principal, str]:
+    if credentials is None:
+        raise Error("authentication_required", 401)
+    return runtime.auth.resolve(credentials.credentials)
+
+
+Session = Annotated[tuple[Principal, str], Depends(session)]
+
+
+def identity(session_data: Session) -> Principal:
+    return session_data[0]
+
+
+Identity = Annotated[Principal, Depends(identity)]
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(application: FastAPI) -> AsyncGenerator[None]:
+        try:
+            configured = settings if settings is not None else Settings()
+            application.state.service = Service(configured) if configured.jwt_key else None
+        except (Error, ValueError, OSError):
+            application.state.service = None
+        yield
+        if application.state.service is not None:
+            for source in application.state.service.sources.values():
+                source.engine.dispose()
+
+    app = FastAPI(
+        title="VEILIX",
+        version="0.1.0",
+        lifespan=lifespan,
+        telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False},
+    )
+
+    @app.middleware("http")
+    async def sanitize(request: Request, call_next: Callback) -> Response:
+        request.state.id = secrets.token_hex(12)
+        length = request.headers.get("content-length")
+        if request.method in {"POST", "PUT", "PATCH"} and (
+            length is None or not length.isdecimal() or len(length) > 6 or int(length) > 65536
+        ):
+            return format_error(request, "request_size_limit", 413)
+        try:
+            response = await call_next(request)
+        except Error as error:
+            return format_error(request, error.code, error.status)
+        except Exception:
+            return format_error(request, "internal_error", 503)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Request-ID"] = request.state.id
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, _exception: RequestValidationError) -> Response:
+        return format_error(request, "invalid_request", 422)
+
+    @app.get("/v1/health")
+    def health() -> Health:
+        return Health()
+
+    @app.get("/v1/readiness")
+    def readiness(runtime: Runtime) -> Health:
+        runtime.control.policy()
+        return Health()
+
+    @app.post("/v1/auth/login")
+    def login(payload: Credentials, request: Request, runtime: Runtime) -> Token:
+        try:
+            token = runtime.auth.login(payload.username, payload.password.get_secret_value())
+        except Error as error:
+            runtime.ledger.append(
+                Event(
+                    request_id=request.state.id,
+                    operation="authentication",
+                    decision="DENY",
+                    reason=error.code,
+                )
+            )
+            raise
+        return Token(access_token=token)
+
+    @app.post("/v1/auth/logout", status_code=204)
+    def logout(runtime: Runtime, session_data: Session) -> Response:
+        runtime.auth.logout(session_data[1])
+        return Response(status_code=204)
+
+    @app.get("/v1/auth/me")
+    def me(principal: Identity) -> dict:
+        return {
+            "username": principal.id,
+            "role": principal.role,
+            "purpose": principal.purpose,
+            "permissions": principal.permissions,
+        }
+
+    @app.get("/v1/sources")
+    def sources(runtime: Runtime, principal: Identity) -> list[dict]:
+        return [
+            {"id": source_id, "engine": source.config.dialect}
+            for source_id, source in runtime.sources.items()
+            if source_id in principal.sources
+        ]
+
+    @app.get("/v1/sources/{source_id}/health")
+    def source_health(source_id: str, runtime: Runtime, principal: Identity) -> dict:
+        source = runtime.source(source_id, principal)
+        with source.snapshot() as snapshot:
+            schema = snapshot.schema()
+        catalogue = runtime.control.catalogue(source_id)
+        return {
+            "status": "ok",
+            "tables": len(schema.tables),
+            "schema_version": schema.version,
+            "catalogue_state": "missing"
+            if catalogue is None
+            else "current"
+            if catalogue.schema_version == schema.version
+            else "stale",
+        }
+
+    @app.get("/v1/sources/{source_id}/schema")
+    def schema(source_id: str, runtime: Runtime, principal: Identity) -> Schema:
+        with runtime.source(source_id, principal).snapshot() as snapshot:
+            return snapshot.schema()
+
+    @app.post("/v1/sources/{source_id}/discover")
+    def discover(
+        source_id: str, request: Request, runtime: Runtime, principal: Identity
+    ) -> Catalogue:
+        return runtime.discover(source_id, principal, request.state.id)
+
+    @app.get("/v1/sources/{source_id}/catalogue")
+    def catalogue(
+        source_id: str,
+        runtime: Runtime,
+        principal: Identity,
+        search: str = "",
+        offset: Annotated[int, Query(ge=0)] = 0,
+        limit: Annotated[int, Query(ge=1, le=256)] = 100,
+    ) -> dict:
+        runtime.source(source_id, principal)
+        current = runtime.control.catalogue(source_id)
+        if current is None:
+            raise Error("catalogue_required", 409)
+        matches = [
+            entry
+            for entry in current.columns
+            if search.casefold() in f"{entry.table}.{entry.column}".casefold()
+        ]
+        return {
+            "revision": current.revision,
+            "schema_version": current.schema_version,
+            "total": len(matches),
+            "columns": [entry.model_dump() for entry in matches[offset : offset + limit]],
+        }
+
+    @app.post("/v1/sources/{source_id}/catalogue/review")
+    def review(
+        source_id: str,
+        payload: Review,
+        request: Request,
+        runtime: Runtime,
+        principal: Identity,
+    ) -> Catalogue:
+        return runtime.review(
+            source_id,
+            payload.expected_revision,
+            payload.table,
+            payload.column,
+            payload.tag,
+            principal,
+            request.state.id,
+        )
+
+    @app.get("/v1/sources/{source_id}/graph")
+    def graph(source_id: str, runtime: Runtime, principal: Identity) -> dict:
+        with runtime.source(source_id, principal).snapshot() as snapshot:
+            observed = snapshot.schema()
+        return {
+            "nodes": [table.name for table in observed.tables],
+            "edges": [
+                {"from": table.name, "to": fk.table, "columns": fk.columns, "kind": "foreign_key"}
+                for table in observed.tables
+                for fk in table.foreign_keys
+            ],
+        }
+
+    @app.get("/v1/policies")
+    def policies(runtime: Runtime, principal: Identity) -> Policy:
+        active = runtime.control.policy()
+        if "policy:manage" in principal.permissions:
+            return active
+        return active.model_copy(
+            update={
+                "overrides": tuple(rule for rule in active.overrides if rule.role == principal.role)
+            }
+        )
+
+    @app.get("/v1/policies/history")
+    def history(runtime: Runtime, principal: Identity) -> list[int]:
+        runtime.require(principal, "policy:manage")
+        with runtime.control.connection() as conn:
+            return [
+                row[0]
+                for row in conn.execute(
+                    "SELECT version FROM policies ORDER BY version DESC LIMIT 100"
+                )
+            ]
+
+    @app.get("/v1/policies/explain")
+    def policy_explain(
+        source: str,
+        table: str,
+        column: str,
+        runtime: Runtime,
+        principal: Identity,
+        matrix: bool = False,
+    ) -> dict:
+        runtime.source(source, principal)
+        current = runtime.control.catalogue(source)
+        entry = (
+            next(
+                (item for item in current.columns if (item.table, item.column) == (table, column)),
+                None,
+            )
+            if current
+            else None
+        )
+        if entry is None:
+            raise Error("classification_required", 404)
+        policy = runtime.control.policy()
+        if matrix:
+            runtime.require(principal, "policy:manage")
+            return {
+                "policy_version": policy.version,
+                "roles": [
+                    {
+                        "role": role,
+                        **decide(
+                            policy,
+                            principal.model_copy(update={"role": role, "purpose": "audit-case"}),
+                            source,
+                            entry,
+                        ).model_dump(),
+                    }
+                    for role in Role
+                ],
+            }
+        return {
+            "policy_version": policy.version,
+            **decide(policy, principal, source, entry).model_dump(),
+        }
+
+    @app.put("/v1/policies")
+    def update_policy(
+        payload: PolicyUpdate,
+        request: Request,
+        runtime: Runtime,
+        principal: Identity,
+    ) -> Policy:
+        return runtime.apply_policy(
+            Policy(overrides=payload.overrides),
+            payload.expected_version,
+            principal,
+            request.state.id,
+        )
+
+    @app.post("/v1/query/{operation}")
+    def query(
+        operation: Literal["validate", "explain", "run"],
+        payload: SQLRequest,
+        request: Request,
+        runtime: Runtime,
+        principal: Identity,
+    ) -> QueryResult:
+        return runtime.query(operation, payload.source, payload.sql, principal, request.state.id)
+
+    @app.get("/v1/audit")
+    def audit(
+        runtime: Runtime,
+        principal: Identity,
+        limit: Annotated[int, Query(ge=1, le=100)] = 30,
+        before: Annotated[int, Query(ge=1, le=2**63 - 1)] = 2**63 - 1,
+        decision: Literal["ALLOW", "DENY", "FAIL"] | None = None,
+    ) -> dict:
+        runtime.require(principal, "audit:read")
+        events = runtime.ledger.search(limit=limit, before=before, decision=decision)
+        return {
+            "events": events,
+            "next_before": events[-1]["sequence"] if len(events) == limit else None,
+        }
+
+    @app.get("/v1/audit/verify")
+    def verify(runtime: Runtime, principal: Identity) -> Checkpoint:
+        runtime.require(principal, "audit:read")
+        return runtime.ledger.verify()
+
+    @app.post("/v1/audit/verify")
+    def verify_checkpoint(
+        checkpoint: Checkpoint, runtime: Runtime, principal: Identity
+    ) -> Checkpoint:
+        runtime.require(principal, "audit:read")
+        return runtime.ledger.verify(checkpoint)
+
+    @app.get("/v1/stats")
+    def statistics(runtime: Runtime, principal: Identity) -> dict:
+        return runtime.stats(principal)
+
+    @app.get("/v1/benchmarks")
+    def benchmarks(runtime: Runtime, principal: Identity) -> list[ProfileRun]:
+        with runtime.control.connection() as conn:
+            rows = conn.execute(
+                "SELECT document FROM benchmark_runs ORDER BY id DESC LIMIT 100"
+            ).fetchall()
+        results = [ProfileRun.model_validate_json(row[0]) for row in rows]
+        return [result for result in results if result.source in principal.sources]
+
+    @app.post("/v1/benchmarks")
+    def benchmark(payload: BenchmarkRequest, runtime: Runtime, principal: Identity) -> ProfileRun:
+        runtime.require(principal, "benchmark:run")
+        result = run_profile(runtime.source(payload.source, principal), payload.repetitions)
+        with runtime.control.connection() as conn:
+            conn.execute(
+                "INSERT INTO benchmark_runs(document) VALUES (?)", (result.model_dump_json(),)
+            )
+        return result
+
+    return app
+
+
+app = create_app()

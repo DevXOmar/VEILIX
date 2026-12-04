@@ -84,6 +84,7 @@ def decide(policy: Policy, principal: Principal, source: str, entry: Classificat
         action = Action.ALLOW if role in {Role.ANALYST, Role.AUDITOR} else Action.REDACT
     else:
         action = Action.ALLOW
+    if tags == (Tag.PUBLIC,):
         operations += (Operation.FILTER, Operation.SORT, Operation.GROUP, Operation.DISTINCT)
     if kind in {Kind.PERSON_KEY, Kind.STRUCTURAL}:
         operations += (Operation.JOIN,)

@@ -104,7 +104,7 @@ loans = Table(
 NAMES = ("Anaya", "Ishaan", "Sara", "माया", "Neel", "Zoya", "Ravi", "Ami")
 
 
-def fixture() -> dict[str, list[dict]]:
+def fixture(transaction_count: int = 8) -> dict[str, list[dict]]:
     records: dict[str, list[dict]] = {name: [] for name in metadata.tables}
     records["branches"] = [{"id": 1, "ifsc": "TEST0000001", "city": "Demo City"}]
     for i, name in enumerate(NAMES, 1):
@@ -167,6 +167,25 @@ def fixture() -> dict[str, list[dict]]:
             )
         )
         records["loans"].append(dict(id=i, customer_id=i, loan_amount=100000, emi=5000))
+    if transaction_count < len(NAMES) or transaction_count > 100_000:
+        raise ValueError("fixture transaction count out of range")
+    for transaction_id in range(len(NAMES) + 1, transaction_count + 1):
+        pair, side = divmod(transaction_id - len(NAMES) - 1, 2)
+        account = pair % len(NAMES)
+        if side == 0 and transaction_id == transaction_count:
+            records["accounts"][account]["balance"] += 1
+        records["transactions"].append(
+            {
+                "id": transaction_id,
+                "account_id": account + 1,
+                "payer_name": NAMES[account],
+                "amount": 1,
+                "channel": "IMPS",
+                "direction": "CREDIT" if side == 0 else "DEBIT",
+                "transaction_date": "2026-01-03",
+                "narration": "Synthetic activity",
+            }
+        )
     return records
 
 
@@ -205,6 +224,9 @@ def main() -> None:
     commands = parser.add_subparsers(dest="operation", required=True)
     generate = commands.add_parser("generate")
     generate.add_argument("output", type=Path)
+    generate.add_argument(
+        "--transactions", type=int, choices=range(8, 100001), metavar="8-100000", default=8
+    )
     load = commands.add_parser("provision")
     load.add_argument("input", type=Path)
     group = load.add_mutually_exclusive_group(required=True)
@@ -214,7 +236,7 @@ def main() -> None:
     args = parser.parse_args()
     if args.operation == "generate":
         with args.output.open("x", encoding="utf-8") as file:
-            json.dump(fixture(), file, ensure_ascii=False, indent=2)
+            json.dump(fixture(args.transactions), file, ensure_ascii=False, indent=2)
         return
     location = args.sqlite or os.getenv("VEILIX_PROVISION_URL")
     if not location:

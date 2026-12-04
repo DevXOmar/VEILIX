@@ -16,3 +16,10 @@ test:
 
 api:
 	uv run --locked uvicorn veilix.api.main:app --no-access-log
+
+.PHONY: demo dashboard
+demo:
+	uv run --locked python -m veilix.demo
+
+dashboard:
+	uv run --locked streamlit run src/veilix/dashboard.py

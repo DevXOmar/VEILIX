@@ -246,3 +246,34 @@ class SourceSnapshot:
                     raise Error("result_limit_exceeded", 422)
                 rows.append(values)
         return names, rows
+
+
+def integrity_digest(source: ReadSource) -> tuple[str, dict[str, int]]:
+    """Hash canonical rows in primary key order for a trusted integrity check."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    counts = {}
+    with source.snapshot() as snapshot:
+        schema = snapshot.schema()
+        for table in schema.tables:
+            if not table.primary_key:
+                raise Error("integrity_requires_primary_keys")
+            fields = ", ".join(snapshot.quote(column.name) for column in table.columns)
+            ordering = ", ".join(snapshot.quote(key) for key in table.primary_key)
+            sql = f"SELECT {fields} FROM {snapshot.table_sql(table.name)} ORDER BY {ordering}"
+            digest.update(
+                (canonical([table.name, [col.name for col in table.columns]]) + "\n").encode()
+            )
+            count = 0
+            with (
+                snapshot._deadline(),
+                snapshot.connection.execution_options(stream_results=True).exec_driver_sql(
+                    sql
+                ) as cursor,
+            ):
+                for row in cursor:
+                    digest.update((canonical([normalized(value) for value in row]) + "\n").encode())
+                    count += 1
+            counts[table.name] = count
+    return digest.hexdigest(), counts

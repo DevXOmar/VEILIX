@@ -15,3 +15,13 @@ jobs:
           version: "0.7.16"
           python-version: "3.12"
       - run: make setup lint test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install PostgreSQL server binaries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql
+          echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
+      - run: bash scripts/test-postgres.sh
+      - run: bash scripts/test-interfaces.sh

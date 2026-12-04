@@ -15,3 +15,12 @@ Next phase: read-only adapters, discovery, masking and authentication.
 - Discovery remains sample-based. Query enforcement and the three user interfaces are Phase 3 work.
 
 Next phase: query and release guards, audit and authenticated interfaces.
+
+## Phase 3 — Authenticated application
+
+- Added the allowlisted query compiler, customer scope, release guard, versioned API, tamper-evident audit, Streamlit console, CLI and Postman collection.
+- Cross-engine API checks covered the four role representations, denied computation, preview without statement execution, and withholding results during an audit failure.
+- The live interface smoke test verified all four roles on SQLite and PostgreSQL through CLI and Streamlit AppTest. Newman passed 48 requests and 82 assertions, including engine parity. Canonical source row digests matched before and after both runs.
+- Generated and read a nine-table SQLite fixture with 100,000 transactions. This is a functional fixture. BankBench's larger entity counts and held-out benchmark are Phase 5 work.
+
+Next phase: relationship evidence, expanded SQL lineage and security regressions.

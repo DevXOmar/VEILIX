@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS catalogues (
     source TEXT NOT NULL, version INTEGER NOT NULL, document TEXT NOT NULL,
     PRIMARY KEY(source, version)
 );
+CREATE TABLE IF NOT EXISTS benchmark_runs (
+    id INTEGER PRIMARY KEY, document TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS policies (
     version INTEGER PRIMARY KEY, document TEXT NOT NULL
 );
@@ -78,16 +81,22 @@ class Control:
             ).fetchone()
         return Catalogue.model_validate_json(row["document"]) if row else None
 
-    def save_catalogue(self, catalogue: Catalogue) -> Catalogue:
-        with self.connection() as conn:
-            conn.execute("BEGIN IMMEDIATE")
-            version = conn.execute(
-                "SELECT COALESCE(MAX(version),0) + 1 FROM catalogues WHERE source=?",
-                (catalogue.source,),
-            ).fetchone()[0]
-            saved = catalogue.model_copy(update={"revision": version})
-            conn.execute(
-                "INSERT INTO catalogues VALUES (?, ?, ?)",
-                (saved.source, version, saved.model_dump_json()),
-            )
+    def save_catalogue(
+        self,
+        catalogue: Catalogue,
+        transaction: sqlite3.Connection | None = None,
+    ) -> Catalogue:
+        if transaction is None:
+            with self.connection() as conn:
+                conn.execute("BEGIN IMMEDIATE")
+                return self.save_catalogue(catalogue, conn)
+        version = transaction.execute(
+            "SELECT COALESCE(MAX(version),0) + 1 FROM catalogues WHERE source=?",
+            (catalogue.source,),
+        ).fetchone()[0]
+        saved = catalogue.model_copy(update={"revision": version})
+        transaction.execute(
+            "INSERT INTO catalogues VALUES (?, ?, ?)",
+            (saved.source, version, saved.model_dump_json()),
+        )
         return saved
