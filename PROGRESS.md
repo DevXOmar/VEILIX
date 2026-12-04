@@ -33,3 +33,12 @@ Next phase: relationship evidence, expanded SQL lineage and security regressions
 - SQL intentionally rejects recursive CTEs, joins on derived relations, arbitrary functions and unverified set operations.
 
 Next phase: verify upstream dataset provenance and build BankBench releases.
+
+## Phase 5 — BankBench
+
+- Verified eight pinned upstream dataset repositories and documented their licenses, schemas and disposition. The release uses zero upstream records.
+- Generated and reproduced Smoke (120 transactions, 264 total rows), Standard (100,000, 150,100), Large (1,000,000, 1,250,400) and Stress (5,000,000, 5,500,800). Type, checksum, PK/FK, partition, identifier and balance reconciliation checks passed for each edition. The local release is under `data/bankbench`.
+- Passed 31 tests with PostgreSQL enabled, including release import and interrupted shard recovery.
+- Hugging Face confirmed account `ShaikOmar97` with a read-only token. Private staging failed and the repository lookup still returned 404. No saved alternate credential exists. A write-capable token is required before publishing.
+
+Next phase: evaluate the gateway and dataset, inspect the browser workflow and finalize release documentation.

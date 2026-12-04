@@ -292,5 +292,90 @@ def benchmark_run(ctx: typer.Context, source: str, repetitions: int = 3) -> None
     )
 
 
+@GROUPS["dataset"].command("prepare")
+def dataset_prepare(ctx: typer.Context, output: Path = Path("docs/bankbench/sources.json")) -> None:
+    from veilix.dataset.provenance import prepare
+
+    sources = prepare(output)
+    display(
+        ctx,
+        {
+            "sources": len(sources),
+            "verified": sum(s.get("availability") == "verified" for s in sources),
+        },
+    )
+
+
+@GROUPS["dataset"].command("generate")
+def dataset_generate(
+    ctx: typer.Context,
+    edition: str,
+    output: Path = Path("data/bankbench"),
+    seed: int = 790,
+    transactions: int | None = None,
+    provenance: Path | None = None,
+) -> None:
+    from veilix.dataset.generator import EDITIONS
+    from veilix.dataset.release import generate
+
+    if edition not in EDITIONS:
+        report(Error("unknown_edition"))
+    try:
+        manifest = generate(output, edition, seed, transactions, provenance)
+        display(ctx, {key: value for key, value in manifest.items() if key != "shards"})
+    except (OSError, ValueError):
+        report(Error("dataset_generation_failed"))
+
+
+@GROUPS["dataset"].command("verify")
+def dataset_verify(
+    ctx: typer.Context,
+    edition: str,
+    folder: Path = Path("data/bankbench"),
+    reproducible: bool = False,
+) -> None:
+    from veilix.dataset.release import verify
+
+    try:
+        display(ctx, verify(folder, edition, reproducible=reproducible))
+    except (OSError, ValueError):
+        report(Error("dataset_validation_failed"))
+
+
+@GROUPS["dataset"].command("provision")
+def dataset_provision(
+    ctx: typer.Context,
+    edition: str,
+    split: str,
+    folder: Path = Path("data/bankbench"),
+    sqlite_path: Path | None = None,
+    schema: str = "public",
+) -> None:
+    from veilix.dataset.release import load_bank
+
+    location = sqlite_path or os.getenv("VEILIX_PROVISION_URL")
+    if not location:
+        report(Error("set_sqlite_path_or_provision_url"))
+        return
+    try:
+        display(ctx, load_bank(folder, edition, split, location, schema))
+    except Exception:
+        report(Error("dataset_provision_failed"))
+
+
+@GROUPS["dataset"].command("publish")
+def dataset_publish(
+    ctx: typer.Context, folder: Path = Path("data/bankbench"), public: bool = False
+) -> None:
+    from veilix.dataset.publish import publish
+
+    try:
+        display(ctx, publish(folder, make_public=public))
+    except Error as error:
+        report(error)
+    except Exception as error:
+        report(Error(f"publication_failed_{type(error).__name__}"))
+
+
 if __name__ == "__main__":
     app()

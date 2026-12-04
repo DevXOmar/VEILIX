@@ -56,8 +56,9 @@ def gateway(request: pytest.FixtureRequest, tmp_path: Path):
         audit_keys={"1": SecretStr("a" * 32)},
     )
     try:
-        with TestClient(create_app(config)) as client:
-            runtime = client.app.state.service
+        application = create_app(config)
+        with TestClient(application) as client:
+            runtime = application.state.service
             tokens = {}
             for role in Role:
                 runtime.auth.create(

@@ -1,0 +1,4454 @@
+{
+  "format": 1,
+  "checked_at": "2026-12-04T18:40:50.729432+00:00",
+  "sources": [
+    {
+      "id": "adwaith06/indic-synthetic-profiles",
+      "url": "https://huggingface.co/datasets/adwaith06/indic-synthetic-profiles",
+      "disposition": "schema_reference",
+      "reason": "Synthetic Indian identity field inventory. Do not reuse identifiers.",
+      "synthetic_status": "Card describes Faker-generated records.",
+      "accepted_rows": 0,
+      "redistribution": "Upstream terms apply. No upstream records are redistributed.",
+      "availability": "verified",
+      "revision": "fe99b5bca2b7811ca55abc83473996258b30fbed",
+      "gated": false,
+      "private": false,
+      "license": "mit",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 2504
+        },
+        {
+          "path": "README.md",
+          "bytes": 6692
+        },
+        {
+          "path": "data.csv",
+          "bytes": 3406085
+        }
+      ],
+      "card": "https://huggingface.co/datasets/adwaith06/indic-synthetic-profiles/blob/fe99b5bca2b7811ca55abc83473996258b30fbed/README.md",
+      "card_sha256": "c7dd3768465694ffe79d9a73b36b07ed7986666ae73cff9abdc89f85ed0b0e3a",
+      "splits": [
+        {
+          "config": "default",
+          "split": "train"
+        }
+      ],
+      "viewer_status": 200,
+      "viewer_features": [
+        {
+          "feature_idx": 0,
+          "name": "name",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 1,
+          "name": "name_native",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 2,
+          "name": "gender",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 3,
+          "name": "dob",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 4,
+          "name": "age",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 5,
+          "name": "language",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 6,
+          "name": "aadhaar",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 7,
+          "name": "pan",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 8,
+          "name": "phone",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 9,
+          "name": "email",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 10,
+          "name": "address",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 11,
+          "name": "city",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 12,
+          "name": "state",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 13,
+          "name": "pincode",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 14,
+          "name": "bank_account_ifsc",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 15,
+          "name": "bank_account_account",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 16,
+          "name": "bank_account_bank",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 17,
+          "name": "upi_id",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 18,
+          "name": "employer",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 19,
+          "name": "job_title",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 20,
+          "name": "salary",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 21,
+          "name": "college",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 22,
+          "name": "degree",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      ],
+      "viewer_size": 10000
+    },
+    {
+      "id": "AgamiAI/Indian-Bank-Statements",
+      "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements",
+      "disposition": "schema_reference",
+      "reason": "Indian statement structure and payments vocabulary. Do not reuse statement rows.",
+      "synthetic_status": "Card identifies synthetic statements and generated transactions.",
+      "accepted_rows": 0,
+      "redistribution": "Upstream terms apply. No upstream records are redistributed.",
+      "availability": "verified",
+      "revision": "e921370fcd61cdeeb25a55fa34e476dfabf18be8",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 37261
+        },
+        {
+          "path": "README.md",
+          "bytes": 7436
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00001.json",
+          "bytes": 52412
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00001.pdf",
+          "bytes": 149533
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00002.json",
+          "bytes": 52251
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00002.pdf",
+          "bytes": 149606
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00003.json",
+          "bytes": 51249
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00003.pdf",
+          "bytes": 147211
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00004.json",
+          "bytes": 50363
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00004.pdf",
+          "bytes": 145629
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00005.json",
+          "bytes": 55039
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00005.pdf",
+          "bytes": 155017
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00006.json",
+          "bytes": 51368
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00006.pdf",
+          "bytes": 147505
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00007.json",
+          "bytes": 52328
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00007.pdf",
+          "bytes": 149520
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00008.json",
+          "bytes": 53597
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00008.pdf",
+          "bytes": 151960
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00009.json",
+          "bytes": 50997
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00009.pdf",
+          "bytes": 146892
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00010.json",
+          "bytes": 54131
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00010.pdf",
+          "bytes": 153344
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00011.json",
+          "bytes": 51438
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00011.pdf",
+          "bytes": 147676
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00012.json",
+          "bytes": 53450
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00012.pdf",
+          "bytes": 151986
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00013.json",
+          "bytes": 50641
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00013.pdf",
+          "bytes": 145949
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00014.json",
+          "bytes": 51544
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00014.pdf",
+          "bytes": 147830
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00015.json",
+          "bytes": 53452
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00015.pdf",
+          "bytes": 151728
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00016.json",
+          "bytes": 51442
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00016.pdf",
+          "bytes": 147359
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00017.json",
+          "bytes": 52122
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00017.pdf",
+          "bytes": 149071
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00018.json",
+          "bytes": 54037
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00018.pdf",
+          "bytes": 152993
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00019.json",
+          "bytes": 53533
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00019.pdf",
+          "bytes": 152128
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00020.json",
+          "bytes": 50521
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00020.pdf",
+          "bytes": 146153
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00021.json",
+          "bytes": 55180
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00021.pdf",
+          "bytes": 155204
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00022.json",
+          "bytes": 54679
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00022.pdf",
+          "bytes": 154215
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00023.json",
+          "bytes": 51844
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00023.pdf",
+          "bytes": 148782
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00024.json",
+          "bytes": 52830
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00024.pdf",
+          "bytes": 150596
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00025.json",
+          "bytes": 50609
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00025.pdf",
+          "bytes": 146297
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00026.json",
+          "bytes": 51469
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00026.pdf",
+          "bytes": 147674
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00027.json",
+          "bytes": 51773
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00027.pdf",
+          "bytes": 148273
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00028.json",
+          "bytes": 53568
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00028.pdf",
+          "bytes": 152165
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00029.json",
+          "bytes": 51643
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00029.pdf",
+          "bytes": 148118
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00030.json",
+          "bytes": 50950
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00030.pdf",
+          "bytes": 147085
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00031.json",
+          "bytes": 55397
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00031.pdf",
+          "bytes": 155642
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00032.json",
+          "bytes": 51887
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00032.pdf",
+          "bytes": 148651
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00033.json",
+          "bytes": 53202
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00033.pdf",
+          "bytes": 151191
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00034.json",
+          "bytes": 53632
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00034.pdf",
+          "bytes": 152080
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00035.json",
+          "bytes": 49924
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00035.pdf",
+          "bytes": 144641
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00036.json",
+          "bytes": 53247
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00036.pdf",
+          "bytes": 151464
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00037.json",
+          "bytes": 51040
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00037.pdf",
+          "bytes": 146901
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00038.json",
+          "bytes": 54322
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00038.pdf",
+          "bytes": 153210
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00039.json",
+          "bytes": 52718
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00039.pdf",
+          "bytes": 150582
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00040.json",
+          "bytes": 52696
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00040.pdf",
+          "bytes": 150027
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00041.json",
+          "bytes": 52519
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00041.pdf",
+          "bytes": 149920
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00042.json",
+          "bytes": 52440
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00042.pdf",
+          "bytes": 149724
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00043.json",
+          "bytes": 52731
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00043.pdf",
+          "bytes": 150380
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00044.json",
+          "bytes": 50299
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00044.pdf",
+          "bytes": 145406
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00045.json",
+          "bytes": 52300
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00045.pdf",
+          "bytes": 149365
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00046.json",
+          "bytes": 53298
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00046.pdf",
+          "bytes": 151387
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00047.json",
+          "bytes": 51321
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00047.pdf",
+          "bytes": 147360
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00048.json",
+          "bytes": 51579
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00048.pdf",
+          "bytes": 147732
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00049.json",
+          "bytes": 51149
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00049.pdf",
+          "bytes": 147228
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00050.json",
+          "bytes": 52631
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00050.pdf",
+          "bytes": 149970
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00051.json",
+          "bytes": 52703
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00051.pdf",
+          "bytes": 149959
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00052.json",
+          "bytes": 51619
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00052.pdf",
+          "bytes": 147837
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00053.json",
+          "bytes": 54419
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00053.pdf",
+          "bytes": 153665
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00054.json",
+          "bytes": 53182
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00054.pdf",
+          "bytes": 150964
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00055.json",
+          "bytes": 54557
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00055.pdf",
+          "bytes": 154010
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00056.json",
+          "bytes": 50376
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00056.pdf",
+          "bytes": 145472
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00057.json",
+          "bytes": 53273
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00057.pdf",
+          "bytes": 151656
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00058.json",
+          "bytes": 50790
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00058.pdf",
+          "bytes": 146682
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00059.json",
+          "bytes": 52048
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00059.pdf",
+          "bytes": 148869
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00060.json",
+          "bytes": 55361
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00060.pdf",
+          "bytes": 155511
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00061.json",
+          "bytes": 52885
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00061.pdf",
+          "bytes": 150642
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00062.json",
+          "bytes": 53991
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00062.pdf",
+          "bytes": 152625
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00063.json",
+          "bytes": 53402
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00063.pdf",
+          "bytes": 151660
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00064.json",
+          "bytes": 54118
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00064.pdf",
+          "bytes": 153292
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00065.json",
+          "bytes": 51840
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00065.pdf",
+          "bytes": 148500
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00066.json",
+          "bytes": 50365
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00066.pdf",
+          "bytes": 145418
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00067.json",
+          "bytes": 53768
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00067.pdf",
+          "bytes": 152366
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00068.json",
+          "bytes": 52161
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00068.pdf",
+          "bytes": 149192
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00069.json",
+          "bytes": 53985
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00069.pdf",
+          "bytes": 152726
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00070.json",
+          "bytes": 50721
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00070.pdf",
+          "bytes": 146501
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00071.json",
+          "bytes": 51202
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00071.pdf",
+          "bytes": 147235
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00072.json",
+          "bytes": 50818
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00072.pdf",
+          "bytes": 146334
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00073.json",
+          "bytes": 55673
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00073.pdf",
+          "bytes": 156048
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00074.json",
+          "bytes": 55458
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00074.pdf",
+          "bytes": 155786
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00075.json",
+          "bytes": 54568
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00075.pdf",
+          "bytes": 154137
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00076.json",
+          "bytes": 52945
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00076.pdf",
+          "bytes": 150704
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00077.json",
+          "bytes": 53116
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00077.pdf",
+          "bytes": 150972
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00078.json",
+          "bytes": 52264
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00078.pdf",
+          "bytes": 149337
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00079.json",
+          "bytes": 51719
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00079.pdf",
+          "bytes": 148254
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00080.json",
+          "bytes": 52836
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00080.pdf",
+          "bytes": 150717
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00081.json",
+          "bytes": 52788
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00081.pdf",
+          "bytes": 150771
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00082.json",
+          "bytes": 50322
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00082.pdf",
+          "bytes": 145338
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00083.json",
+          "bytes": 53391
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00083.pdf",
+          "bytes": 151678
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00084.json",
+          "bytes": 50820
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00084.pdf",
+          "bytes": 146361
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00085.json",
+          "bytes": 54057
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00085.pdf",
+          "bytes": 152906
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00086.json",
+          "bytes": 51164
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00086.pdf",
+          "bytes": 146962
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00087.json",
+          "bytes": 51497
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00087.pdf",
+          "bytes": 147976
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00088.json",
+          "bytes": 49765
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00088.pdf",
+          "bytes": 144067
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00089.json",
+          "bytes": 51784
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00089.pdf",
+          "bytes": 148499
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00090.json",
+          "bytes": 50234
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00090.pdf",
+          "bytes": 145352
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00091.json",
+          "bytes": 52703
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00091.pdf",
+          "bytes": 150306
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00092.json",
+          "bytes": 51830
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00092.pdf",
+          "bytes": 148453
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00093.json",
+          "bytes": 53382
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00093.pdf",
+          "bytes": 151888
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00094.json",
+          "bytes": 51123
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00094.pdf",
+          "bytes": 147235
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00095.json",
+          "bytes": 53167
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00095.pdf",
+          "bytes": 151012
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00096.json",
+          "bytes": 51161
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00096.pdf",
+          "bytes": 147332
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00097.json",
+          "bytes": 53765
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00097.pdf",
+          "bytes": 152174
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00098.json",
+          "bytes": 52502
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00098.pdf",
+          "bytes": 149715
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00099.json",
+          "bytes": 53116
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00099.pdf",
+          "bytes": 151086
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00100.json",
+          "bytes": 52489
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type1/00100.pdf",
+          "bytes": 149697
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00001.json",
+          "bytes": 66502
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00001.pdf",
+          "bytes": 139851
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00002.json",
+          "bytes": 69142
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00002.pdf",
+          "bytes": 143814
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00003.json",
+          "bytes": 67395
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00003.pdf",
+          "bytes": 141495
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00004.json",
+          "bytes": 64678
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00004.pdf",
+          "bytes": 137338
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00005.json",
+          "bytes": 64900
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00005.pdf",
+          "bytes": 136756
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00006.json",
+          "bytes": 65451
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00006.pdf",
+          "bytes": 137164
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00007.json",
+          "bytes": 65909
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00007.pdf",
+          "bytes": 138617
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00008.json",
+          "bytes": 65849
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00008.pdf",
+          "bytes": 138116
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00009.json",
+          "bytes": 67855
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00009.pdf",
+          "bytes": 142188
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00010.json",
+          "bytes": 69570
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00010.pdf",
+          "bytes": 144623
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00011.json",
+          "bytes": 65400
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00011.pdf",
+          "bytes": 138543
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00012.json",
+          "bytes": 66731
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00012.pdf",
+          "bytes": 140199
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00013.json",
+          "bytes": 70697
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00013.pdf",
+          "bytes": 146054
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00014.json",
+          "bytes": 65986
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00014.pdf",
+          "bytes": 139320
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00015.json",
+          "bytes": 65228
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00015.pdf",
+          "bytes": 136664
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00016.json",
+          "bytes": 67911
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00016.pdf",
+          "bytes": 142161
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00017.json",
+          "bytes": 65563
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00017.pdf",
+          "bytes": 138661
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00018.json",
+          "bytes": 65018
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00018.pdf",
+          "bytes": 137540
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00019.json",
+          "bytes": 68844
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00019.pdf",
+          "bytes": 143567
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00020.json",
+          "bytes": 67783
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00020.pdf",
+          "bytes": 142019
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00021.json",
+          "bytes": 68796
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00021.pdf",
+          "bytes": 143411
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00022.json",
+          "bytes": 66293
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00022.pdf",
+          "bytes": 139461
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00023.json",
+          "bytes": 64961
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00023.pdf",
+          "bytes": 137691
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00024.json",
+          "bytes": 67232
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00024.pdf",
+          "bytes": 141227
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00025.json",
+          "bytes": 67139
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00025.pdf",
+          "bytes": 140844
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00026.json",
+          "bytes": 69526
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00026.pdf",
+          "bytes": 144525
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00027.json",
+          "bytes": 65367
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00027.pdf",
+          "bytes": 138575
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00028.json",
+          "bytes": 64760
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00028.pdf",
+          "bytes": 136359
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00029.json",
+          "bytes": 65411
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00029.pdf",
+          "bytes": 137261
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00030.json",
+          "bytes": 67333
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00030.pdf",
+          "bytes": 141005
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00031.json",
+          "bytes": 68940
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00031.pdf",
+          "bytes": 143856
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00032.json",
+          "bytes": 64503
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00032.pdf",
+          "bytes": 134259
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00033.json",
+          "bytes": 64838
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00033.pdf",
+          "bytes": 136666
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00034.json",
+          "bytes": 66921
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00034.pdf",
+          "bytes": 140828
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00035.json",
+          "bytes": 68905
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00035.pdf",
+          "bytes": 143760
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00036.json",
+          "bytes": 69879
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00036.pdf",
+          "bytes": 145030
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00037.json",
+          "bytes": 69514
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00037.pdf",
+          "bytes": 144225
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00038.json",
+          "bytes": 68488
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00038.pdf",
+          "bytes": 142967
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00039.json",
+          "bytes": 69810
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00039.pdf",
+          "bytes": 144640
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00040.json",
+          "bytes": 67589
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00040.pdf",
+          "bytes": 141431
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00041.json",
+          "bytes": 66258
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00041.pdf",
+          "bytes": 139930
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00042.json",
+          "bytes": 65463
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00042.pdf",
+          "bytes": 138456
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00043.json",
+          "bytes": 66184
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00043.pdf",
+          "bytes": 139569
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00044.json",
+          "bytes": 68962
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00044.pdf",
+          "bytes": 143790
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00045.json",
+          "bytes": 65736
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00045.pdf",
+          "bytes": 139030
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00046.json",
+          "bytes": 68645
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00046.pdf",
+          "bytes": 142859
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00047.json",
+          "bytes": 64837
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00047.pdf",
+          "bytes": 137025
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00048.json",
+          "bytes": 65170
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00048.pdf",
+          "bytes": 138018
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00049.json",
+          "bytes": 64070
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00049.pdf",
+          "bytes": 133721
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00050.json",
+          "bytes": 64642
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00050.pdf",
+          "bytes": 137426
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00051.json",
+          "bytes": 66745
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00051.pdf",
+          "bytes": 140045
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00052.json",
+          "bytes": 66426
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00052.pdf",
+          "bytes": 139528
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00053.json",
+          "bytes": 67020
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00053.pdf",
+          "bytes": 140525
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00054.json",
+          "bytes": 65976
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00054.pdf",
+          "bytes": 139363
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00055.json",
+          "bytes": 69431
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00055.pdf",
+          "bytes": 144349
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00056.json",
+          "bytes": 71275
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00056.pdf",
+          "bytes": 147226
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00057.json",
+          "bytes": 71174
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00057.pdf",
+          "bytes": 147020
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00058.json",
+          "bytes": 64621
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00058.pdf",
+          "bytes": 137129
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00059.json",
+          "bytes": 67694
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00059.pdf",
+          "bytes": 141330
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00060.json",
+          "bytes": 63788
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00060.pdf",
+          "bytes": 134438
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00061.json",
+          "bytes": 64032
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00061.pdf",
+          "bytes": 135163
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00062.json",
+          "bytes": 66221
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00062.pdf",
+          "bytes": 139738
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00063.json",
+          "bytes": 67868
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00063.pdf",
+          "bytes": 142035
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00064.json",
+          "bytes": 67124
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00064.pdf",
+          "bytes": 140837
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00065.json",
+          "bytes": 66571
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00065.pdf",
+          "bytes": 140206
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00066.json",
+          "bytes": 68595
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00066.pdf",
+          "bytes": 143143
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00067.json",
+          "bytes": 70497
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00067.pdf",
+          "bytes": 145582
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00068.json",
+          "bytes": 66192
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00068.pdf",
+          "bytes": 139129
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00069.json",
+          "bytes": 68301
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00069.pdf",
+          "bytes": 142694
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00070.json",
+          "bytes": 68928
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00070.pdf",
+          "bytes": 143672
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00071.json",
+          "bytes": 68803
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00071.pdf",
+          "bytes": 143411
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00072.json",
+          "bytes": 67625
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00072.pdf",
+          "bytes": 141416
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00073.json",
+          "bytes": 67096
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00073.pdf",
+          "bytes": 140717
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00074.json",
+          "bytes": 67017
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00074.pdf",
+          "bytes": 140668
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00075.json",
+          "bytes": 65428
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00075.pdf",
+          "bytes": 137403
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00076.json",
+          "bytes": 64809
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00076.pdf",
+          "bytes": 136479
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00077.json",
+          "bytes": 65077
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00077.pdf",
+          "bytes": 137908
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00078.json",
+          "bytes": 65707
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00078.pdf",
+          "bytes": 138915
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00079.json",
+          "bytes": 67104
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00079.pdf",
+          "bytes": 141006
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00080.json",
+          "bytes": 67693
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00080.pdf",
+          "bytes": 141961
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00081.json",
+          "bytes": 65858
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00081.pdf",
+          "bytes": 137972
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00082.json",
+          "bytes": 67296
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00082.pdf",
+          "bytes": 141309
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00083.json",
+          "bytes": 66595
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00083.pdf",
+          "bytes": 140296
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00084.json",
+          "bytes": 65437
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00084.pdf",
+          "bytes": 138581
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00085.json",
+          "bytes": 64937
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00085.pdf",
+          "bytes": 134390
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00086.json",
+          "bytes": 68314
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00086.pdf",
+          "bytes": 142646
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00087.json",
+          "bytes": 64777
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00087.pdf",
+          "bytes": 134473
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00088.json",
+          "bytes": 65228
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00088.pdf",
+          "bytes": 135052
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00089.json",
+          "bytes": 65349
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00089.pdf",
+          "bytes": 138556
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00090.json",
+          "bytes": 66195
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00090.pdf",
+          "bytes": 138560
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00091.json",
+          "bytes": 68791
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00091.pdf",
+          "bytes": 143155
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00092.json",
+          "bytes": 67089
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00092.pdf",
+          "bytes": 140798
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00093.json",
+          "bytes": 64620
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00093.pdf",
+          "bytes": 136174
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00094.json",
+          "bytes": 69487
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00094.pdf",
+          "bytes": 144097
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00095.json",
+          "bytes": 63663
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00095.pdf",
+          "bytes": 132501
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00096.json",
+          "bytes": 64555
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00096.pdf",
+          "bytes": 137275
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00097.json",
+          "bytes": 66265
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00097.pdf",
+          "bytes": 139741
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00098.json",
+          "bytes": 69542
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00098.pdf",
+          "bytes": 143932
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00099.json",
+          "bytes": 67013
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00099.pdf",
+          "bytes": 140468
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00100.json",
+          "bytes": 68608
+        },
+        {
+          "path": "train/India_Bank_Statement_Digital_Type2/00100.pdf",
+          "bytes": 143038
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00001.json",
+          "bytes": 52412
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00001.pdf",
+          "bytes": 6546361
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00002.json",
+          "bytes": 52251
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00002.pdf",
+          "bytes": 6189058
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00003.json",
+          "bytes": 51249
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00003.pdf",
+          "bytes": 7272066
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00004.json",
+          "bytes": 50363
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00004.pdf",
+          "bytes": 6209420
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00005.json",
+          "bytes": 55039
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00005.pdf",
+          "bytes": 6546806
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00006.json",
+          "bytes": 51368
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00006.pdf",
+          "bytes": 6779710
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00007.json",
+          "bytes": 52328
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00007.pdf",
+          "bytes": 7026906
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00008.json",
+          "bytes": 53597
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00008.pdf",
+          "bytes": 7570428
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00009.json",
+          "bytes": 50997
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00009.pdf",
+          "bytes": 6164470
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00010.json",
+          "bytes": 54131
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00010.pdf",
+          "bytes": 8304770
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00011.json",
+          "bytes": 51438
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00011.pdf",
+          "bytes": 7120714
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00012.json",
+          "bytes": 53450
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00012.pdf",
+          "bytes": 6235473
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00013.json",
+          "bytes": 50641
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00013.pdf",
+          "bytes": 6448752
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00014.json",
+          "bytes": 51544
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00014.pdf",
+          "bytes": 6147726
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00015.json",
+          "bytes": 53452
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00015.pdf",
+          "bytes": 5411175
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00016.json",
+          "bytes": 51442
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00016.pdf",
+          "bytes": 7057078
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00017.json",
+          "bytes": 52122
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00017.pdf",
+          "bytes": 5797003
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00018.json",
+          "bytes": 54037
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00018.pdf",
+          "bytes": 6736449
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00019.json",
+          "bytes": 53533
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00019.pdf",
+          "bytes": 5767768
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00020.json",
+          "bytes": 50521
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00020.pdf",
+          "bytes": 6011432
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00021.json",
+          "bytes": 55180
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00021.pdf",
+          "bytes": 5971441
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00022.json",
+          "bytes": 54679
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00022.pdf",
+          "bytes": 5733639
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00023.json",
+          "bytes": 51844
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00023.pdf",
+          "bytes": 7235694
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00024.json",
+          "bytes": 52830
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00024.pdf",
+          "bytes": 6774895
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00025.json",
+          "bytes": 50609
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00025.pdf",
+          "bytes": 5597163
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00026.json",
+          "bytes": 51469
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00026.pdf",
+          "bytes": 6770154
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00027.json",
+          "bytes": 51773
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00027.pdf",
+          "bytes": 6436692
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00028.json",
+          "bytes": 53568
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00028.pdf",
+          "bytes": 6483594
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00029.json",
+          "bytes": 51643
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00029.pdf",
+          "bytes": 6985836
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00030.json",
+          "bytes": 50950
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00030.pdf",
+          "bytes": 6338173
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00031.json",
+          "bytes": 55397
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00031.pdf",
+          "bytes": 5611631
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00032.json",
+          "bytes": 51887
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00032.pdf",
+          "bytes": 7472696
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00033.json",
+          "bytes": 53202
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00033.pdf",
+          "bytes": 6353005
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00034.json",
+          "bytes": 53632
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00034.pdf",
+          "bytes": 7454157
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00035.json",
+          "bytes": 49924
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00035.pdf",
+          "bytes": 5904329
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00036.json",
+          "bytes": 53247
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00036.pdf",
+          "bytes": 7016805
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00037.json",
+          "bytes": 51040
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00037.pdf",
+          "bytes": 5967291
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00038.json",
+          "bytes": 54322
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00038.pdf",
+          "bytes": 6496053
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00039.json",
+          "bytes": 52718
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00039.pdf",
+          "bytes": 6039185
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00040.json",
+          "bytes": 52696
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00040.pdf",
+          "bytes": 6919131
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00041.json",
+          "bytes": 52519
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00041.pdf",
+          "bytes": 5758057
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00042.json",
+          "bytes": 52440
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00042.pdf",
+          "bytes": 7621477
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00043.json",
+          "bytes": 52731
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00043.pdf",
+          "bytes": 7219471
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00044.json",
+          "bytes": 50299
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00044.pdf",
+          "bytes": 6850623
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00045.json",
+          "bytes": 52300
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00045.pdf",
+          "bytes": 6381861
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00046.json",
+          "bytes": 53298
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00046.pdf",
+          "bytes": 6218173
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00047.json",
+          "bytes": 51321
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00047.pdf",
+          "bytes": 7588685
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00048.json",
+          "bytes": 51579
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00048.pdf",
+          "bytes": 5587183
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00049.json",
+          "bytes": 51149
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00049.pdf",
+          "bytes": 6750359
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00050.json",
+          "bytes": 52631
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00050.pdf",
+          "bytes": 7092561
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00051.json",
+          "bytes": 52703
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00051.pdf",
+          "bytes": 6318764
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00052.json",
+          "bytes": 51619
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00052.pdf",
+          "bytes": 7528282
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00053.json",
+          "bytes": 54419
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00053.pdf",
+          "bytes": 5702312
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00054.json",
+          "bytes": 53182
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00054.pdf",
+          "bytes": 6265974
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00055.json",
+          "bytes": 54557
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00055.pdf",
+          "bytes": 7259448
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00056.json",
+          "bytes": 50376
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00056.pdf",
+          "bytes": 7261167
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00057.json",
+          "bytes": 53273
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00057.pdf",
+          "bytes": 8052264
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00058.json",
+          "bytes": 50790
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00058.pdf",
+          "bytes": 5920909
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00059.json",
+          "bytes": 52048
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00059.pdf",
+          "bytes": 5797627
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00060.json",
+          "bytes": 55361
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00060.pdf",
+          "bytes": 6269101
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00061.json",
+          "bytes": 52885
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00061.pdf",
+          "bytes": 5596146
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00062.json",
+          "bytes": 53991
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00062.pdf",
+          "bytes": 5845156
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00063.json",
+          "bytes": 53402
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00063.pdf",
+          "bytes": 5853496
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00064.json",
+          "bytes": 54118
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00064.pdf",
+          "bytes": 6452998
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00065.json",
+          "bytes": 51840
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00065.pdf",
+          "bytes": 5980788
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00066.json",
+          "bytes": 50365
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00066.pdf",
+          "bytes": 5913550
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00067.json",
+          "bytes": 53768
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00067.pdf",
+          "bytes": 7417802
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00068.json",
+          "bytes": 52161
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00068.pdf",
+          "bytes": 6410138
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00069.json",
+          "bytes": 53985
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00069.pdf",
+          "bytes": 7676344
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00070.json",
+          "bytes": 50721
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00070.pdf",
+          "bytes": 8092050
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00071.json",
+          "bytes": 51202
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00071.pdf",
+          "bytes": 6858052
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00072.json",
+          "bytes": 50818
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00072.pdf",
+          "bytes": 6000874
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00073.json",
+          "bytes": 55673
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00073.pdf",
+          "bytes": 6082110
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00074.json",
+          "bytes": 55458
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00074.pdf",
+          "bytes": 6477181
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00075.json",
+          "bytes": 54568
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00075.pdf",
+          "bytes": 5942327
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00076.json",
+          "bytes": 52945
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00076.pdf",
+          "bytes": 5974760
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00077.json",
+          "bytes": 53116
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00077.pdf",
+          "bytes": 7234024
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00078.json",
+          "bytes": 52264
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00078.pdf",
+          "bytes": 6471991
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00079.json",
+          "bytes": 51719
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00079.pdf",
+          "bytes": 6671689
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00080.json",
+          "bytes": 52836
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00080.pdf",
+          "bytes": 5556206
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00081.json",
+          "bytes": 52788
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00081.pdf",
+          "bytes": 6529332
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00082.json",
+          "bytes": 50322
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00082.pdf",
+          "bytes": 6185530
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00083.json",
+          "bytes": 53391
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00083.pdf",
+          "bytes": 6442323
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00084.json",
+          "bytes": 50820
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00084.pdf",
+          "bytes": 6305530
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00085.json",
+          "bytes": 54057
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00085.pdf",
+          "bytes": 7054138
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00086.json",
+          "bytes": 51164
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00086.pdf",
+          "bytes": 5466188
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00087.json",
+          "bytes": 51497
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00087.pdf",
+          "bytes": 7449417
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00088.json",
+          "bytes": 49765
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00088.pdf",
+          "bytes": 6099341
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00089.json",
+          "bytes": 51784
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00089.pdf",
+          "bytes": 5909049
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00090.json",
+          "bytes": 50234
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00090.pdf",
+          "bytes": 6165996
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00091.json",
+          "bytes": 52703
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00091.pdf",
+          "bytes": 7544005
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00092.json",
+          "bytes": 51830
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00092.pdf",
+          "bytes": 7248967
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00093.json",
+          "bytes": 53382
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00093.pdf",
+          "bytes": 7375559
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00094.json",
+          "bytes": 51123
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00094.pdf",
+          "bytes": 6429178
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00095.json",
+          "bytes": 53167
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00095.pdf",
+          "bytes": 6484442
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00096.json",
+          "bytes": 51161
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00096.pdf",
+          "bytes": 6167731
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00097.json",
+          "bytes": 53765
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00097.pdf",
+          "bytes": 6416872
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00098.json",
+          "bytes": 52502
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00098.pdf",
+          "bytes": 8243993
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00099.json",
+          "bytes": 53116
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00099.pdf",
+          "bytes": 6139456
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00100.json",
+          "bytes": 52489
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type1/00100.pdf",
+          "bytes": 6883000
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00001.json",
+          "bytes": 66502
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00001.pdf",
+          "bytes": 6342066
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00002.json",
+          "bytes": 69142
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00002.pdf",
+          "bytes": 6437604
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00003.json",
+          "bytes": 67395
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00003.pdf",
+          "bytes": 6806991
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00004.json",
+          "bytes": 64678
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00004.pdf",
+          "bytes": 6902865
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00005.json",
+          "bytes": 64900
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00005.pdf",
+          "bytes": 6304751
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00006.json",
+          "bytes": 65451
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00006.pdf",
+          "bytes": 5779767
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00007.json",
+          "bytes": 65909
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00007.pdf",
+          "bytes": 6645603
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00008.json",
+          "bytes": 65849
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00008.pdf",
+          "bytes": 6723159
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00009.json",
+          "bytes": 67855
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00009.pdf",
+          "bytes": 6574241
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00010.json",
+          "bytes": 69570
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00010.pdf",
+          "bytes": 6013045
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00011.json",
+          "bytes": 65400
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00011.pdf",
+          "bytes": 6214828
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00012.json",
+          "bytes": 66731
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00012.pdf",
+          "bytes": 5418588
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00013.json",
+          "bytes": 70697
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00013.pdf",
+          "bytes": 6766462
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00014.json",
+          "bytes": 65986
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00014.pdf",
+          "bytes": 5805034
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00015.json",
+          "bytes": 65228
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00015.pdf",
+          "bytes": 6631704
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00016.json",
+          "bytes": 67911
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00016.pdf",
+          "bytes": 7517394
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00017.json",
+          "bytes": 65563
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00017.pdf",
+          "bytes": 6958007
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00018.json",
+          "bytes": 65018
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00018.pdf",
+          "bytes": 7859903
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00019.json",
+          "bytes": 68844
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00019.pdf",
+          "bytes": 6763921
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00020.json",
+          "bytes": 67783
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00020.pdf",
+          "bytes": 7305139
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00021.json",
+          "bytes": 68796
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00021.pdf",
+          "bytes": 7483583
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00022.json",
+          "bytes": 66293
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00022.pdf",
+          "bytes": 8224462
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00023.json",
+          "bytes": 64961
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00023.pdf",
+          "bytes": 7079926
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00024.json",
+          "bytes": 67232
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00024.pdf",
+          "bytes": 6718672
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00025.json",
+          "bytes": 67139
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00025.pdf",
+          "bytes": 6500969
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00026.json",
+          "bytes": 69526
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00026.pdf",
+          "bytes": 6429391
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00027.json",
+          "bytes": 65367
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00027.pdf",
+          "bytes": 6743349
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00028.json",
+          "bytes": 64760
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00028.pdf",
+          "bytes": 6426803
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00029.json",
+          "bytes": 65411
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00029.pdf",
+          "bytes": 5664912
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00030.json",
+          "bytes": 67333
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00030.pdf",
+          "bytes": 6370190
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00031.json",
+          "bytes": 68940
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00031.pdf",
+          "bytes": 5821560
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00032.json",
+          "bytes": 64503
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00032.pdf",
+          "bytes": 6313562
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00033.json",
+          "bytes": 64838
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00033.pdf",
+          "bytes": 6332754
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00034.json",
+          "bytes": 66921
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00034.pdf",
+          "bytes": 7675751
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00035.json",
+          "bytes": 68905
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00035.pdf",
+          "bytes": 7445544
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00036.json",
+          "bytes": 69879
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00036.pdf",
+          "bytes": 5881757
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00037.json",
+          "bytes": 69514
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00037.pdf",
+          "bytes": 5558036
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00038.json",
+          "bytes": 68488
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00038.pdf",
+          "bytes": 6463223
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00039.json",
+          "bytes": 69810
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00039.pdf",
+          "bytes": 6298657
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00040.json",
+          "bytes": 67589
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00040.pdf",
+          "bytes": 5984239
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00041.json",
+          "bytes": 66258
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00041.pdf",
+          "bytes": 7286171
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00042.json",
+          "bytes": 65463
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00042.pdf",
+          "bytes": 5323313
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00043.json",
+          "bytes": 66184
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00043.pdf",
+          "bytes": 7186667
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00044.json",
+          "bytes": 68962
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00044.pdf",
+          "bytes": 5764782
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00045.json",
+          "bytes": 65736
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00045.pdf",
+          "bytes": 7468294
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00046.json",
+          "bytes": 68645
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00046.pdf",
+          "bytes": 6953414
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00047.json",
+          "bytes": 64837
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00047.pdf",
+          "bytes": 7180040
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00048.json",
+          "bytes": 65170
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00048.pdf",
+          "bytes": 6098548
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00049.json",
+          "bytes": 64070
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00049.pdf",
+          "bytes": 4973061
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00050.json",
+          "bytes": 64642
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00050.pdf",
+          "bytes": 6268736
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00051.json",
+          "bytes": 66745
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00051.pdf",
+          "bytes": 7889317
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00052.json",
+          "bytes": 66426
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00052.pdf",
+          "bytes": 5616670
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00053.json",
+          "bytes": 67020
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00053.pdf",
+          "bytes": 8091816
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00054.json",
+          "bytes": 65976
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00054.pdf",
+          "bytes": 6295627
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00055.json",
+          "bytes": 69431
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00055.pdf",
+          "bytes": 6881061
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00056.json",
+          "bytes": 71275
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00056.pdf",
+          "bytes": 7815574
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00057.json",
+          "bytes": 71174
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00057.pdf",
+          "bytes": 6643305
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00058.json",
+          "bytes": 64621
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00058.pdf",
+          "bytes": 5861489
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00059.json",
+          "bytes": 67694
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00059.pdf",
+          "bytes": 7511285
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00060.json",
+          "bytes": 63788
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00060.pdf",
+          "bytes": 6075037
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00061.json",
+          "bytes": 64032
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00061.pdf",
+          "bytes": 7326797
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00062.json",
+          "bytes": 66221
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00062.pdf",
+          "bytes": 7029945
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00063.json",
+          "bytes": 67868
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00063.pdf",
+          "bytes": 6480925
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00064.json",
+          "bytes": 67124
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00064.pdf",
+          "bytes": 7536283
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00065.json",
+          "bytes": 66571
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00065.pdf",
+          "bytes": 6336542
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00066.json",
+          "bytes": 68595
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00066.pdf",
+          "bytes": 7825078
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00067.json",
+          "bytes": 70497
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00067.pdf",
+          "bytes": 7126638
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00068.json",
+          "bytes": 66192
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00068.pdf",
+          "bytes": 5796031
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00069.json",
+          "bytes": 68301
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00069.pdf",
+          "bytes": 6797435
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00070.json",
+          "bytes": 68928
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00070.pdf",
+          "bytes": 5978484
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00071.json",
+          "bytes": 68803
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00071.pdf",
+          "bytes": 6640040
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00072.json",
+          "bytes": 67625
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00072.pdf",
+          "bytes": 6033564
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00073.json",
+          "bytes": 67096
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00073.pdf",
+          "bytes": 7273906
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00074.json",
+          "bytes": 67017
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00074.pdf",
+          "bytes": 5878054
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00075.json",
+          "bytes": 65428
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00075.pdf",
+          "bytes": 5547646
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00076.json",
+          "bytes": 64809
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00076.pdf",
+          "bytes": 7543644
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00077.json",
+          "bytes": 65077
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00077.pdf",
+          "bytes": 6295565
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00078.json",
+          "bytes": 65707
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00078.pdf",
+          "bytes": 8086060
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00079.json",
+          "bytes": 67104
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00079.pdf",
+          "bytes": 6167364
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00080.json",
+          "bytes": 67693
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00080.pdf",
+          "bytes": 6727114
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00081.json",
+          "bytes": 65858
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00081.pdf",
+          "bytes": 6428604
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00082.json",
+          "bytes": 67296
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00082.pdf",
+          "bytes": 6245874
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00083.json",
+          "bytes": 66595
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00083.pdf",
+          "bytes": 6788168
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00084.json",
+          "bytes": 65437
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00084.pdf",
+          "bytes": 6848887
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00085.json",
+          "bytes": 64937
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00085.pdf",
+          "bytes": 5588658
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00086.json",
+          "bytes": 68314
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00086.pdf",
+          "bytes": 6325264
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00087.json",
+          "bytes": 64777
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00087.pdf",
+          "bytes": 5708587
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00088.json",
+          "bytes": 65228
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00088.pdf",
+          "bytes": 4795439
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00089.json",
+          "bytes": 65349
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00089.pdf",
+          "bytes": 7985999
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00090.json",
+          "bytes": 66195
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00090.pdf",
+          "bytes": 7919868
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00091.json",
+          "bytes": 68791
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00091.pdf",
+          "bytes": 5765546
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00092.json",
+          "bytes": 67089
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00092.pdf",
+          "bytes": 6292756
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00093.json",
+          "bytes": 64620
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00093.pdf",
+          "bytes": 6753774
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00094.json",
+          "bytes": 69487
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00094.pdf",
+          "bytes": 6011122
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00095.json",
+          "bytes": 63663
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00095.pdf",
+          "bytes": 5826651
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00096.json",
+          "bytes": 64555
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00096.pdf",
+          "bytes": 6523837
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00097.json",
+          "bytes": 66265
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00097.pdf",
+          "bytes": 6639055
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00098.json",
+          "bytes": 69542
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00098.pdf",
+          "bytes": 7445800
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00099.json",
+          "bytes": 67013
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00099.pdf",
+          "bytes": 6320583
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00100.json",
+          "bytes": 68608
+        },
+        {
+          "path": "train/India_Bank_Statement_Scanned_Type2/00100.pdf",
+          "bytes": 8093513
+        }
+      ],
+      "card": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/blob/e921370fcd61cdeeb25a55fa34e476dfabf18be8/README.md",
+      "card_sha256": "1768c490aeff5d54eedaf7438c3159c1d9e8f90c7ecefa4694f59a2d4ca67e33",
+      "splits": [
+        {
+          "config": "default",
+          "split": "train"
+        }
+      ],
+      "viewer_status": 200,
+      "viewer_features": [
+        {
+          "feature_idx": 0,
+          "name": "bank_name",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 1,
+          "name": "account_holder",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 2,
+          "name": "account_holder_address",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 3,
+          "name": "account_number",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 4,
+          "name": "ifsc_code",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 5,
+          "name": "micr_code",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 6,
+          "name": "branch_name",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 7,
+          "name": "branch_code",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 8,
+          "name": "branch_phone",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 9,
+          "name": "account_type",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 10,
+          "name": "currency",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 11,
+          "name": "customer_id",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 12,
+          "name": "opening_balance",
+          "type": {
+            "dtype": "float64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 13,
+          "name": "closing_balance",
+          "type": {
+            "dtype": "float64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 14,
+          "name": "start_date",
+          "type": {
+            "dtype": "timestamp[us]",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 15,
+          "name": "end_date",
+          "type": {
+            "dtype": "timestamp[us]",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 16,
+          "name": "statement_date",
+          "type": {
+            "dtype": "timestamp[us]",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 17,
+          "name": "interest_rate",
+          "type": {
+            "dtype": "float64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 18,
+          "name": "transactions",
+          "type": {
+            "feature": {
+              "balance": {
+                "dtype": "float64",
+                "_type": "Value"
+              },
+              "branch_code": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "cheque_no": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "credit": {
+                "dtype": "float64",
+                "_type": "Value"
+              },
+              "date": {
+                "dtype": "timestamp[us]",
+                "_type": "Value"
+              },
+              "debit": {
+                "dtype": "float64",
+                "_type": "Value"
+              },
+              "description": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "failed": {
+                "dtype": "bool",
+                "_type": "Value"
+              },
+              "value_date": {
+                "dtype": "timestamp[us]",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          }
+        }
+      ],
+      "viewer_size": 0
+    },
+    {
+      "id": "PolyAI/banking77",
+      "url": "https://huggingface.co/datasets/PolyAI/banking77",
+      "disposition": "intent_reference",
+      "reason": "Banking support intents. Does not provide a relational financial corpus.",
+      "synthetic_status": "Intent-labelled utterances. Synthetic identity provenance is not established.",
+      "accepted_rows": 0,
+      "redistribution": "Upstream terms apply. No upstream records are redistributed.",
+      "availability": "verified",
+      "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+      "gated": false,
+      "private": false,
+      "license": [
+        "cc-by-4.0"
+      ],
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 1566
+        },
+        {
+          "path": "README.md",
+          "bytes": 13049
+        },
+        {
+          "path": "data/test-00000-of-00001.parquet",
+          "bytes": 92409
+        },
+        {
+          "path": "data/train-00000-of-00001.parquet",
+          "bytes": 293553
+        }
+      ],
+      "card": "https://huggingface.co/datasets/PolyAI/banking77/blob/1846984189f2bc0ac51c6fc3a600fa9e1714e0c6/README.md",
+      "card_sha256": "f3786a5327fd6533c7c0ff3ff654e20ee3d1261d2fa41667381f59a2e42364e1",
+      "splits": [
+        {
+          "config": "default",
+          "split": "train"
+        },
+        {
+          "config": "default",
+          "split": "test"
+        }
+      ],
+      "viewer_status": 200,
+      "viewer_features": [
+        {
+          "feature_idx": 0,
+          "name": "text",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 1,
+          "name": "label",
+          "type": {
+            "names": [
+              "activate_my_card",
+              "age_limit",
+              "apple_pay_or_google_pay",
+              "atm_support",
+              "automatic_top_up",
+              "balance_not_updated_after_bank_transfer",
+              "balance_not_updated_after_cheque_or_cash_deposit",
+              "beneficiary_not_allowed",
+              "cancel_transfer",
+              "card_about_to_expire",
+              "card_acceptance",
+              "card_arrival",
+              "card_delivery_estimate",
+              "card_linking",
+              "card_not_working",
+              "card_payment_fee_charged",
+              "card_payment_not_recognised",
+              "card_payment_wrong_exchange_rate",
+              "card_swallowed",
+              "cash_withdrawal_charge",
+              "cash_withdrawal_not_recognised",
+              "change_pin",
+              "compromised_card",
+              "contactless_not_working",
+              "country_support",
+              "declined_card_payment",
+              "declined_cash_withdrawal",
+              "declined_transfer",
+              "direct_debit_payment_not_recognised",
+              "disposable_card_limits",
+              "edit_personal_details",
+              "exchange_charge",
+              "exchange_rate",
+              "exchange_via_app",
+              "extra_charge_on_statement",
+              "failed_transfer",
+              "fiat_currency_support",
+              "get_disposable_virtual_card",
+              "get_physical_card",
+              "getting_spare_card",
+              "getting_virtual_card",
+              "lost_or_stolen_card",
+              "lost_or_stolen_phone",
+              "order_physical_card",
+              "passcode_forgotten",
+              "pending_card_payment",
+              "pending_cash_withdrawal",
+              "pending_top_up",
+              "pending_transfer",
+              "pin_blocked",
+              "receiving_money",
+              "Refund_not_showing_up",
+              "request_refund",
+              "reverted_card_payment?",
+              "supported_cards_and_currencies",
+              "terminate_account",
+              "top_up_by_bank_transfer_charge",
+              "top_up_by_card_charge",
+              "top_up_by_cash_or_cheque",
+              "top_up_failed",
+              "top_up_limits",
+              "top_up_reverted",
+              "topping_up_by_card",
+              "transaction_charged_twice",
+              "transfer_fee_charged",
+              "transfer_into_account",
+              "transfer_not_received_by_recipient",
+              "transfer_timing",
+              "unable_to_verify_identity",
+              "verify_my_identity",
+              "verify_source_of_funds",
+              "verify_top_up",
+              "virtual_card_not_working",
+              "visa_or_mastercard",
+              "why_verify_identity",
+              "wrong_amount_of_cash_received",
+              "wrong_exchange_rate_for_cash_withdrawal"
+            ],
+            "_type": "ClassLabel"
+          }
+        }
+      ],
+      "viewer_size": 13083
+    },
+    {
+      "id": "maskflow-ai/indiapii-bench",
+      "url": "https://huggingface.co/datasets/maskflow-ai/indiapii-bench",
+      "disposition": "independent_evaluation",
+      "reason": "Synthetic Indian entity spans and hard negatives. No generation or rule tuning.",
+      "synthetic_status": "Card describes seeded synthetic entities and positive checksums.",
+      "accepted_rows": 0,
+      "redistribution": "Upstream terms apply. No upstream records are redistributed.",
+      "availability": "verified",
+      "revision": "eca9abbc42000198d8ad32c450b3e34a0d4b4171",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 2504
+        },
+        {
+          "path": "README.md",
+          "bytes": 7472
+        },
+        {
+          "path": "indiapii-v1.0.jsonl",
+          "bytes": 1880052
+        }
+      ],
+      "card": "https://huggingface.co/datasets/maskflow-ai/indiapii-bench/blob/eca9abbc42000198d8ad32c450b3e34a0d4b4171/README.md",
+      "card_sha256": "036ff28138728c9c93c40b1d2a2ec77a7df2c5068c73bc84f5320c0b5e8aa755",
+      "splits": [
+        {
+          "config": "default",
+          "split": "train"
+        }
+      ],
+      "viewer_status": 200,
+      "viewer_features": [
+        {
+          "feature_idx": 0,
+          "name": "id",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 1,
+          "name": "text",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 2,
+          "name": "entities",
+          "type": {
+            "feature": {
+              "start": {
+                "dtype": "int64",
+                "_type": "Value"
+              },
+              "end": {
+                "dtype": "int64",
+                "_type": "Value"
+              },
+              "label": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "value_class": {
+                "dtype": "string",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          }
+        },
+        {
+          "feature_idx": 3,
+          "name": "domain",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 4,
+          "name": "lang",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      ],
+      "viewer_size": 2000
+    },
+    {
+      "id": "ai4privacy/pii-masking-openpii-1.5m",
+      "url": "https://huggingface.co/datasets/ai4privacy/pii-masking-openpii-1.5m",
+      "disposition": "independent_evaluation",
+      "reason": "Multilingual labelled text. No release ingestion and no identity joins.",
+      "synthetic_status": "Card describes synthetic multilingual examples and labels.",
+      "accepted_rows": 0,
+      "redistribution": "Upstream terms apply. No upstream records are redistributed.",
+      "availability": "verified",
+      "revision": "a785eb528e28be2693c3718a27e066970de5dadb",
+      "gated": false,
+      "private": false,
+      "license": "other",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 2615
+        },
+        {
+          "path": "README.md",
+          "bytes": 9208
+        },
+        {
+          "path": "assets/label_distribution.png",
+          "bytes": 109617
+        },
+        {
+          "path": "assets/language_distribution.png",
+          "bytes": 73876
+        },
+        {
+          "path": "assets/logo.png",
+          "bytes": 41656
+        },
+        {
+          "path": "assets/pii_masking_3m_coverage.png",
+          "bytes": 1600935
+        },
+        {
+          "path": "data/train.jsonl",
+          "bytes": 4269539863
+        },
+        {
+          "path": "data/validation.jsonl",
+          "bytes": 1065720636
+        },
+        {
+          "path": "pii_masking_3m_world_map.png",
+          "bytes": 359354
+        }
+      ],
+      "card": "https://huggingface.co/datasets/ai4privacy/pii-masking-openpii-1.5m/blob/a785eb528e28be2693c3718a27e066970de5dadb/README.md",
+      "card_sha256": "09718505013ce52cbdcfdb8e61eba5705314b3931e43fdfba1aaeafae9c0ca38",
+      "splits": [
+        {
+          "config": "default",
+          "split": "train"
+        },
+        {
+          "config": "default",
+          "split": "validation"
+        }
+      ],
+      "viewer_status": 200,
+      "viewer_features": [
+        {
+          "feature_idx": 0,
+          "name": "source_text",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 1,
+          "name": "masked_text",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 2,
+          "name": "privacy_mask",
+          "type": {
+            "feature": {
+              "label": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "start": {
+                "dtype": "int64",
+                "_type": "Value"
+              },
+              "end": {
+                "dtype": "int64",
+                "_type": "Value"
+              },
+              "value": {
+                "dtype": "string",
+                "_type": "Value"
+              },
+              "label_index": {
+                "dtype": "int64",
+                "_type": "Value"
+              }
+            },
+            "_type": "List"
+          }
+        },
+        {
+          "feature_idx": 3,
+          "name": "split",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 4,
+          "name": "uid",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 5,
+          "name": "language",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 6,
+          "name": "region",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 7,
+          "name": "script",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 8,
+          "name": "mbert_tokens",
+          "type": {
+            "feature": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "_type": "List"
+          }
+        },
+        {
+          "feature_idx": 9,
+          "name": "mbert_token_classes",
+          "type": {
+            "feature": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "_type": "List"
+          }
+        },
+        {
+          "feature_idx": 10,
+          "name": "source_dataset",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      ],
+      "viewer_size": 1636375
+    },
+    {
+      "id": "EpiphanyTech/SynSEPA",
+      "url": "https://huggingface.co/datasets/EpiphanyTech/SynSEPA",
+      "disposition": "rejected",
+      "reason": "European payment formats and geography are outside the Indian relational release.",
+      "synthetic_status": "Card describes synthetic SEPA payment data.",
+      "accepted_rows": 0,
+      "redistribution": "Upstream terms apply. No upstream records are redistributed.",
+      "availability": "verified",
+      "revision": "bf1496693743159874b53e051c657b3e5dd20393",
+      "gated": false,
+      "private": false,
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 2569
+        },
+        {
+          "path": "README.md",
+          "bytes": 17210
+        },
+        {
+          "path": "data/accounts.csv",
+          "bytes": 4077207
+        },
+        {
+          "path": "data/synsep_full_dataset.csv",
+          "bytes": 312511786
+        }
+      ],
+      "card": "https://huggingface.co/datasets/EpiphanyTech/SynSEPA/blob/bf1496693743159874b53e051c657b3e5dd20393/README.md",
+      "card_sha256": "d614ad95f49c03c4e8dd737cd689143626b2c76e6cb859cd8312504a8aa5b144",
+      "splits": [
+        {
+          "config": "transactions",
+          "split": "train"
+        },
+        {
+          "config": "accounts",
+          "split": "train"
+        }
+      ],
+      "viewer_status": 200,
+      "viewer_features": [
+        {
+          "feature_idx": 0,
+          "name": "transaction_id",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 1,
+          "name": "account_id",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 2,
+          "name": "persona",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 3,
+          "name": "timestamp",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 4,
+          "name": "sender_iban",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 5,
+          "name": "beneficiary_iban",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 6,
+          "name": "beneficiary_country",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 7,
+          "name": "country_type",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 8,
+          "name": "amount",
+          "type": {
+            "dtype": "float64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 9,
+          "name": "remittance_category",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 10,
+          "name": "remittance_text",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 11,
+          "name": "hour_of_day",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 12,
+          "name": "day_of_week",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 13,
+          "name": "is_weekend",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 14,
+          "name": "time_since_last_txn",
+          "type": {
+            "dtype": "float64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 15,
+          "name": "is_new_beneficiary",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 16,
+          "name": "is_fraud",
+          "type": {
+            "dtype": "int64",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 17,
+          "name": "fraud_type",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        }
+      ],
+      "viewer_size": 1849560
+    },
+    {
+      "id": "TARizvi/indian-bank-txn-parsing",
+      "url": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing",
+      "disposition": "format_reference",
+      "reason": "Synthetic Indian statement and SMS format reference. No copied samples.",
+      "synthetic_status": "Card documents seeded synthetic SMS and statement generation.",
+      "accepted_rows": 0,
+      "redistribution": "Upstream terms apply. No upstream records are redistributed.",
+      "availability": "verified",
+      "revision": "f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21",
+      "gated": false,
+      "private": false,
+      "license": "apache-2.0",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 2504
+        },
+        {
+          "path": "README.md",
+          "bytes": 1637
+        },
+        {
+          "path": "dataset_summary.json",
+          "bytes": 2344
+        },
+        {
+          "path": "test_id.jsonl",
+          "bytes": 246753
+        },
+        {
+          "path": "test_ood.jsonl",
+          "bytes": 249291
+        },
+        {
+          "path": "train.jsonl",
+          "bytes": 2461126
+        },
+        {
+          "path": "val.jsonl",
+          "bytes": 146391
+        }
+      ],
+      "card": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing/blob/f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21/README.md",
+      "card_sha256": "81efca617131721bbfc07ae47782ed5b5d377b9887e2cce60f63288dc42ea24b",
+      "splits": [
+        {
+          "config": "default",
+          "split": "train"
+        },
+        {
+          "config": "default",
+          "split": "validation"
+        },
+        {
+          "config": "default",
+          "split": "test_id"
+        },
+        {
+          "config": "default",
+          "split": "test_ood"
+        }
+      ],
+      "viewer_status": 200,
+      "viewer_features": [
+        {
+          "feature_idx": 0,
+          "name": "text",
+          "type": {
+            "dtype": "string",
+            "_type": "Value"
+          }
+        },
+        {
+          "feature_idx": 1,
+          "name": "label",
+          "type": {
+            "direction": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "amount": {
+              "dtype": "float64",
+              "_type": "Value"
+            },
+            "channel": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "counterparty": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "category": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "reference": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "account_last4": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "balance": {
+              "dtype": "float64",
+              "_type": "Value"
+            },
+            "date": {
+              "dtype": "timestamp[s]",
+              "_type": "Value"
+            }
+          }
+        },
+        {
+          "feature_idx": 2,
+          "name": "meta",
+          "type": {
+            "kind": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "source": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "template": {
+              "dtype": "string",
+              "_type": "Value"
+            },
+            "ood_merchant": {
+              "dtype": "bool",
+              "_type": "Value"
+            },
+            "ood_template": {
+              "dtype": "bool",
+              "_type": "Value"
+            },
+            "id": {
+              "dtype": "string",
+              "_type": "Value"
+            }
+          }
+        }
+      ],
+      "viewer_size": 6300
+    },
+    {
+      "id": "efimdg/ru-banking-100k-synthetic",
+      "url": "https://huggingface.co/datasets/efimdg/ru-banking-100k-synthetic",
+      "disposition": "rejected",
+      "reason": "Russian banking distribution and language mismatch.",
+      "synthetic_status": "Repository is described as synthetic by its publisher.",
+      "accepted_rows": 0,
+      "redistribution": "Upstream terms apply. No upstream records are redistributed.",
+      "availability": "verified",
+      "revision": "a660403ec252bd24a501ecee94fd8384d2bdb69c",
+      "gated": "manual",
+      "private": false,
+      "license": null,
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 2514
+        },
+        {
+          "path": "README.md",
+          "bytes": 1077
+        },
+        {
+          "path": "final_100k.jsonl",
+          "bytes": 175150736
+        },
+        {
+          "path": "ru-banking-support-100k-sample.jsonl",
+          "bytes": 848294
+        }
+      ],
+      "card": "https://huggingface.co/datasets/efimdg/ru-banking-100k-synthetic/blob/a660403ec252bd24a501ecee94fd8384d2bdb69c/README.md",
+      "card_sha256": "577044eb8fe5595a2a5ce417c2d3c1395bae5825f2e6beb30a81fa4e55091957",
+      "viewer_status": 401
+    }
+  ]
+}

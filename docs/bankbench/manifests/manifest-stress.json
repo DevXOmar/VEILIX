@@ -1,0 +1,1919 @@
+{
+  "counts": {
+    "accounts": 150000,
+    "beneficiaries": 40000,
+    "branches": 800,
+    "cards": 80000,
+    "customers": 100000,
+    "kyc": 100000,
+    "loans": 10000,
+    "support_tickets": 20000,
+    "transactions": 5000000
+  },
+  "edition": "stress",
+  "generated_rows": 5500800,
+  "generation": "bankbench-1",
+  "seed": 790,
+  "shards": [
+    {
+      "bytes": 574075,
+      "path": "editions/stress/customers/train/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "6cb7f6e99d2adb4d186914ef689d8fbf73b708c7f5c39a9f9b03be2a02cafac6",
+      "split": "train",
+      "table": "customers"
+    },
+    {
+      "bytes": 574733,
+      "path": "editions/stress/customers/train/part-00001.parquet",
+      "rows": 25000,
+      "sha256": "690be9f1a7326e6600ec080771e165a583a548a7ecbf9c345d616f045c697dea",
+      "split": "train",
+      "table": "customers"
+    },
+    {
+      "bytes": 568406,
+      "path": "editions/stress/customers/train/part-00002.parquet",
+      "rows": 25000,
+      "sha256": "fd5ddd5ada64cee29cc153ad3039cacb06a0ac18ff8f35d3fb47029fb60c4015",
+      "split": "train",
+      "table": "customers"
+    },
+    {
+      "bytes": 117920,
+      "path": "editions/stress/customers/train/part-00003.parquet",
+      "rows": 5000,
+      "sha256": "b8e66e5033481a0b098e1c3939240360bdb7208ec5cac03b0f8e179491dc43d3",
+      "split": "train",
+      "table": "customers"
+    },
+    {
+      "bytes": 154960,
+      "path": "editions/stress/kyc/train/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "7acf739dc26124bdb47d883f1a6617ba6e263714d7d24527dd33205ed237e983",
+      "split": "train",
+      "table": "kyc"
+    },
+    {
+      "bytes": 153924,
+      "path": "editions/stress/kyc/train/part-00001.parquet",
+      "rows": 25000,
+      "sha256": "11ae50c3e03eed37970d54f96f645e1f6d97f26443c8194681ecde3b5263a286",
+      "split": "train",
+      "table": "kyc"
+    },
+    {
+      "bytes": 153640,
+      "path": "editions/stress/kyc/train/part-00002.parquet",
+      "rows": 25000,
+      "sha256": "9198ef40289d75343fc33ff5192b08953afb64d2c0e818515e9f0a85f3791e21",
+      "split": "train",
+      "table": "kyc"
+    },
+    {
+      "bytes": 29563,
+      "path": "editions/stress/kyc/train/part-00003.parquet",
+      "rows": 5000,
+      "sha256": "d21d43c027b85be2ddeb01f898fff6e68a0cde2b720104b171e748308ca0c340",
+      "split": "train",
+      "table": "kyc"
+    },
+    {
+      "bytes": 344118,
+      "path": "editions/stress/accounts/train/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "0315f54be2b6a9cc0eb535a0c9d9148f961f11d04024050d0f4be698eeed7c7c",
+      "split": "train",
+      "table": "accounts"
+    },
+    {
+      "bytes": 345491,
+      "path": "editions/stress/accounts/train/part-00001.parquet",
+      "rows": 25000,
+      "sha256": "7396e8ce024c38e7e5d2652ced9dcdab5aa0ee6ecfe7af4197c2cfe936a981c1",
+      "split": "train",
+      "table": "accounts"
+    },
+    {
+      "bytes": 342789,
+      "path": "editions/stress/accounts/train/part-00002.parquet",
+      "rows": 25000,
+      "sha256": "273bddf1ac70463dce5749f862fc9e83a1ce889bcc77fe004f9945efaabc18b9",
+      "split": "train",
+      "table": "accounts"
+    },
+    {
+      "bytes": 346883,
+      "path": "editions/stress/accounts/train/part-00003.parquet",
+      "rows": 25000,
+      "sha256": "3066d16240f07bde2a8e08f54734f5ec22334b3b928e792dfb79f3186b8ce27b",
+      "split": "train",
+      "table": "accounts"
+    },
+    {
+      "bytes": 276003,
+      "path": "editions/stress/accounts/train/part-00004.parquet",
+      "rows": 20000,
+      "sha256": "8cffeb5eee2865e2726be45c6faa7617a7ca684a88312513a296981f093e6584",
+      "split": "train",
+      "table": "accounts"
+    },
+    {
+      "bytes": 269926,
+      "path": "editions/stress/cards/train/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "43639ed8b7f82ee4bbdb0a2903182944b7429fb638edbada26fcb38578467485",
+      "split": "train",
+      "table": "cards"
+    },
+    {
+      "bytes": 270733,
+      "path": "editions/stress/cards/train/part-00001.parquet",
+      "rows": 25000,
+      "sha256": "0b87cc65c2003d17b66a092bf92cd262b3232b00c6d0fd38f207b6af70a66952",
+      "split": "train",
+      "table": "cards"
+    },
+    {
+      "bytes": 147051,
+      "path": "editions/stress/cards/train/part-00002.parquet",
+      "rows": 14000,
+      "sha256": "a2a5e39a93362117116833b1a51f149f59f0e7abe266e9b3e0dac94ff222a0db",
+      "split": "train",
+      "table": "cards"
+    },
+    {
+      "bytes": 341079,
+      "path": "editions/stress/transactions/train/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "f94d990ae3c1701d95d53e2567955b298f21c02a7ab78f75008916ad110038d2",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332044,
+      "path": "editions/stress/transactions/train/part-00001.parquet",
+      "rows": 25000,
+      "sha256": "eaff34e2c1ff8ad99d4f960371ac98034eaf55c31e450990870e2342d6f0622a",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338451,
+      "path": "editions/stress/transactions/train/part-00002.parquet",
+      "rows": 25000,
+      "sha256": "e429fa64e862ac25f8799aa9109c244f40f64f6958d9eaccd8ee4162fe0dc310",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333342,
+      "path": "editions/stress/transactions/train/part-00003.parquet",
+      "rows": 25000,
+      "sha256": "91fc7e3e3212a03715d037d0760d00ae052f75ce359144d543ca3c1fc66fabee",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334968,
+      "path": "editions/stress/transactions/train/part-00004.parquet",
+      "rows": 25000,
+      "sha256": "ac3f32f216561d4ca5fca87cae632065d3f01cf92cbba7e1e4deeabf6db0fb20",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332930,
+      "path": "editions/stress/transactions/train/part-00005.parquet",
+      "rows": 25000,
+      "sha256": "af712115cc0b29e8bb5c1ded1def49e5276afb39037d31facdba1c6a2627afdb",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336239,
+      "path": "editions/stress/transactions/train/part-00006.parquet",
+      "rows": 25000,
+      "sha256": "ea72139f19a4b6de62c2cf47979ec40029f47a948700bd9374a63bdac775ceb9",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329801,
+      "path": "editions/stress/transactions/train/part-00007.parquet",
+      "rows": 25000,
+      "sha256": "ba6611c2679fe298ec99f7a5c0a5ed73109c2628839c706b10f7964cb8a6b030",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339756,
+      "path": "editions/stress/transactions/train/part-00008.parquet",
+      "rows": 25000,
+      "sha256": "5600c72078a00bf2feee5b3d8c64f3e628a2a6412f0d0624ea4a38f0510a7be0",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333658,
+      "path": "editions/stress/transactions/train/part-00009.parquet",
+      "rows": 25000,
+      "sha256": "50f2348d8b85e1c4bb1718a0a2a0945ba40b5146085b6c97e4fb043d892207f3",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338416,
+      "path": "editions/stress/transactions/train/part-00010.parquet",
+      "rows": 25000,
+      "sha256": "52a87452e22808540b4397ce0774ee1a9efb0e8b8e33eaf3ca9bd55f1bd43f31",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333152,
+      "path": "editions/stress/transactions/train/part-00011.parquet",
+      "rows": 25000,
+      "sha256": "6cd756b69adbfdafe97b541bc809006f8d7f9565ee169853a8cb27b8a4fc4a6f",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335109,
+      "path": "editions/stress/transactions/train/part-00012.parquet",
+      "rows": 25000,
+      "sha256": "f5e3a4c64d079492301945ad604f27ab12ed3ce3fbe5b6ad232e40678da47c13",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332945,
+      "path": "editions/stress/transactions/train/part-00013.parquet",
+      "rows": 25000,
+      "sha256": "c6afaec1ba6329901b60f39ef07a5ecbb0920a42c504cc06c57e548e4d4dfb15",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336432,
+      "path": "editions/stress/transactions/train/part-00014.parquet",
+      "rows": 25000,
+      "sha256": "063630f29a1dea8b28c83869b8a7441b17d9bb9729aa8fa8529b94cd22d61dcd",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329955,
+      "path": "editions/stress/transactions/train/part-00015.parquet",
+      "rows": 25000,
+      "sha256": "649929ea37218a5470b13d88919c3a9d383ba80e9865dd174ff7216b5b22fb36",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339814,
+      "path": "editions/stress/transactions/train/part-00016.parquet",
+      "rows": 25000,
+      "sha256": "d79f8d9eaa13e11e79825b038107d183ae178eda83f9efaea170c9768d2b2660",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331907,
+      "path": "editions/stress/transactions/train/part-00017.parquet",
+      "rows": 25000,
+      "sha256": "f11ac29d7e3c75a9a8fee6924d09c7ced157da8722f16d4c0f68839a19f65498",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332652,
+      "path": "editions/stress/transactions/train/part-00018.parquet",
+      "rows": 25000,
+      "sha256": "5c991e604bb86613e97e746c31e85cb02213fd2ca41df1f9506f6288db17a296",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334629,
+      "path": "editions/stress/transactions/train/part-00019.parquet",
+      "rows": 25000,
+      "sha256": "230e0f02b2bd24d54e75a8da1888b291bdcbf201e817478124d5d31df0f7b05b",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334717,
+      "path": "editions/stress/transactions/train/part-00020.parquet",
+      "rows": 25000,
+      "sha256": "43dee086cbea8817e3e32064a552495d941c5188b332c0890e96615cd6573cda",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332762,
+      "path": "editions/stress/transactions/train/part-00021.parquet",
+      "rows": 25000,
+      "sha256": "98423728cd221fc7fcff528a2a6519e332929a7c84a35422914c85c44df941ca",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336383,
+      "path": "editions/stress/transactions/train/part-00022.parquet",
+      "rows": 25000,
+      "sha256": "0af8cafbc066673ed1aa5c91e73d83c22f8480c66ca310f3808cd6ef2b76274d",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330284,
+      "path": "editions/stress/transactions/train/part-00023.parquet",
+      "rows": 25000,
+      "sha256": "c8de438bd50ad0dbb109cd84634bfe9999d0b3d43839b959bb82f7e44c4fcd9c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339823,
+      "path": "editions/stress/transactions/train/part-00024.parquet",
+      "rows": 25000,
+      "sha256": "25dd447ee89fc487f2ca6202e194f5d776a019d8a799ad71bb75e281a68073c6",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331825,
+      "path": "editions/stress/transactions/train/part-00025.parquet",
+      "rows": 25000,
+      "sha256": "75c6ca95d20b408ff087ce44f5a62a57c4bb7006cc5261f4ca19b85121fc7dce",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332073,
+      "path": "editions/stress/transactions/train/part-00026.parquet",
+      "rows": 25000,
+      "sha256": "167848d59a1f6c6e161060707a85eb5563f38ddc68f3711d1d024e3f4dd59127",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332933,
+      "path": "editions/stress/transactions/train/part-00027.parquet",
+      "rows": 25000,
+      "sha256": "2c2b7dd87c3cdb91882808e514b0d92d96f97126838c38de65ba421f29927671",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336527,
+      "path": "editions/stress/transactions/train/part-00028.parquet",
+      "rows": 25000,
+      "sha256": "e9547bfca27603c51946cb1c4485f9a0e810fcb8c120d8ea28564437ddee2072",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332895,
+      "path": "editions/stress/transactions/train/part-00029.parquet",
+      "rows": 25000,
+      "sha256": "3ce8fc56e5ced0100532ecd0b58aaf916b28061b485d8eba8e5a6671a44c1fa1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336010,
+      "path": "editions/stress/transactions/train/part-00030.parquet",
+      "rows": 25000,
+      "sha256": "68f51c66a258df6f751c93351f493257f23726fb058d57513156b7767de24f3f",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330177,
+      "path": "editions/stress/transactions/train/part-00031.parquet",
+      "rows": 25000,
+      "sha256": "59faf4e74b9888cfeab3d2bc4005805e092be662620ef9007b65e2dd6b0e5eb1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335381,
+      "path": "editions/stress/transactions/train/part-00032.parquet",
+      "rows": 25000,
+      "sha256": "f884d59f37dce4b83bc5e8e23f6f4c3846558fb2343f5d131203e376e9894235",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331702,
+      "path": "editions/stress/transactions/train/part-00033.parquet",
+      "rows": 25000,
+      "sha256": "e16aaeccb656f7e50f3e6384faa52255111e675e5d61c998f4aec643f0e723b4",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331979,
+      "path": "editions/stress/transactions/train/part-00034.parquet",
+      "rows": 25000,
+      "sha256": "2b2f90d870d1a4d6ee05b029d5ff0629bb8be71d788c8547df4e32b4a5041508",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333030,
+      "path": "editions/stress/transactions/train/part-00035.parquet",
+      "rows": 25000,
+      "sha256": "f778c112ab74066b0cec249896a2bd5155cfb6406259edc423862bd500792547",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334638,
+      "path": "editions/stress/transactions/train/part-00036.parquet",
+      "rows": 25000,
+      "sha256": "30dfc9f9a576ad65c399826abff0c85c80a16c3dee816a53f4eac8b3fef0eda1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332951,
+      "path": "editions/stress/transactions/train/part-00037.parquet",
+      "rows": 25000,
+      "sha256": "6c665a4b7df79bff5ec465c069fa6535fd7e795148ddcc978b6fe8229a11d269",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337789,
+      "path": "editions/stress/transactions/train/part-00038.parquet",
+      "rows": 25000,
+      "sha256": "8f53084a79355e1184eacec811a9206159f54cf1d875472eb311d5b1c57584e5",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330358,
+      "path": "editions/stress/transactions/train/part-00039.parquet",
+      "rows": 25000,
+      "sha256": "ae410717e7502b633e7132866081de891c59c15ad2f58ab33fbfb42c9d9dd96c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339651,
+      "path": "editions/stress/transactions/train/part-00040.parquet",
+      "rows": 25000,
+      "sha256": "c67e5829f77d28f73396824c2c84cbc3dede1a9e9072b0b27887e5a6f22cf333",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331256,
+      "path": "editions/stress/transactions/train/part-00041.parquet",
+      "rows": 25000,
+      "sha256": "cd0c94659884aeaae08eab1aff6c86cf7acbbbab68963502d08fc2aaabb9e47f",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332204,
+      "path": "editions/stress/transactions/train/part-00042.parquet",
+      "rows": 25000,
+      "sha256": "80525fe2b1c1eed46440766ae785fcc9def541890a460ad3285c5ce8904d191a",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333249,
+      "path": "editions/stress/transactions/train/part-00043.parquet",
+      "rows": 25000,
+      "sha256": "cff9987c01cc7ecfadb333260fb883875f426b717f359f11c83125d908f2f567",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334648,
+      "path": "editions/stress/transactions/train/part-00044.parquet",
+      "rows": 25000,
+      "sha256": "d258789dd671d697948b70a9df20ff079071d0bf6c328cd3dd4190013d21ce32",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333096,
+      "path": "editions/stress/transactions/train/part-00045.parquet",
+      "rows": 25000,
+      "sha256": "d5ff9169304fbc216c9be0bd5901e25f7f33b369b67c2f68c6c0f96dd325484e",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335543,
+      "path": "editions/stress/transactions/train/part-00046.parquet",
+      "rows": 25000,
+      "sha256": "20041e419edfae86be0c5afa9ebaa0fe9c7cbf07285affab070523aa018a6385",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329831,
+      "path": "editions/stress/transactions/train/part-00047.parquet",
+      "rows": 25000,
+      "sha256": "8201b1e6462fea49e40f167c3822ebd9f48a3554cdc3bc4281dccdc0865380a9",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 340366,
+      "path": "editions/stress/transactions/train/part-00048.parquet",
+      "rows": 25000,
+      "sha256": "6a87f0964f2113552b5f33b520433694ab2845130178c7539ced487a6efeee00",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331043,
+      "path": "editions/stress/transactions/train/part-00049.parquet",
+      "rows": 25000,
+      "sha256": "3fe3432d4ba84de5958219d79eda6989a737ec170a07fb1f2812f7d4b57a93b1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331851,
+      "path": "editions/stress/transactions/train/part-00050.parquet",
+      "rows": 25000,
+      "sha256": "248ce6443155782e1e9ae284fc9626d3f0140058ed2764b77d91aa96b418ed60",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333272,
+      "path": "editions/stress/transactions/train/part-00051.parquet",
+      "rows": 25000,
+      "sha256": "a0f8fadcd1633803503693376f4e968c0dd9c1aa7007332afae856801880e3fa",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334979,
+      "path": "editions/stress/transactions/train/part-00052.parquet",
+      "rows": 25000,
+      "sha256": "3da82ea9b9924569c607efb9245649bc7150c6e26bdb2fe3dc5070ef27059a98",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333280,
+      "path": "editions/stress/transactions/train/part-00053.parquet",
+      "rows": 25000,
+      "sha256": "f97c1033655cb44e8a4174263d06e488d5208ec590b7c2a519085d9638865cbc",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338190,
+      "path": "editions/stress/transactions/train/part-00054.parquet",
+      "rows": 25000,
+      "sha256": "3558f5ab3e84b79177564bb4e388316656fbb9f36e42583e618f60ece0b0475a",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329737,
+      "path": "editions/stress/transactions/train/part-00055.parquet",
+      "rows": 25000,
+      "sha256": "1de68e441d966e37c00beba5919b13538924a6e72742696dfdbca7ad000ef597",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339646,
+      "path": "editions/stress/transactions/train/part-00056.parquet",
+      "rows": 25000,
+      "sha256": "7c310f8da7eed4d2534cc9aca8c5668ccabffa22bd3f755f0b928dcdf99d5617",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332864,
+      "path": "editions/stress/transactions/train/part-00057.parquet",
+      "rows": 25000,
+      "sha256": "f214c0d0f2e5c5245ccba14cd1bd3fb99034e569ce6aa9eb55c05e5e44a68791",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331842,
+      "path": "editions/stress/transactions/train/part-00058.parquet",
+      "rows": 25000,
+      "sha256": "0a480bb8a8348441271bf8efd42e50493692b5082bd2f8bda9d3ae15a3400072",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333061,
+      "path": "editions/stress/transactions/train/part-00059.parquet",
+      "rows": 25000,
+      "sha256": "978ea9e238a5ad55553a4ebcf5adb56976150558a6e25e1867dee3de1f1a33e6",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332457,
+      "path": "editions/stress/transactions/train/part-00060.parquet",
+      "rows": 25000,
+      "sha256": "4d4f704e12be0badd5e0009def62ba3d1d318b1eb5137bd1c4dff731d5b66b5d",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332937,
+      "path": "editions/stress/transactions/train/part-00061.parquet",
+      "rows": 25000,
+      "sha256": "56be0b67839cc02790ec91f985ef020df3a4bb899df66bfc76df4a9c8fb4b929",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338387,
+      "path": "editions/stress/transactions/train/part-00062.parquet",
+      "rows": 25000,
+      "sha256": "ecea5467071751400dcef580b32053cb13968f1a77995d26027eff427ea37bb5",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329735,
+      "path": "editions/stress/transactions/train/part-00063.parquet",
+      "rows": 25000,
+      "sha256": "a82126be92169cf439b4bd08f89f6d0715e89f7e648a8c96394d9d864f745092",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339783,
+      "path": "editions/stress/transactions/train/part-00064.parquet",
+      "rows": 25000,
+      "sha256": "ffcaeadcc4979dd498a57572d76e7031031bcaaba1fb5fd2d3bae8be50829fc4",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330979,
+      "path": "editions/stress/transactions/train/part-00065.parquet",
+      "rows": 25000,
+      "sha256": "781caaf13695ecd8bd7270a0c19849f59f657306d039866b492f099d9a947957",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331726,
+      "path": "editions/stress/transactions/train/part-00066.parquet",
+      "rows": 25000,
+      "sha256": "5c8e7fd098b75288b27714930797faca70174f2cf9193633d3c0606c802e3bd2",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334853,
+      "path": "editions/stress/transactions/train/part-00067.parquet",
+      "rows": 25000,
+      "sha256": "9a6c7ff8ffb3ddf801facefe2374ef8ceea9eaa3add4756ede81a86916046bbf",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334251,
+      "path": "editions/stress/transactions/train/part-00068.parquet",
+      "rows": 25000,
+      "sha256": "5e78d5dc723d154d2907771a98022af864398e5cac8658fcbf63b4633879c169",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332775,
+      "path": "editions/stress/transactions/train/part-00069.parquet",
+      "rows": 25000,
+      "sha256": "78adc82b77929ba1b55047ee962d5f0d4926a9eb01cde974cdabe053148b664a",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338479,
+      "path": "editions/stress/transactions/train/part-00070.parquet",
+      "rows": 25000,
+      "sha256": "cbfb3f45d1f8c8bd81b34a45f021b051d7f4729e281dd5a48779bdc05dfa1a53",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330176,
+      "path": "editions/stress/transactions/train/part-00071.parquet",
+      "rows": 25000,
+      "sha256": "901a59257f88378e8894ab5798c7f91d7db5b1d0e3cb3686bbb3207d251b16bc",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339786,
+      "path": "editions/stress/transactions/train/part-00072.parquet",
+      "rows": 25000,
+      "sha256": "5749dd1644b74e885ab3919d0ab7fb2beec732a8b4b9a239ae924fc9aa15e4d9",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330960,
+      "path": "editions/stress/transactions/train/part-00073.parquet",
+      "rows": 25000,
+      "sha256": "278cfe23882a673efa7c63f7458d630533953f884d82f4f909f089dff7e680a4",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337647,
+      "path": "editions/stress/transactions/train/part-00074.parquet",
+      "rows": 25000,
+      "sha256": "86a9b7e6114eb140c35fca0c4751cc447f0cf831e3960782f31105f800e49fd2",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332806,
+      "path": "editions/stress/transactions/train/part-00075.parquet",
+      "rows": 25000,
+      "sha256": "57ec4c99402d02c34e6a944c8e7eba73f303b2776df8ad5a0589ce8512ead8b2",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335872,
+      "path": "editions/stress/transactions/train/part-00076.parquet",
+      "rows": 25000,
+      "sha256": "2cad220c0144381ec8f4bed02f6f498a5630061059c56e60afe48d40ee087123",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332776,
+      "path": "editions/stress/transactions/train/part-00077.parquet",
+      "rows": 25000,
+      "sha256": "2efc8f78f43a67d559e3398de0f7c599b89815f8defb7298b1207d54a19676cb",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338076,
+      "path": "editions/stress/transactions/train/part-00078.parquet",
+      "rows": 25000,
+      "sha256": "b0ef0a17844343f45d8f83d2527b11105ffe75365d1316439337a185f1700d9c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330045,
+      "path": "editions/stress/transactions/train/part-00079.parquet",
+      "rows": 25000,
+      "sha256": "d04162d2bd24a70c53a045f5286414a6d0145c7cb5e936ff79d2dd0477216500",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 340008,
+      "path": "editions/stress/transactions/train/part-00080.parquet",
+      "rows": 25000,
+      "sha256": "60728bfb9fba290b9a02442675b304017331249976a03c2663e1848ecf847fa8",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331275,
+      "path": "editions/stress/transactions/train/part-00081.parquet",
+      "rows": 25000,
+      "sha256": "2e82c857174585424ff3ff4a84168c49b80c096949c0e9c3980e2565e7aeb3df",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337432,
+      "path": "editions/stress/transactions/train/part-00082.parquet",
+      "rows": 25000,
+      "sha256": "7b35bfc90cfb7e37c546fee4d8af389937b7ee2d94d89d0bf9cf8e36db90ca72",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333031,
+      "path": "editions/stress/transactions/train/part-00083.parquet",
+      "rows": 25000,
+      "sha256": "5510f48a4da2c9fa796e626fed5d2f14eacb6bdb2479abe047d17e4c01d8f490",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334191,
+      "path": "editions/stress/transactions/train/part-00084.parquet",
+      "rows": 25000,
+      "sha256": "b42895a2c684e6fad7c966e1b6d3ab7c1057080507247ce517e4743efa968f71",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332850,
+      "path": "editions/stress/transactions/train/part-00085.parquet",
+      "rows": 25000,
+      "sha256": "9cf083fd6d8dc8e0843b3025b9ae37f9429b876bcc0359b162ce712133251314",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339877,
+      "path": "editions/stress/transactions/train/part-00086.parquet",
+      "rows": 25000,
+      "sha256": "4c621e6a107e6663190945606cc0bd954df3bdc2fb581300603eef6582c2ecd1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330148,
+      "path": "editions/stress/transactions/train/part-00087.parquet",
+      "rows": 25000,
+      "sha256": "b199d0c0884180042b490d9228de26c9cc413c839e467cdc49bd3dfa3eba960b",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339822,
+      "path": "editions/stress/transactions/train/part-00088.parquet",
+      "rows": 25000,
+      "sha256": "e2b406deefebf3533078d3e4635b80153f6ac361c8f3ab3ffe5d4432a8b75ae8",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329524,
+      "path": "editions/stress/transactions/train/part-00089.parquet",
+      "rows": 25000,
+      "sha256": "24e16f607df7c1cc284f07688b999e28cbcbcb847a2c73dba56cd267d9400099",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337483,
+      "path": "editions/stress/transactions/train/part-00090.parquet",
+      "rows": 25000,
+      "sha256": "1b7afa57fc0c60d7b7d59bb601592e43960f3c632bd43d545c828f0fee65592c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333272,
+      "path": "editions/stress/transactions/train/part-00091.parquet",
+      "rows": 25000,
+      "sha256": "0b167029dae92ca683cc68c27b55a064b6529fd96e70ce62095fb8ddeb56cde1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334267,
+      "path": "editions/stress/transactions/train/part-00092.parquet",
+      "rows": 25000,
+      "sha256": "82706ecf55a494dedcbbfd40b07391054f19673afa0ce1ae0130a5d81989fec9",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333078,
+      "path": "editions/stress/transactions/train/part-00093.parquet",
+      "rows": 25000,
+      "sha256": "fdb4ba588e1225fc2c0dab6b1da004bf433bb9ce92ebb70f81b0b3833a7adb5e",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338074,
+      "path": "editions/stress/transactions/train/part-00094.parquet",
+      "rows": 25000,
+      "sha256": "19ed8cf150a77c5a026ab5b52aaaa89115d4127978dbb2581ed2b922d15304db",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330268,
+      "path": "editions/stress/transactions/train/part-00095.parquet",
+      "rows": 25000,
+      "sha256": "8164ef5313d5c2ca354c21e520e9130844216cf16b129986cbb55bf107b0a699",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 340506,
+      "path": "editions/stress/transactions/train/part-00096.parquet",
+      "rows": 25000,
+      "sha256": "450f56711137c4a5fa9ffdf10c7a2f8b59209464cb65c8d26864302559971734",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329887,
+      "path": "editions/stress/transactions/train/part-00097.parquet",
+      "rows": 25000,
+      "sha256": "8f9d40867325df82dde88192df66c73b6c72f5edb1ed8845494866dbc148e8aa",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337243,
+      "path": "editions/stress/transactions/train/part-00098.parquet",
+      "rows": 25000,
+      "sha256": "a1e3cc4dc4d5aba739ba9946f7e9c21e437e7970fa6357af98ba0f37686e0278",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333210,
+      "path": "editions/stress/transactions/train/part-00099.parquet",
+      "rows": 25000,
+      "sha256": "cf1979ab7c2c3eeddc5bc163a6338ffb92a27efb44bae3a976415d0796574f0e",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334624,
+      "path": "editions/stress/transactions/train/part-00100.parquet",
+      "rows": 25000,
+      "sha256": "2ae6500f54105d73df53849adcf8786980a7d827d2d6da0b0b3d876e6a21c589",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333221,
+      "path": "editions/stress/transactions/train/part-00101.parquet",
+      "rows": 25000,
+      "sha256": "006fce6cce18b853170379644c7f4acd97753731d750b9060caf5506edf3d272",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338117,
+      "path": "editions/stress/transactions/train/part-00102.parquet",
+      "rows": 25000,
+      "sha256": "2e6fb18a07572e09eb76e5d0e7ea1e601656fe4205616810b2cc621e5d25beb8",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 328991,
+      "path": "editions/stress/transactions/train/part-00103.parquet",
+      "rows": 25000,
+      "sha256": "e7823877fcdfbf7b02591f89d6fd08f4cdf9abbd05a8583237ad5b66df3f135a",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339611,
+      "path": "editions/stress/transactions/train/part-00104.parquet",
+      "rows": 25000,
+      "sha256": "c5f058a6dd7f955d2ad671c0d398a7db6ca754abee8b6b107d04dfbba81c58c8",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331606,
+      "path": "editions/stress/transactions/train/part-00105.parquet",
+      "rows": 25000,
+      "sha256": "873d2ae9db55d31f752787087d21ae03db1d36d71dcb59da2d74b956223ba02f",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337100,
+      "path": "editions/stress/transactions/train/part-00106.parquet",
+      "rows": 25000,
+      "sha256": "0445a67768f75f2a7692bc42c15701042587355aaffede55aa4b3ae548878cf0",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333067,
+      "path": "editions/stress/transactions/train/part-00107.parquet",
+      "rows": 25000,
+      "sha256": "5efc1d9b7e57f79c1fec6ed037ef64a53658da88d42f77ce55e414354afffe1f",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334364,
+      "path": "editions/stress/transactions/train/part-00108.parquet",
+      "rows": 25000,
+      "sha256": "96aadd0426d43ef749da34135cae019075015a356717efcc34e941e9796435cf",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333379,
+      "path": "editions/stress/transactions/train/part-00109.parquet",
+      "rows": 25000,
+      "sha256": "2d705459889e6a8541f31e70825de0f275b6c481c06fbef318e3c8235e4305ef",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 338262,
+      "path": "editions/stress/transactions/train/part-00110.parquet",
+      "rows": 25000,
+      "sha256": "43ef7fa8be3902271c0d538fe004fe8edcd77b910a81771143e41821102089f1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329889,
+      "path": "editions/stress/transactions/train/part-00111.parquet",
+      "rows": 25000,
+      "sha256": "6286380cc53bc0fe5d7f04ea0a5576f221b465a41be5f6ab39cedcdac8bd3b2b",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339664,
+      "path": "editions/stress/transactions/train/part-00112.parquet",
+      "rows": 25000,
+      "sha256": "44d539446a7f521bdde4155bb5c26f212348c2bb035943b2e63b2fff46a2659c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329570,
+      "path": "editions/stress/transactions/train/part-00113.parquet",
+      "rows": 25000,
+      "sha256": "4b622da78986120fb3f8bda7ffb5c578bd4abbb3e52d98bba4f3adb222db27f4",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337203,
+      "path": "editions/stress/transactions/train/part-00114.parquet",
+      "rows": 25000,
+      "sha256": "128751d439787bad81d822c9ca2c074cc8859bf36fd366c6f94473b8eaa8a095",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334748,
+      "path": "editions/stress/transactions/train/part-00115.parquet",
+      "rows": 25000,
+      "sha256": "5be77eceba2d2e5c6825b1b6822b04140f7c3cb6741d0b9dee6b1bcbb3909a77",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334437,
+      "path": "editions/stress/transactions/train/part-00116.parquet",
+      "rows": 25000,
+      "sha256": "9a445c9a7576c012bc2cae59f2f7413ae4a43c18a0438ef48e84149e49f1a301",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335766,
+      "path": "editions/stress/transactions/train/part-00117.parquet",
+      "rows": 25000,
+      "sha256": "660486dff8db0a1fb50954e6945c1712fc238277213c3c16fbe5795a20644c64",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337754,
+      "path": "editions/stress/transactions/train/part-00118.parquet",
+      "rows": 25000,
+      "sha256": "99b8a86a0bdbb3e1ed525778287084395f19e58778fb5b036351494f80c2e410",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330010,
+      "path": "editions/stress/transactions/train/part-00119.parquet",
+      "rows": 25000,
+      "sha256": "1501c7dfec8d70841499082989cffababe347f3a125d2d06ad80d43a0ab63e54",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339643,
+      "path": "editions/stress/transactions/train/part-00120.parquet",
+      "rows": 25000,
+      "sha256": "9840bff1dfcc6e0de7db9d5da9e107aa7150cb5a7df22ccf0ad391f3e18cf1b9",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329873,
+      "path": "editions/stress/transactions/train/part-00121.parquet",
+      "rows": 25000,
+      "sha256": "17830235b36f153661d53af36ae020c9f608519b2adfde13aa8df5002411c100",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337401,
+      "path": "editions/stress/transactions/train/part-00122.parquet",
+      "rows": 25000,
+      "sha256": "7802a232b623ca685f2ddcf672d507771b234b5b4dddb6a5e3c605a4da682991",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333132,
+      "path": "editions/stress/transactions/train/part-00123.parquet",
+      "rows": 25000,
+      "sha256": "adbfd1ad93166af2d6ad6ca58c7d3d4f687f8f2fb11c508ab268b656cda0d991",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336258,
+      "path": "editions/stress/transactions/train/part-00124.parquet",
+      "rows": 25000,
+      "sha256": "a5c9fe8963fd7aca5e155c81484a7fdd633ffa69be77756be633d92115bf0845",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335460,
+      "path": "editions/stress/transactions/train/part-00125.parquet",
+      "rows": 25000,
+      "sha256": "805331e0f6e1957f2f2a70d01c9efea625e499bd01d04071d839636251bc6ef9",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337640,
+      "path": "editions/stress/transactions/train/part-00126.parquet",
+      "rows": 25000,
+      "sha256": "8d7df901af5aa5111968c184f36a4e39b3a0a70d3f7d4036f178d723e3b21aa3",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329813,
+      "path": "editions/stress/transactions/train/part-00127.parquet",
+      "rows": 25000,
+      "sha256": "128c41699fc10c97c9adf834b850bb3f076e91a95cabb337182407d40f258c41",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339842,
+      "path": "editions/stress/transactions/train/part-00128.parquet",
+      "rows": 25000,
+      "sha256": "0dac56395e025d049693727f0cbe1f45962a9a0a3637b7463e3948f6a66cfbbf",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 330069,
+      "path": "editions/stress/transactions/train/part-00129.parquet",
+      "rows": 25000,
+      "sha256": "8ab6ab0483491033ee4065938de575c6418c3e207a8b1fa2c1e5f3ea205e9336",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337302,
+      "path": "editions/stress/transactions/train/part-00130.parquet",
+      "rows": 25000,
+      "sha256": "cc9444b812cb7375347ad9884b805ed0037e64284468404bad9bea5618fc2e5e",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333488,
+      "path": "editions/stress/transactions/train/part-00131.parquet",
+      "rows": 25000,
+      "sha256": "cf6c904381c8475b6ffa8893ca4b2358c8c1374856219b0e4e76551c18e17a0c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334110,
+      "path": "editions/stress/transactions/train/part-00132.parquet",
+      "rows": 25000,
+      "sha256": "577676dc0cadc4e88a99c66562ade0c7670bab326f30d8cd8a815b4a4728d262",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335576,
+      "path": "editions/stress/transactions/train/part-00133.parquet",
+      "rows": 25000,
+      "sha256": "b9ffd75808c16d4b98205c31055d64756df14037f1d93b71f7aea7abb1b24012",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339293,
+      "path": "editions/stress/transactions/train/part-00134.parquet",
+      "rows": 25000,
+      "sha256": "9a54c106a7f84ea0f167a6fa1286a3db4d1fbc636471e20b30fa68b153573431",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329743,
+      "path": "editions/stress/transactions/train/part-00135.parquet",
+      "rows": 25000,
+      "sha256": "eb4f89aad8b6fa8d155f917828d85b168889048bd02787d5c9cc71d776cded2c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339644,
+      "path": "editions/stress/transactions/train/part-00136.parquet",
+      "rows": 25000,
+      "sha256": "d9bd214b7c93d359440264e10a5ec9f50e30ae4f9815b6cbe7c2f43ee4c6967c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329667,
+      "path": "editions/stress/transactions/train/part-00137.parquet",
+      "rows": 25000,
+      "sha256": "cda7f0368720a552e97b97a6e1374b0e9bdf8bada201f6c967b077b44a5d1847",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337719,
+      "path": "editions/stress/transactions/train/part-00138.parquet",
+      "rows": 25000,
+      "sha256": "9d3d9308f2e81a5f3f68f96cd3382e9acc3c20370214a7ec0ec0b3257c825bc1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336218,
+      "path": "editions/stress/transactions/train/part-00139.parquet",
+      "rows": 25000,
+      "sha256": "36c119be38aee2f506a07775f68df23c7b56708fda53a97f3a31619e3565f08e",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334142,
+      "path": "editions/stress/transactions/train/part-00140.parquet",
+      "rows": 25000,
+      "sha256": "c0573f7e901a41d42ffb9a7c6762e025019d44bfd17f51be2ef1aab57e02c9e1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335574,
+      "path": "editions/stress/transactions/train/part-00141.parquet",
+      "rows": 25000,
+      "sha256": "abb74090f789ac6247698443d467d2797a110cddd88850d600830af630498af9",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337646,
+      "path": "editions/stress/transactions/train/part-00142.parquet",
+      "rows": 25000,
+      "sha256": "267781914b8456eb64b626c5d8b47badcee4ba559fe44cff48a906f7b19a0354",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329700,
+      "path": "editions/stress/transactions/train/part-00143.parquet",
+      "rows": 25000,
+      "sha256": "fd9a01d0fe57d3282f0ee7e891bb6a08b1dca122940b9e3623f8847f441a4384",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 340414,
+      "path": "editions/stress/transactions/train/part-00144.parquet",
+      "rows": 25000,
+      "sha256": "f26132f66db9c21db97e3233456bb87853840e7f1d39b00eca19035789738ae8",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329447,
+      "path": "editions/stress/transactions/train/part-00145.parquet",
+      "rows": 25000,
+      "sha256": "efa19aa7636b672178bc0a99d34f64a9687a855047749467c2cab7a87a1398f0",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337263,
+      "path": "editions/stress/transactions/train/part-00146.parquet",
+      "rows": 25000,
+      "sha256": "18c7eebb6d8136e6aef53229d6989d0a40058e7c122a1e0ec666de81bdf557bd",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336324,
+      "path": "editions/stress/transactions/train/part-00147.parquet",
+      "rows": 25000,
+      "sha256": "54cbd9af88cda4ab2b603375e990bbf0a6ceaa0a59b500e5be2ec029238eb5eb",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334535,
+      "path": "editions/stress/transactions/train/part-00148.parquet",
+      "rows": 25000,
+      "sha256": "9da47b6c0496537173a453df4503da8d2fdf7390ed90af224553054d4533178d",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335569,
+      "path": "editions/stress/transactions/train/part-00149.parquet",
+      "rows": 25000,
+      "sha256": "5c678ae5521dd4f6f8e91e0de5f1988595df916ef22a4f676e808daf466567ce",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337588,
+      "path": "editions/stress/transactions/train/part-00150.parquet",
+      "rows": 25000,
+      "sha256": "6590116c783f62780fbc85461a54b0263bf676fcf39b421394bb0a508e959fd0",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329605,
+      "path": "editions/stress/transactions/train/part-00151.parquet",
+      "rows": 25000,
+      "sha256": "75609174126de3c3cdba5904e616fdcf81e584a1d19da73a11c7c79139d3916a",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 339798,
+      "path": "editions/stress/transactions/train/part-00152.parquet",
+      "rows": 25000,
+      "sha256": "d1765ae3451e8551d5cbc6e1c81ea3d461038a90b74f34580e8fc8a995502541",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 331996,
+      "path": "editions/stress/transactions/train/part-00153.parquet",
+      "rows": 25000,
+      "sha256": "3d50cda2f9cb8ee86814332686cfbfbd15980b9a6ee4fbc2c6cd8bf0bb19ae05",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337130,
+      "path": "editions/stress/transactions/train/part-00154.parquet",
+      "rows": 25000,
+      "sha256": "79419d488ae1e0a5f82fea1b34c47ccd5026056d01eeb44ca406924bb35fec0c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 336215,
+      "path": "editions/stress/transactions/train/part-00155.parquet",
+      "rows": 25000,
+      "sha256": "d6aef394d145e173571067e817103760b11f8c853883b3c45630de38bde9d225",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334341,
+      "path": "editions/stress/transactions/train/part-00156.parquet",
+      "rows": 25000,
+      "sha256": "857be6001570361be850d1db3cf4abf33d6e34d24420fdd57c82fd3259788985",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335602,
+      "path": "editions/stress/transactions/train/part-00157.parquet",
+      "rows": 25000,
+      "sha256": "21995e5532b6a9f0fe785480060a63b8e9ae679d07db05ba319efaf9e7bfd588",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 337915,
+      "path": "editions/stress/transactions/train/part-00158.parquet",
+      "rows": 25000,
+      "sha256": "a6c646a73cf7ce1605e20648a6dd23f807d63edbdd98047c3246e1f108d49a64",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 329727,
+      "path": "editions/stress/transactions/train/part-00159.parquet",
+      "rows": 25000,
+      "sha256": "d0d4b31bf75815d5d393123b9ba791b047af055f5d1e842a5c9e3fb7b681eb28",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 257948,
+      "path": "editions/stress/beneficiaries/train/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "6f4e43e2f088de25c952c613fbac5c43b74de4488ad032d10ee515d8ad628788",
+      "split": "train",
+      "table": "beneficiaries"
+    },
+    {
+      "bytes": 70549,
+      "path": "editions/stress/beneficiaries/train/part-00001.parquet",
+      "rows": 7000,
+      "sha256": "8f8d3a07f59b9180a343fd26372ba2447b5410835739facf8caab50bde7b4c85",
+      "split": "train",
+      "table": "beneficiaries"
+    },
+    {
+      "bytes": 366272,
+      "path": "editions/stress/support_tickets/train/part-00000.parquet",
+      "rows": 16000,
+      "sha256": "018e3aee8d0bf677fc26df58d4aea9cbaf65d69046afccbc0d4fefac0837cc37",
+      "split": "train",
+      "table": "support_tickets"
+    },
+    {
+      "bytes": 88208,
+      "path": "editions/stress/loans/train/part-00000.parquet",
+      "rows": 8000,
+      "sha256": "6a021b37ac124bb1b75472ff50835259c622dfc69c5debca79e61c21751edd23",
+      "split": "train",
+      "table": "loans"
+    },
+    {
+      "bytes": 4012,
+      "path": "editions/stress/branches/train/part-00000.parquet",
+      "rows": 640,
+      "sha256": "32c1672a4696c5124b735844ff50b54f4873a7455d1b641a32da5473aff9167f",
+      "split": "train",
+      "table": "branches"
+    },
+    {
+      "bytes": 249025,
+      "path": "editions/stress/customers/validation/part-00000.parquet",
+      "rows": 10000,
+      "sha256": "f38583f58dac7b18f077684a21d692d6eb462b18869b14956c9f4a2f29ea704f",
+      "split": "validation",
+      "table": "customers"
+    },
+    {
+      "bytes": 60005,
+      "path": "editions/stress/kyc/validation/part-00000.parquet",
+      "rows": 10000,
+      "sha256": "58af0c0a151b2dff450c1ec7c0ab1d9742cd7952c5af3625ec87992f4e1f3aec",
+      "split": "validation",
+      "table": "kyc"
+    },
+    {
+      "bytes": 185432,
+      "path": "editions/stress/accounts/validation/part-00000.parquet",
+      "rows": 15000,
+      "sha256": "194c59ef3b72f9db65535f55ece1f7e47b9513609dcc167768366126e03714df",
+      "split": "validation",
+      "table": "accounts"
+    },
+    {
+      "bytes": 81853,
+      "path": "editions/stress/cards/validation/part-00000.parquet",
+      "rows": 8000,
+      "sha256": "3907844b28e4a962257b45e109a9c86ee6d686c82b453a101f66a0cf0290196c",
+      "split": "validation",
+      "table": "cards"
+    },
+    {
+      "bytes": 328479,
+      "path": "editions/stress/transactions/validation/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "805275b9558499e78910e2d4239bd9f4f27d51d4c0cfcc9c19347401d65acf63",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 325659,
+      "path": "editions/stress/transactions/validation/part-00001.parquet",
+      "rows": 25000,
+      "sha256": "559cda5dc06b39db20b0b9516d13cc065b8c313a030d29897d22460fc136cbec",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 302319,
+      "path": "editions/stress/transactions/validation/part-00002.parquet",
+      "rows": 25000,
+      "sha256": "2735b1e0b74928c03b0a26a0ea77c02244ac8e55135b5a7043bf0e373a5811ac",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 311153,
+      "path": "editions/stress/transactions/validation/part-00003.parquet",
+      "rows": 25000,
+      "sha256": "bcd5f88377dba5c83ee2a259967ca89bfa853da70dbbd1269ab97462236797e5",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333374,
+      "path": "editions/stress/transactions/validation/part-00004.parquet",
+      "rows": 25000,
+      "sha256": "762c4fc4d1e6d8c2fc6a914216b437d4514be0767bf25f4435f6f75ec8a91632",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335094,
+      "path": "editions/stress/transactions/validation/part-00005.parquet",
+      "rows": 25000,
+      "sha256": "f6bb3d5ff0697a3aba0b65ddde799c1467bb397cb325e04e6abc7b5054d4d0c1",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333943,
+      "path": "editions/stress/transactions/validation/part-00006.parquet",
+      "rows": 25000,
+      "sha256": "54046491ad377e2edee730d5c86f30f91cce932cdbffe8463a131da4bfb82af1",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 325309,
+      "path": "editions/stress/transactions/validation/part-00007.parquet",
+      "rows": 25000,
+      "sha256": "af8757d4de60b6eae16c2a4fa032367881e03f04a5de41305626587624bd653e",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 297600,
+      "path": "editions/stress/transactions/validation/part-00008.parquet",
+      "rows": 25000,
+      "sha256": "b024a9bea2a50e1839ecff3f3a93e0687953cd0c2d5902ddbc7ecd942e66e7ed",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 314017,
+      "path": "editions/stress/transactions/validation/part-00009.parquet",
+      "rows": 25000,
+      "sha256": "441da173aa9eeff202399230d5ec2bb2e1299b69f74b6471331581a929ce8f0e",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333503,
+      "path": "editions/stress/transactions/validation/part-00010.parquet",
+      "rows": 25000,
+      "sha256": "4d2292515e2c4f0d25204d5406772c04982338506aee9a91effcfa04c8672556",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 332776,
+      "path": "editions/stress/transactions/validation/part-00011.parquet",
+      "rows": 25000,
+      "sha256": "dd99c807d832877b6962f734b928bf89fc70aaeeb0e8a950f23e3d4647d8ccf6",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 333085,
+      "path": "editions/stress/transactions/validation/part-00012.parquet",
+      "rows": 25000,
+      "sha256": "4f6e99af0b4eb6663b827281f7e107fc8b5d317f25e8399482f7308e1540316f",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 324772,
+      "path": "editions/stress/transactions/validation/part-00013.parquet",
+      "rows": 25000,
+      "sha256": "dbbb5dae0cd72f7a6dcd22cde00d50611c01ac8801e8fc5d956b63345c457a2f",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 303144,
+      "path": "editions/stress/transactions/validation/part-00014.parquet",
+      "rows": 25000,
+      "sha256": "397739f15055361b224b1d0bba413e64944ebea48e2a1bdb5c35d93e9b242563",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 313631,
+      "path": "editions/stress/transactions/validation/part-00015.parquet",
+      "rows": 25000,
+      "sha256": "dc8240dc89854ec04f6af7d376f5c41641d342813867bc9b95876ebfe6a17466",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 328572,
+      "path": "editions/stress/transactions/validation/part-00016.parquet",
+      "rows": 25000,
+      "sha256": "c05bab2fade766d2a1ed6a21d6aaf36894fca4f92f4b33f051da04a79239c7fa",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 335914,
+      "path": "editions/stress/transactions/validation/part-00017.parquet",
+      "rows": 25000,
+      "sha256": "d350717e180358430f7588c7237cd41b540f51c03d2b9f269299c66cd36cb652",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 334631,
+      "path": "editions/stress/transactions/validation/part-00018.parquet",
+      "rows": 25000,
+      "sha256": "6410b4ef8423f3fc75783eab35ea17997d3ae561957d4036d1da26142911a540",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 322619,
+      "path": "editions/stress/transactions/validation/part-00019.parquet",
+      "rows": 25000,
+      "sha256": "7568da262b6ce9b2d4bad566ce9c91d1844dd2e1b872464ebeebf147d9c7bb88",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 39386,
+      "path": "editions/stress/beneficiaries/validation/part-00000.parquet",
+      "rows": 4000,
+      "sha256": "032d05eefd1661605e28ef76ec76263f8764534eaea6bbe75dbbac5f4b02d8a6",
+      "split": "validation",
+      "table": "beneficiaries"
+    },
+    {
+      "bytes": 53344,
+      "path": "editions/stress/support_tickets/validation/part-00000.parquet",
+      "rows": 2000,
+      "sha256": "1f74152f09f5a990fd61ea9785d152e8256d86720753ec15c748ae9870a137b7",
+      "split": "validation",
+      "table": "support_tickets"
+    },
+    {
+      "bytes": 10804,
+      "path": "editions/stress/loans/validation/part-00000.parquet",
+      "rows": 1000,
+      "sha256": "5cfe0b4fc79f8e60182ed04d929c73824eb25a35bb1ee676000ca130118cf5ae",
+      "split": "validation",
+      "table": "loans"
+    },
+    {
+      "bytes": 1429,
+      "path": "editions/stress/branches/validation/part-00000.parquet",
+      "rows": 80,
+      "sha256": "b1f0beac275b5eff35269891d0f27739d294dd8daeb6d2ea868423214eb5d080",
+      "split": "validation",
+      "table": "branches"
+    },
+    {
+      "bytes": 239304,
+      "path": "editions/stress/customers/test/part-00000.parquet",
+      "rows": 10000,
+      "sha256": "43fed8fddfbadf8bb249815bf5f9cd34e2a2965b968169ac6dc40dfc8b792748",
+      "split": "test",
+      "table": "customers"
+    },
+    {
+      "bytes": 59985,
+      "path": "editions/stress/kyc/test/part-00000.parquet",
+      "rows": 10000,
+      "sha256": "5684d97350174e8cb0e45b67f12a786b0a4803acf67ab8f5926f21753941ccb8",
+      "split": "test",
+      "table": "kyc"
+    },
+    {
+      "bytes": 185413,
+      "path": "editions/stress/accounts/test/part-00000.parquet",
+      "rows": 15000,
+      "sha256": "5e637b64bb38426ef650c7efdfedbdc68024694bf1c62d19765e0ff0f311f20b",
+      "split": "test",
+      "table": "accounts"
+    },
+    {
+      "bytes": 81840,
+      "path": "editions/stress/cards/test/part-00000.parquet",
+      "rows": 8000,
+      "sha256": "626c40c8c492e90bd1cb2e235a0800379fde7fc28a5d974655c52c7fcacb7345",
+      "split": "test",
+      "table": "cards"
+    },
+    {
+      "bytes": 320426,
+      "path": "editions/stress/transactions/test/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "3d85eb95e94fa6b7d30a130182a0bd6ad6c7d2558108769b9c01eac977655b17",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 312025,
+      "path": "editions/stress/transactions/test/part-00001.parquet",
+      "rows": 25000,
+      "sha256": "4f46d79ef62f1eea02888607c1ea4645aa6b76d8216fa19ad9d018650be5c245",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 282956,
+      "path": "editions/stress/transactions/test/part-00002.parquet",
+      "rows": 25000,
+      "sha256": "f2f31f4bcfa5d205ff47b45e4e40bc3a4211c1ce4084d79d274dc2097d388e4d",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 294854,
+      "path": "editions/stress/transactions/test/part-00003.parquet",
+      "rows": 25000,
+      "sha256": "5e01271b980c53b6ad1a7274e65efe32206c4793f311d562decd226551b58f37",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 321450,
+      "path": "editions/stress/transactions/test/part-00004.parquet",
+      "rows": 25000,
+      "sha256": "5fcb331ad9a99e641414ae35e6db6d8dfab967df878fbacf9d6f58f0ae309bb2",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 318441,
+      "path": "editions/stress/transactions/test/part-00005.parquet",
+      "rows": 25000,
+      "sha256": "256a7c5fd83b9ddc3b1a8a13858ba89c2cc9b4811e1a70c0aa2816fe5e524184",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 323902,
+      "path": "editions/stress/transactions/test/part-00006.parquet",
+      "rows": 25000,
+      "sha256": "fa7094d916dc053e0488bd5372b318a7efd0a9c84ccdc899a8de3094e3b5bb7e",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 304480,
+      "path": "editions/stress/transactions/test/part-00007.parquet",
+      "rows": 25000,
+      "sha256": "eb41f1ebecaa7ff34a8a7c91842a50ee8634082d1f994e5d30dbfa6c60dcdc42",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 288011,
+      "path": "editions/stress/transactions/test/part-00008.parquet",
+      "rows": 25000,
+      "sha256": "dc729cd4d7f2240aa5de69f016087705a01638b0d8b9fe5ec4b970b7a4ffe9c3",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 296438,
+      "path": "editions/stress/transactions/test/part-00009.parquet",
+      "rows": 25000,
+      "sha256": "0db7513afc16de895d9588eb072b91618b1b31d412eb06037b3987b2f142f784",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 316723,
+      "path": "editions/stress/transactions/test/part-00010.parquet",
+      "rows": 25000,
+      "sha256": "c65e7cdeca5b4bc4067eb0105951c35f4d3930809ad33ca67d1fb3e651eed2fb",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 318254,
+      "path": "editions/stress/transactions/test/part-00011.parquet",
+      "rows": 25000,
+      "sha256": "ca44e112081034875685f548296783c8ff6117e9c868dded529a9eb7b8617b13",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 321312,
+      "path": "editions/stress/transactions/test/part-00012.parquet",
+      "rows": 25000,
+      "sha256": "24d3ecbf98844a313d7504f45d40aa31dfce98c42ac0b39568a7617a4211dd91",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 308175,
+      "path": "editions/stress/transactions/test/part-00013.parquet",
+      "rows": 25000,
+      "sha256": "2d0b50b765127b5d1d36cb8d6fdd9393a7f38a9d2b96ca28bb9b88ee1bbc306e",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 291377,
+      "path": "editions/stress/transactions/test/part-00014.parquet",
+      "rows": 25000,
+      "sha256": "b6cd6f2dae658c245dac65513cc27d86916be3010d4858eb7064587e86448428",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 291349,
+      "path": "editions/stress/transactions/test/part-00015.parquet",
+      "rows": 25000,
+      "sha256": "a441a017dc4f202dc86b8a5944726b8b8f8922c05325846db50af0315f8611a7",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 320458,
+      "path": "editions/stress/transactions/test/part-00016.parquet",
+      "rows": 25000,
+      "sha256": "8d4e7d2273ca60b505ac9d9d44f33cd1c8951ec0bff8866a407d07d3739f7f7f",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 322085,
+      "path": "editions/stress/transactions/test/part-00017.parquet",
+      "rows": 25000,
+      "sha256": "f2d2241c4324de203ddabb431210004aee0164685c9de5875c7777f17c780afa",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 316717,
+      "path": "editions/stress/transactions/test/part-00018.parquet",
+      "rows": 25000,
+      "sha256": "023c649d027d240d19bbab447315df3baafa4230bed64dde838631f77567dedb",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 307954,
+      "path": "editions/stress/transactions/test/part-00019.parquet",
+      "rows": 25000,
+      "sha256": "7ef02daa12cccc46ad7d7869b31c8270cdd0ebd380bcbb3898005da228e55127",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 39388,
+      "path": "editions/stress/beneficiaries/test/part-00000.parquet",
+      "rows": 4000,
+      "sha256": "cea4d50dbb1381e661545f344ae46b9d8bb3060163f1aeb2f67782c3f42f5943",
+      "split": "test",
+      "table": "beneficiaries"
+    },
+    {
+      "bytes": 47800,
+      "path": "editions/stress/support_tickets/test/part-00000.parquet",
+      "rows": 2000,
+      "sha256": "f0188435bfa627c69f6f0f5e95f32e5e8b5e81176cdb29ca732b8844c98eec2f",
+      "split": "test",
+      "table": "support_tickets"
+    },
+    {
+      "bytes": 10804,
+      "path": "editions/stress/loans/test/part-00000.parquet",
+      "rows": 1000,
+      "sha256": "ac47ce0ef487649eeca0d1550b6f30de95aad3174194e66013245553fd16ed6c",
+      "split": "test",
+      "table": "loans"
+    },
+    {
+      "bytes": 1424,
+      "path": "editions/stress/branches/test/part-00000.parquet",
+      "rows": 80,
+      "sha256": "abaa09b7ed3f6542a0f464fd809bd3f69cc4c79c0c013cb92e536cd37167c26e",
+      "split": "test",
+      "table": "branches"
+    }
+  ],
+  "transaction_override": null,
+  "upstream_metadata_sha256": "3c1d01d6d5a0d3c50e7102c455dcf4f4161be5770892ce134c0ba44a7b955235",
+  "upstream_rows_accepted": 0,
+  "upstream_rows_ingested": 0
+}

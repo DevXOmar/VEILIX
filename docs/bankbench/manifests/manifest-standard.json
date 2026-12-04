@@ -1,0 +1,263 @@
+{
+  "counts": {
+    "accounts": 15000,
+    "beneficiaries": 4000,
+    "branches": 100,
+    "cards": 8000,
+    "customers": 10000,
+    "kyc": 10000,
+    "loans": 1000,
+    "support_tickets": 2000,
+    "transactions": 100000
+  },
+  "edition": "standard",
+  "generated_rows": 150100,
+  "generation": "bankbench-1",
+  "seed": 790,
+  "shards": [
+    {
+      "bytes": 185532,
+      "path": "editions/standard/customers/train/part-00000.parquet",
+      "rows": 8000,
+      "sha256": "19c2a970fe785201be8f0974b9cc73bb3d7f726011f7f9c81816a7a0e67327f0",
+      "split": "train",
+      "table": "customers"
+    },
+    {
+      "bytes": 47742,
+      "path": "editions/standard/kyc/train/part-00000.parquet",
+      "rows": 8000,
+      "sha256": "acf0ce1cda0c532580016119783d2609de47e44b967b5cfc1df14a75f6bc6093",
+      "split": "train",
+      "table": "kyc"
+    },
+    {
+      "bytes": 149747,
+      "path": "editions/standard/accounts/train/part-00000.parquet",
+      "rows": 12000,
+      "sha256": "56dd39721d09bc9edf01ab1fd20756b7b0b4fe7a74bf2007cabe656b3d9f6b44",
+      "split": "train",
+      "table": "accounts"
+    },
+    {
+      "bytes": 66945,
+      "path": "editions/standard/cards/train/part-00000.parquet",
+      "rows": 6400,
+      "sha256": "7c5985441c4a3c546cad728ce3602e5e3847ba585888f806672f05a5c67fab33",
+      "split": "train",
+      "table": "cards"
+    },
+    {
+      "bytes": 306348,
+      "path": "editions/standard/transactions/train/part-00000.parquet",
+      "rows": 25000,
+      "sha256": "4108a0b65cd16d20b799c7c94ab4b71b4448ce0e49276314922deef48bcca647",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 297550,
+      "path": "editions/standard/transactions/train/part-00001.parquet",
+      "rows": 25000,
+      "sha256": "f2a16433f152ed17af835830ed0ab1635f1c2f289e0bf71b77f8371aaaa4394c",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 303789,
+      "path": "editions/standard/transactions/train/part-00002.parquet",
+      "rows": 25000,
+      "sha256": "4419cc288ea61d8c8b1a2c5992cd6a45f0b718885fc692b6b61eb8d77d99cff1",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 66787,
+      "path": "editions/standard/transactions/train/part-00003.parquet",
+      "rows": 5000,
+      "sha256": "308eb6434802393ac526e9d0370f7db9909556a21bda60b035d7d8433ac7e76a",
+      "split": "train",
+      "table": "transactions"
+    },
+    {
+      "bytes": 32954,
+      "path": "editions/standard/beneficiaries/train/part-00000.parquet",
+      "rows": 3200,
+      "sha256": "78e29a657171385eaa93ec5dc0db52d342f2677b79cb3437eaa5a867d1ed94b9",
+      "split": "train",
+      "table": "beneficiaries"
+    },
+    {
+      "bytes": 39586,
+      "path": "editions/standard/support_tickets/train/part-00000.parquet",
+      "rows": 1600,
+      "sha256": "9643eb934628ee3ed2ab4bfd6c762ff2ec13b338a50c7c79061784976cb24f14",
+      "split": "train",
+      "table": "support_tickets"
+    },
+    {
+      "bytes": 9595,
+      "path": "editions/standard/loans/train/part-00000.parquet",
+      "rows": 800,
+      "sha256": "2bf89c3e8cbce7f179648f293e22b2721798b49fe51e5a2346a3f104638e7469",
+      "split": "train",
+      "table": "loans"
+    },
+    {
+      "bytes": 1426,
+      "path": "editions/standard/branches/train/part-00000.parquet",
+      "rows": 80,
+      "sha256": "c82b2df41278d04125c6f29ef76314cda9e4f7152264b3aeb7c446f2bb3fe4c6",
+      "split": "train",
+      "table": "branches"
+    },
+    {
+      "bytes": 25357,
+      "path": "editions/standard/customers/validation/part-00000.parquet",
+      "rows": 1000,
+      "sha256": "5cca56f34078d197b009c724920c234d014944cf69361533522b1adfd237eece",
+      "split": "validation",
+      "table": "customers"
+    },
+    {
+      "bytes": 6527,
+      "path": "editions/standard/kyc/validation/part-00000.parquet",
+      "rows": 1000,
+      "sha256": "a642b8ee315d8573f627a15aeae89010b13373150b7bebed8882ab896cc5e564",
+      "split": "validation",
+      "table": "kyc"
+    },
+    {
+      "bytes": 18322,
+      "path": "editions/standard/accounts/validation/part-00000.parquet",
+      "rows": 1500,
+      "sha256": "98d4b6d88afb940fb25d5232c250839f8586d11ad9458c2a0321b797b972cc86",
+      "split": "validation",
+      "table": "accounts"
+    },
+    {
+      "bytes": 8420,
+      "path": "editions/standard/cards/validation/part-00000.parquet",
+      "rows": 800,
+      "sha256": "75c4c5740ba70e288df721874215069f926973312ef1f75a7a45ce848b51b5e0",
+      "split": "validation",
+      "table": "cards"
+    },
+    {
+      "bytes": 84177,
+      "path": "editions/standard/transactions/validation/part-00000.parquet",
+      "rows": 10000,
+      "sha256": "17b805ed254b866aedd6a873948fb4cfca6bd94bcf2519f1bce8ef42d8c46d56",
+      "split": "validation",
+      "table": "transactions"
+    },
+    {
+      "bytes": 4878,
+      "path": "editions/standard/beneficiaries/validation/part-00000.parquet",
+      "rows": 400,
+      "sha256": "6a202b110d2f9df5aeb2bda97c2b273a60cbc3f53044fd0c229878190879cfef",
+      "split": "validation",
+      "table": "beneficiaries"
+    },
+    {
+      "bytes": 7250,
+      "path": "editions/standard/support_tickets/validation/part-00000.parquet",
+      "rows": 200,
+      "sha256": "eb130cf4f74b0c1654449ac27e70d73f7b3b9c8f946e487fcd6cd16199d2a462",
+      "split": "validation",
+      "table": "support_tickets"
+    },
+    {
+      "bytes": 2282,
+      "path": "editions/standard/loans/validation/part-00000.parquet",
+      "rows": 100,
+      "sha256": "6465d6237045977688a2590d05903d96131fb8a4e08399d75cb3018be47f9c59",
+      "split": "validation",
+      "table": "loans"
+    },
+    {
+      "bytes": 1171,
+      "path": "editions/standard/branches/validation/part-00000.parquet",
+      "rows": 10,
+      "sha256": "75c7fdc824dfbe823244df280a5c242545216242c3ce2a4791b577c118ef81c4",
+      "split": "validation",
+      "table": "branches"
+    },
+    {
+      "bytes": 24103,
+      "path": "editions/standard/customers/test/part-00000.parquet",
+      "rows": 1000,
+      "sha256": "f315bc5c529a0614c0a3fb90bdba2d11d16a3593cd88d709b7973eaeb7adfbd5",
+      "split": "test",
+      "table": "customers"
+    },
+    {
+      "bytes": 6524,
+      "path": "editions/standard/kyc/test/part-00000.parquet",
+      "rows": 1000,
+      "sha256": "d09dec7bc56e7c80e0257b82c4f869168e48a2c740540b5197cb7e118232c51f",
+      "split": "test",
+      "table": "kyc"
+    },
+    {
+      "bytes": 18320,
+      "path": "editions/standard/accounts/test/part-00000.parquet",
+      "rows": 1500,
+      "sha256": "64e9a472f71b4cc755caa55cde9d773228f6b47f9f35a5dd379c6a9ca7bbec36",
+      "split": "test",
+      "table": "accounts"
+    },
+    {
+      "bytes": 8422,
+      "path": "editions/standard/cards/test/part-00000.parquet",
+      "rows": 800,
+      "sha256": "4e122a71904fbb22386508aee67aea8910b4d97f2fc3f44541ce1711c37ad579",
+      "split": "test",
+      "table": "cards"
+    },
+    {
+      "bytes": 83159,
+      "path": "editions/standard/transactions/test/part-00000.parquet",
+      "rows": 10000,
+      "sha256": "703c648d6202f0d729c1861420da125222d8b5c9686a9d8177b14b4cdc018d65",
+      "split": "test",
+      "table": "transactions"
+    },
+    {
+      "bytes": 4883,
+      "path": "editions/standard/beneficiaries/test/part-00000.parquet",
+      "rows": 400,
+      "sha256": "261c6c87be1f46e8c702cc9693ba50b23d35250232ce36e0d52b5b64f25c17ba",
+      "split": "test",
+      "table": "beneficiaries"
+    },
+    {
+      "bytes": 6646,
+      "path": "editions/standard/support_tickets/test/part-00000.parquet",
+      "rows": 200,
+      "sha256": "270af0f0354445240fdecded316821971c16aac4674f20cda2ca3c612ee7a990",
+      "split": "test",
+      "table": "support_tickets"
+    },
+    {
+      "bytes": 2282,
+      "path": "editions/standard/loans/test/part-00000.parquet",
+      "rows": 100,
+      "sha256": "4d381f4529dc89ef36f6dc9809ae20008d994c1a3a76a12fd6d3b79f682f25c5",
+      "split": "test",
+      "table": "loans"
+    },
+    {
+      "bytes": 1166,
+      "path": "editions/standard/branches/test/part-00000.parquet",
+      "rows": 10,
+      "sha256": "b19e5a529176c3c95296fd8b67f2c559dabd82a10deee2bd4f617e5e94129cce",
+      "split": "test",
+      "table": "branches"
+    }
+  ],
+  "transaction_override": null,
+  "upstream_metadata_sha256": "3c1d01d6d5a0d3c50e7102c455dcf4f4161be5770892ce134c0ba44a7b955235",
+  "upstream_rows_accepted": 0,
+  "upstream_rows_ingested": 0
+}
