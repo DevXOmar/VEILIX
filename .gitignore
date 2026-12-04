@@ -20,3 +20,7 @@ artifacts/
 *.db-shm
 *.parquet
 .DS_Store
+
+# Locally installed agent skills
+/.agents/skills/
+/skills-lock.json
