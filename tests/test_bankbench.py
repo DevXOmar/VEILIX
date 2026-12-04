@@ -89,3 +89,29 @@ def test_bankbench_postgres_and_sqlite_parity(tmp_path: Path) -> None:
             conn.exec_driver_sql("DROP SCHEMA bankbench_test CASCADE")
             conn.exec_driver_sql("DROP ROLE bankbench_test_reader")
         engine.dispose()
+
+
+def test_hub_configuration_mappings() -> None:
+    from huggingface_hub import DatasetCard
+    from hypothesis import given
+    from hypothesis import strategies as st
+
+    from veilix.dataset.generator import EDITIONS, SPLITS, TABLES
+    from veilix.dataset.publish import configurations, dataset_card
+
+    @given(st.permutations(tuple(EDITIONS)))
+    def check(ordered):
+        configs = configurations(ordered)
+        card = DatasetCard(dataset_card(ordered, [], {})).data
+        assert len(configs) == len(EDITIONS) * len(TABLES) + 6
+        assert [item["config_name"] for item in card.get("configs") if item.get("default")] == [
+            "standard_transactions"
+        ]
+        assert len({path for splits in configs.values() for path in splits.values()}) == sum(
+            len(splits) for splits in configs.values()
+        )
+        for edition in ordered:
+            for table in TABLES:
+                assert tuple(configs[f"{edition}_{table}"]) == SPLITS
+
+    check()

@@ -28,15 +28,24 @@ The [source inventory](sources.json) contains exact Hub revisions, file sizes, c
 
 The original BankBench dataset is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with credit to Perhaps.v4. The software and any external references retain their separate terms.
 
-## Publication
+## Public release
 
-The intended destination is `ShaikOmar97/VEILIX-BankBench`. The authenticated credential is read-only and the Hub repository could not be created. The validated local release is ready to stage when a write-capable credential is available.
+The canonical repository is [XOmar/VEILIX-BankBench](https://huggingface.co/datasets/XOmar/VEILIX-BankBench).
 
-Authenticate using the Hugging Face CLI interactively and run:
+The four manifests total 6,100,120 transactions and 6,901,564 relational rows. The benchmark configurations add 1,569 supplementary records, for 6,903,133 records across 373 Parquet files. The card defines 42 configurations and 118 configuration/split pairs.
+
+```python
+from datasets import load_dataset
+
+repo = "XOmar/VEILIX-BankBench"
+stream = load_dataset(repo, "standard_transactions", split="train", streaming=True)
+labels = load_dataset(repo, "column_labels", split="train")
+```
+
+Authenticate as `XOmar` with repository write access before publishing. The publisher uses a staging branch and verifies its inventory and streams before promoting changed files. Existing matching shards are reused.
 
 ```sh
 uv run hf auth login
 uv run veilix dataset publish --folder data/bankbench --public
+uv run python scripts/verify-hf-bankbench.py
 ```
-
-If `HF_TOKEN` still supplies a read-only credential, unset it in that shell before using the interactive credential. The publisher creates a private staging repository, verifies the uploaded inventory and checks streaming loads before changing visibility. Set `HF_DATASET_REPO` only when publishing to an explicitly authorized alternate repository.
