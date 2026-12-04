@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      VEILIX_CONTROL_PATH: /state/control.sqlite
+    volumes:
+      - control:/state
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: veilix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "veilix"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+volumes:
+  control:
+  postgres:
