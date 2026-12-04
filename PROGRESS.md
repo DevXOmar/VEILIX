@@ -50,3 +50,4 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Both engines matched 284 of 284 expected policy outcomes with complete case audit coverage, canonical parity and unchanged source digests. The output-only baseline allowed all 84 forbidden computations per engine.
 - Ruff, ty and all 35 tests passed locally. Newman passed 49 requests and 84 assertions. Playwright verified the running dashboard and captured desktop and mobile screenshots.
 - Runtime container startup remains unverified because the local Docker daemon is unavailable. Hugging Face publication remains blocked by the read-only token.
+- The first release CI run built the image but raced Uvicorn startup. Compose now probes the API inside its container and CI waits for both services to report healthy before testing the host port.

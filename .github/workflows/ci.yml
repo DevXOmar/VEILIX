@@ -39,8 +39,11 @@ jobs:
         run: |
           export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
           trap 'docker compose -p veilix-ci down --volumes' EXIT
-          docker compose -p veilix-ci up --detach --build
-          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/v1/health
+          if ! docker compose -p veilix-ci up --build --wait --wait-timeout 90; then
+            docker compose -p veilix-ci logs --no-color api postgres
+            exit 1
+          fi
+          curl --fail --silent --show-error http://127.0.0.1:8000/v1/health
       - run: uv run --locked playwright install --with-deps chromium
       - run: make browser-check
       - uses: actions/upload-artifact@v4
