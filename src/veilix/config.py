@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     research_path: Path = Path("docs")
     sources: tuple[SourceConfig, ...] = ()
     demo: bool = False
+    er_mode: Literal["rules", "hybrid"] = "rules"
+    er_model_path: Path | None = None
+    er_revision: str | None = Field(None, pattern=r"^[a-f0-9]{64}$")
+    er_threshold: float = Field(0.8, ge=0.5, le=1, allow_inf_nan=False)
     jwt_key: SecretStr | None = None
     masking_keys: dict[str, SecretStr] = Field(default_factory=dict)
     masking_key_version: str = "1"
@@ -46,6 +50,10 @@ class Settings(BaseSettings):
     def check_configuration(self) -> "Settings":
         if len({source.id for source in self.sources}) != len(self.sources):
             raise ValueError("source identifiers must be unique")
+        if self.er_mode == "hybrid" and (self.er_model_path is None or self.er_revision is None):
+            raise ValueError(
+                "hybrid inference requires a local model path and pinned artifact digest"
+            )
         provided = [
             self.jwt_key,
             self.overlap_key,

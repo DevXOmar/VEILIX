@@ -75,3 +75,7 @@ make browser-check
 ```
 
 The text benchmark requires network access to the public upstream datasets. Query and discovery benchmarks use local sources. The browser check produces screenshots under `artifacts/browser`.
+
+## Contextual entity recognition
+
+The optional VEILIX-ER experiment uses a separately prepared corpus and a pinned multilingual DistilBERT backbone. See the [paired pilot evaluation](er/evaluation.md) for original baseline reproduction, exact-span and language metrics, structured discovery comparison and inference timings.

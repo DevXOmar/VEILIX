@@ -59,4 +59,5 @@ def research_record(docs: Path) -> dict[str, Any]:
         "release_editions": editions,
         "structured_evaluation": read("results-bankbench.json"),
         "entity_evaluation": read("results-entities.json"),
+        "contextual_evaluation": read("er/paired-pilot.json"),
     }

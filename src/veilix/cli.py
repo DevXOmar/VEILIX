@@ -36,6 +36,7 @@ for group_name, description in {
     "audit": "Search the audit ledger and verify its integrity.",
     "benchmark": "Measure discovery performance on a configured source.",
     "dataset": "Generate, verify, provision and publish synthetic BankBench releases.",
+    "detector": "Inspect contextual discovery mode and check local model health.",
     "demo": "Compare independently authenticated synthetic demo accounts.",
 }.items():
     GROUPS[group_name] = typer.Typer(no_args_is_help=True, help=description)
@@ -519,6 +520,22 @@ def audit_verify(ctx: typer.Context) -> None:
     if not ctx.obj["json"]:
         console.print("SUCCESS Audit ledger verified")
     display(ctx, checkpoint)
+
+
+@GROUPS["detector"].command("status")
+def detector_status(ctx: typer.Context) -> None:
+    display(ctx, call(ctx, "GET", "/detector"))
+
+
+@GROUPS["detector"].command("check")
+def detector_check(ctx: typer.Context) -> None:
+    display(ctx, call(ctx, "POST", "/detector/check"))
+
+
+@GROUPS["detector"].command("evaluation")
+def detector_evaluation(ctx: typer.Context) -> None:
+    result = call(ctx, "GET", "/bankbench")["contextual_evaluation"]
+    display(ctx, result if result else {"status": "unavailable"})
 
 
 @GROUPS["benchmark"].command("run")

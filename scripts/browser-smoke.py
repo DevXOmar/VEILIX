@@ -238,6 +238,8 @@ def run(check_path: Path, browser_channel: str | None) -> None:
             expect(page.get_by_role("button", name="Download authorized CSV")).to_have_count(0)
             navigate(page, "System Settings")
             expect(page.get_by_role("button", name="Run discovery")).to_have_count(0)
+            expect(page.get_by_role("button", name="Check detector")).to_have_count(0)
+            expect(page.get_by_text("Mode: rules · State: disabled")).to_be_visible()
 
             change_account(page, "analyst", credentials)
             navigate(page, "SQL Workspace")
@@ -368,6 +370,8 @@ def run(check_path: Path, browser_channel: str | None) -> None:
 
             navigate(page, "System Settings")
             page.get_by_role("button", name="Refresh health").click()
+            page.get_by_role("button", name="Check detector").click()
+            expect(page.get_by_text("Mode: rules · State: disabled")).to_be_visible()
             page.get_by_role("button", name="Run discovery").click()
             expect(page.get_by_text("Catalogue revision 2 recorded", exact=False)).to_be_visible()
             page.get_by_role("button", name="Verify chain").click()

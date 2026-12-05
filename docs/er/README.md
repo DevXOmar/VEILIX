@@ -42,3 +42,26 @@ uv run --locked --group er python -m veilix.er.publish artifacts/er-run
 ```
 
 A qualifying run can use the same command with `--publish --token-name NAME` to stage a private model under the authenticated XOmar account, verify its pinned weights by downloading and running it, then check anonymous access. The pilot's gate checks failed. A private staging failure leaves the repository private for explicit reconciliation. The derived corpus stays local pending separate language, privacy and licensing review.
+
+## Gateway configuration
+
+Install the optional group on the gateway host with `uv sync --locked --group er`. The default `VEILIX_ER_MODE=rules` runs without these dependencies. For an evaluated local checkpoint, configure the trusted gateway environment:
+
+```sh
+VEILIX_ER_MODE=hybrid
+VEILIX_ER_MODEL_PATH=/absolute/path/to/run/best
+VEILIX_ER_REVISION=ARTIFACT_SHA256_FROM_VALIDATION_JSON
+VEILIX_ER_THRESHOLD=SELECTED_VALIDATION_THRESHOLD
+```
+
+Restart the gateway and run authorized discovery for each source. A catalogue created under a different detector configuration expires for queries and checked CSV exports until discovery succeeds. The gateway verifies the pinned configuration, tokenizer and safetensors before its first local inference. It runs inference on CPU in bounded batches during discovery only. It records aggregate evidence, preserves deterministic classifications and retains contextual restrictions across later discovery runs. Lower confidence, malformed model output, skipped samples and failures trigger review and conservative whole-field redaction on affected fields. Deterministic computation permissions are intersected with projection for contextual restrictions, and deterministic denials survive. Existing read-only execution, audit and release checks apply to every query.
+
+System Settings shows mode, threshold, artifact revision and model state. Authorized operators with `catalogue:manage` can run a synthetic health check and refresh catalogues. Model path and detector mode are deployment settings controlled by the gateway host. Report these separately from pilot research metrics:
+
+```sh
+uv run --locked veilix detector status
+uv run --locked veilix detector check
+uv run --locked veilix detector evaluation
+```
+
+A model that becomes unavailable remains offline in that gateway process until restart. Validate a repaired artifact and run discovery before using its results. Model limits include 12 sampled documents per eligible column, 256 per discovery, and bounded overlapping windows. Database sampling may cap each field before inference. The pilot's scores favor leaving the deployed service in rules-only mode.

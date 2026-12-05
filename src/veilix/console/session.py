@@ -13,6 +13,7 @@ MESSAGES = {
     "invalid_request": "Check the request fields and try again.",
     "permission_denied": "Your identity does not have permission for this operation.",
     "catalogue_required": "An authorized account must run discovery in System Settings.",
+    "catalogue_detector_mismatch": "The entity detector changed. Run discovery before querying.",
     "schema_drift": "The source schema changed. Run discovery before querying again.",
     "filter_denied": "The active policy prohibits filtering on this column.",
     "project_denied": "The active policy prohibits projecting this column.",

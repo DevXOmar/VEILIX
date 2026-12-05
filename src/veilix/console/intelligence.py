@@ -105,6 +105,11 @@ def catalogue(source: str, identity: dict) -> None:
             f"{item['kind']} · Confidence {item['confidence']:.0%} · "
             f"{item['sample_size']:,} sampled rows"
         )
+        detector = result.get("context")
+        if detector and detector["mode"] == "hybrid":
+            st.caption(f"Contextual threshold {detector['threshold']:.0%}")
+        if item.get("rule_tags") is not None:
+            st.caption("Deterministic tags: " + ", ".join(item["rule_tags"]))
         if item["evidence"]:
             table(
                 [

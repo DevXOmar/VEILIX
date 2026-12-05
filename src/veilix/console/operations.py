@@ -55,6 +55,7 @@ def audit(_source: str, identity: dict) -> None:
                     "authentication",
                     "discover",
                     "catalogue_review",
+                    "detector_check",
                     "policy_update",
                 ),
                 width=180,
@@ -355,6 +356,28 @@ def benchmark(source: str, identity: dict) -> None:
     if recorded.open:
         with recorded:
             recorded_results(data)
+            st.subheader("Contextual recognition pilot", anchor=False)
+            paired = data.get("contextual_evaluation")
+            if paired:
+                st.caption(
+                    "Held-out exact-span F1. Pilot statistics describe a research checkpoint."
+                )
+                table(
+                    [
+                        {
+                            "Suite": suite.rsplit("/", 1)[-1],
+                            "Documents": result["documents"],
+                            **{
+                                mode.title(): f"{result['all_labels'][mode]['micro']['f1']:.3f}"
+                                for mode in ("rules", "model", "hybrid")
+                            },
+                        }
+                        for suite, result in paired["suites"].items()
+                    ],
+                    label="Exact-span F1 for rules, model and hybrid on the same examples",
+                )
+            else:
+                st.caption("No contextual evaluation is installed.")
     if live.open:
         with live:
             st.subheader("Live discovery runs", anchor=False)
@@ -453,6 +476,20 @@ def settings(source: str, identity: dict) -> None:
                 f"Catalogue revision {record[1]} recorded · {record[2]} columns · "
                 f"{record[3]} relationships."
             )
+
+    with st.container(border=True):
+        st.subheader("Entity detector", anchor=False)
+        detector = api("/detector")
+        if "catalogue:manage" in identity["permissions"] and st.button(
+            "Check detector", key="check_local_detector", icon=":material/health_and_safety:"
+        ):
+            with st.spinner("Checking the local detector…"):
+                detector = api("/detector/check", "POST")
+        st.text(f"Mode: {detector['mode']} · State: {detector['state']}")
+        if detector["mode"] == "hybrid":
+            st.caption(f"Confidence threshold {detector['threshold']:.0%}")
+            st.code(detector["revision"], language=None)
+        st.caption("Gateway operators configure detector mode and local weights at deployment.")
 
     left, right = st.columns(2)
     with left, st.container(border=True):

@@ -85,3 +85,10 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Completed four all-layer DistilBERT epochs on MPS with 2,500 training documents. Held-out BankBench-ER exact-span F1 was 0.714 for rules, 0.905 for the model and 0.909 for the hybrid.
 - Reproduced both external rules baselines on pinned public evaluation samples. Hybrid F1 decreased on IndiaPII-Bench, and four-class structured macro F1 also decreased. The publication gate rejected the pilot.
 - The main corpus regenerated with identical manifests and all 120,000 documents aligned successfully with the pinned tokenizer. Kaggle accepted private notebook version 1 and was still queued when checked.
+
+## VEILIX-ER gateway integration
+
+- Added optional digest-pinned offline inference during discovery with aggregate-only evidence, sticky restrictions and catalogue compatibility checks. The gateway remains rules-only by default.
+- Added authenticated health, CLI and Streamlit status and recorded evaluation views. Tests confirm model evidence only restricts access across arbitrary policy overrides and all four roles.
+- Ruff and ty passed. Both-engine pytest passed 72 checks including Hypothesis. Live CLI and Streamlit matched all role outputs on SQLite and PostgreSQL, Newman passed 84 assertions, canonical source digests remained unchanged, and Chrome verified detector controls, CSV authorization and existing workflows.
+- Verified the actual pinned pilot weights in a disposable SQLite gateway, including lazy loading, contextual discovery, all-role permission monotonicity, source digest and audit-chain checks. Separately reproduced the original external baselines and reran paired scoring with explicit contextual label mappings.
