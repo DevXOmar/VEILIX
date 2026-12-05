@@ -73,3 +73,9 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Added a version-checked redaction command through the policy API and a demo comparison that authenticates, verifies and revokes four separate sessions while preserving the saved login.
 - `make lint test` passed with disposable PostgreSQL enabled. Ruff, formatting and ty passed. Pytest reported 58 passed and one POSIX permissions check skipped on Windows.
 - The live interface suite verified the four CLI and Streamlit roles across SQLite and PostgreSQL, masked CSV export, audit verification and unchanged source digests. Newman passed 49 requests and 84 assertions.
+
+## VEILIX-ER corpus and training pipeline
+
+- Generated 120,000 token-labelled synthetic documents from pinned BankBench sources, including 9,000 challenge documents with verified text spans. The tracked manifest records split membership, counts, class coverage and digests.
+- Ran the first frozen-encoder Mac MPS pilot through checkpoint selection and held-out scoring. Corrected an ambiguous negative template before building the main corpus.
+- Submitted private Kaggle version 1 for one T4. Hugging Face release status remains gated by evaluation and corpus review.
