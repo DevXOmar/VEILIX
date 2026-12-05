@@ -38,7 +38,7 @@ class Control:
         flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
         try:
             with os.fdopen(os.open(self.path, flags, 0o600), "rb") as file:
-                if os.fstat(file.fileno()).st_mode & 0o077:
+                if os.name != "nt" and os.fstat(file.fileno()).st_mode & 0o077:
                     raise Error("control_permissions_invalid", 503)
         except OSError:
             raise Error("control_unavailable", 503) from None

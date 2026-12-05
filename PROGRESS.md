@@ -66,3 +66,10 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Moved catalogue filters before pagination. Added durable session-local policy previews and version-checked policy drafts that can only restrict existing permissions. Added graph provenance, audit paging, offline BankBench publication and evaluation records, and sanitized runtime diagnostics.
 - Ruff and ty passed. All 46 tests passed with PostgreSQL enabled. Live CLI and Streamlit AppTest matched role results on both engines. Newman passed 49 requests and 84 assertions, and both source digests remained unchanged.
 - Chrome Playwright verified all eight pages at 1440, 1280, 768 and 390 pixels, plus sign-in, switching, revocation, policy publication and conflicts, all four CSV representations, and maintenance actions. Screenshots are under `artifacts/browser/before` and `artifacts/browser/after`.
+
+## CLI workspace enhancements
+
+- Added schema and catalogue summaries, server-side catalogue and audit filters, clearer SQL and export feedback, and command help. JSON responses retain their existing structure.
+- Added a version-checked redaction command through the policy API and a demo comparison that authenticates, verifies and revokes four separate sessions while preserving the saved login.
+- `make lint test` passed with disposable PostgreSQL enabled. Ruff, formatting and ty passed. Pytest reported 58 passed and one POSIX permissions check skipped on Windows.
+- The live interface suite verified the four CLI and Streamlit roles across SQLite and PostgreSQL, masked CSV export, audit verification and unchanged source digests. Newman passed 49 requests and 84 assertions.

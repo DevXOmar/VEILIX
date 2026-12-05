@@ -9,7 +9,10 @@ from veilix.domain import Error
 
 
 def base_url() -> str:
-    url = httpx.URL(os.getenv("VEILIX_API", "http://127.0.0.1:8000"))
+    try:
+        url = httpx.URL(os.getenv("VEILIX_API", "http://127.0.0.1:8000"))
+    except httpx.InvalidURL:
+        raise Error("api_url_requires_https_or_loopback") from None
     if (
         not url.host
         or url.userinfo

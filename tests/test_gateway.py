@@ -88,6 +88,93 @@ def gateway(request: pytest.FixtureRequest, tmp_path: Path):
             postgres.dispose()
 
 
+def test_cli_policy_restriction(gateway, monkeypatch, tmp_path):
+    from typer.testing import CliRunner
+
+    from veilix import cli
+
+    client, tokens, _ = gateway
+    monkeypatch.setenv("VEILIX_TOKEN_STORE", "file")
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+
+    def request(method, path, *, token, timeout, payload=None):
+        reply = client.request(
+            method, "/v1" + path, headers={"Authorization": "Bearer " + token}, json=payload
+        )
+        if reply.is_error:
+            raise Error(reply.json()["error"]["code"], reply.status_code)
+        return reply.json()
+
+    monkeypatch.setattr(cli, "request", request)
+    runner = CliRunner()
+    args = [
+        "--json",
+        "policy",
+        "restrict",
+        "bank",
+        "accounts",
+        "balance",
+        "ANALYST",
+        "--expected-version",
+        "1",
+    ]
+    cli.save_token(tokens[Role.ANALYST]["Authorization"].removeprefix("Bearer "))
+    assert runner.invoke(cli.app, args).exit_code == 3
+    cli.save_token(tokens[Role.DBA]["Authorization"].removeprefix("Bearer "))
+    measured = runner.invoke(cli.app, ["--json", "benchmark", "run", "bank", "--repetitions", "1"])
+    assert measured.exit_code == 0 and '"p50_ms"' in measured.stdout
+    result = runner.invoke(cli.app, args)
+    assert result.exit_code == 0 and '"version": 2' in result.stdout
+    assert "policy_version_conflict" in runner.invoke(cli.app, args).stderr
+    events = client.get(
+        "/v1/audit", params={"operation": "policy_update"}, headers=tokens[Role.DBA]
+    )
+    assert len(events.json()["events"]) == 1
+    assert client.get("/v1/auth/me").status_code == 401
+    assert client.get("/v1/auth/me", headers={"Authorization": "Bearer invalid"}).status_code == 401
+
+
+def test_cli_denials_and_expiry(gateway, monkeypatch, tmp_path):
+    from typer.testing import CliRunner
+
+    from veilix import cli
+
+    client, tokens, runtime = gateway
+    monkeypatch.setenv("VEILIX_TOKEN_STORE", "file")
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+
+    def request(method, path, *, token, timeout, payload=None):
+        reply = client.request(
+            method, "/v1" + path, headers={"Authorization": "Bearer " + token}, json=payload
+        )
+        if reply.is_error:
+            raise Error(reply.json()["error"]["code"], reply.status_code)
+        return reply.json()
+
+    monkeypatch.setattr(cli, "request", request)
+    cli.save_token(tokens[Role.ANALYST]["Authorization"].removeprefix("Bearer "))
+    runner = CliRunner()
+    args = ["--json", "query", "run", "bank"]
+    for sql, code in (
+        ("SELECT aadhaar FROM kyc", "project_denied"),
+        ("SELECT balance, COUNT(id) AS n FROM accounts GROUP BY balance", "group_denied"),
+        ("SELECT balance FROM accounts ORDER BY balance", "sort_denied"),
+        (
+            "SELECT a.id FROM accounts a JOIN customers c ON a.id = c.id",
+            "verified_fk_join_required",
+        ),
+    ):
+        rejected = runner.invoke(cli.app, args, input=sql)
+        assert rejected.exit_code == 3 and code in rejected.stderr and not rejected.stdout, (
+            sql,
+            rejected.stderr,
+        )
+    with runtime.control.connection() as conn:
+        conn.execute("UPDATE sessions SET expiry=0 WHERE principal='analyst'")
+    expired = runner.invoke(cli.app, ["--json", "whoami"])
+    assert expired.exit_code == 3 and "invalid_session" in expired.stderr and not expired.stdout
+
+
 def test_four_roles(gateway, monkeypatch: pytest.MonkeyPatch) -> None:
     client, tokens, runtime = gateway
     payload = {"source": "bank", "sql": PRESENTATION}

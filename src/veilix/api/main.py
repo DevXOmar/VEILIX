@@ -272,6 +272,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def runtime_info(runtime: Runtime, _principal: Identity) -> dict:
         return {
             "status": "ready",
+            "demo_mode": runtime.settings.demo,
             "policy_version": runtime.control.policy().version,
             "query_timeout_ms": runtime.settings.query_ms,
             "max_rows": runtime.settings.max_rows,

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Exercise a live gateway through CLI, Streamlit AppTest and Newman using temporary credentials."""
 
+import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -77,7 +79,7 @@ def main() -> None:
                                 f"http://127.0.0.1:{PORT}/v1/readiness", timeout=1
                             ).is_success:
                                 break
-                        except httpx.ConnectError:
+                        except (httpx.ConnectError, httpx.ConnectTimeout):
                             pass
                         time.sleep(0.1)
                     else:
@@ -102,9 +104,38 @@ def verify(cwd: Path, passwords: dict[str, str]) -> None:
             raise RuntimeError(f"CLI command failed ({result.returncode}): {args[0]}")
         return json.loads(result.stdout)
 
+    compared = {}
     command("login", "dba", data=passwords["dba"] + "\n")
+    assert {s["id"] for s in command("sources", "list")} == {"sqlite", "postgres"}
     for source in ("sqlite", "postgres"):
         assert len(command("discover", source)["columns"]) > 30
+        assert command("sources", "health", source)["catalogue_state"] == "current"
+        assert command("schema", "inspect", source)["tables"]
+        assert command("catalogue", "list", source, "--table", "customers")["columns"]
+        assert command("catalogue", "explain", source, "customers", "phone")["evidence"]
+        assert command("graph", "inspect", source)["edges"]
+        assert command("policy", "explain", source, "customers", "phone")["action"]
+        assert command("policy", "list")["version"] >= 1
+        for operation in ("validate", "explain"):
+            assert command("query", operation, source, data=SQL)["decision"] == "ALLOW"
+        comparison = command(
+            "demo",
+            "role-comparison",
+            "--source",
+            source,
+            data="".join(
+                passwords[name] + "\n" for name in ("support", "analyst", "auditor", "dba")
+            ),
+        )
+        assert command("whoami")["username"] == "dba"
+        assert [s["identity"]["username"] for s in comparison["sessions"]] == [
+            "support",
+            "analyst",
+            "auditor",
+            "dba",
+        ]
+        for session in comparison["sessions"]:
+            compared[source, session["identity"]["username"]] = session["result"]["rows"][0]
     command("logout")
     expected = {
         "support": ["A***", "REDACTED"],
@@ -119,10 +150,32 @@ def verify(cwd: Path, passwords: dict[str, str]) -> None:
             for source in ("sqlite", "postgres")
         ]
         assert results[0] == results[1]
+        assert results[0] == compared["sqlite", role] == compared["postgres", role]
         assert results[0][1] == values[1]
         assert results[0][0] == values[0] if values[0] else results[0][0].startswith("v1_")
+        if role == "support":
+            (cwd / "comparison.sql").write_text(SQL, encoding="utf-8")
+            export = command(
+                "query", "run", "sqlite", "--file", "comparison.sql", "--export", "comparison.csv"
+            )
+            assert export["rows"] == [values]
+            with (cwd / "comparison.csv").open(encoding="utf-8", newline="") as handle:
+                assert list(csv.reader(handle)) == [["client", "balance"], values]
+            rejection = subprocess.run(
+                [*cli, "query", "run", "sqlite"],
+                input="SELECT id FROM accounts WHERE balance > 1",
+                cwd=cwd,
+                text=True,
+                capture_output=True,
+            )
+            assert rejection.returncode == 3 and "filter_denied" in rejection.stderr
+            assert not rejection.stdout
         command("logout")
     print("CLI verified four authenticated roles on SQLite and PostgreSQL", flush=True)
+    command("login", "auditor", data=passwords["auditor"] + "\n")
+    assert command("audit", "verify")["sequence"] > 0
+    assert command("audit", "list", "--decision", "DENY", "--operation", "run")["events"]
+    command("logout")
 
     for role, values in expected.items():
         ui = AppTest.from_file(str(ROOT / "src/veilix/dashboard.py"), default_timeout=20).run()
@@ -157,7 +210,7 @@ def verify(cwd: Path, passwords: dict[str, str]) -> None:
         json.dump(environment, file)
     subprocess.run(
         [
-            "npx",
+            shutil.which("npx.cmd" if os.name == "nt" else "npx") or "npx",
             "--yes",
             "newman@6.2.3",
             "run",

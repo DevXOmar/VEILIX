@@ -52,6 +52,77 @@ uv run python -m veilix.dataset.fixture generate data/bank.json --transactions 1
 uv run python -m veilix.dataset.fixture provision data/bank.json --sqlite data/bank.sqlite
 ```
 
+## Command-line workspace
+
+From the repository root, install Python 3.12 and uv, then run the following commands. Run the demo initializer once in a fresh checkout to create the synthetic SQLite bank, independent accounts and local configuration. If the demo is already configured, go straight to the API command.
+
+```sh
+uv sync --locked
+uv run --locked python -m veilix.demo
+uv run --locked uvicorn veilix.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Leave that terminal running. In a second terminal, use the commands below. The default API address is `http://127.0.0.1:8000`. Set `VEILIX_API` to the gateway's base URL for another installation. Remote addresses require HTTPS. Put global options such as `--json` and `--timeout 60` before the command group.
+
+```sh
+uv run veilix --help
+uv run veilix login dba
+uv run veilix whoami
+uv run veilix --json sources list
+uv run veilix sources health sqlite
+uv run veilix schema inspect sqlite
+uv run veilix discover sqlite
+uv run veilix catalogue list sqlite --table customers --limit 10
+uv run veilix catalogue explain sqlite customers phone
+uv run veilix graph inspect sqlite
+uv run veilix policy list
+uv run veilix policy explain sqlite customers phone
+```
+
+Enter the generated account password at the hidden prompt. The CLI verifies the identity with the gateway and saves the token in the system keyring, with a per-gateway file fallback. On Windows, protect the fallback directory and any exports with your user account's filesystem ACLs. Keep the demo credentials and environment file private.
+
+```sh
+uv run veilix query validate sqlite --file examples/customer_query.sql
+uv run veilix query explain sqlite --file examples/customer_query.sql
+uv run veilix query run sqlite --file examples/customer_query.sql --export results.csv
+echo "SELECT id FROM accounts" | uv run veilix --json query run sqlite
+uv run veilix audit list --operation run --decision ALLOW --limit 5
+uv run veilix audit verify
+uv run veilix benchmark run sqlite --repetitions 1
+uv run veilix demo role-comparison --source sqlite
+uv run veilix logout
+```
+
+The query table shows each output column's masking action. CSV contains the returned rows and formula-safe headers and values. Choose a fresh output filename for each export. SQL input accepts up to 8,192 characters. JSON output preserves the response structure on stdout. Errors go to stderr. Exit code 3 indicates authentication or authorization failure, 2 indicates a request or input problem, and 1 indicates a service or local I/O failure.
+
+The comparison prompts for Support, Analyst, Auditor and DBA passwords in that order. It checks the gateway's demo setting and each account's verified identity, runs the same fixture query four times, and revokes each temporary session. Your saved login stays active. After configuring and discovering the synthetic PostgreSQL fixture, use `--source postgres` for the same comparison. The live interface test compares canonical source contents before and after the exercise.
+
+To **change policy** in a disposable demo, sign in as DBA, read the version with `policy list`, and substitute that version for `1` below. This adds a redaction restriction on Analyst access to the balance and affects subsequent queries. The gateway checks permissions and the expected version, audits the change, and returns the updated policy.
+
+```sh
+uv run veilix login dba
+uv run veilix policy list
+uv run veilix policy restrict sqlite accounts balance ANALYST --expected-version 1
+uv run veilix logout
+```
+
+Generate and verify a local synthetic dataset independently of the gateway.
+
+```sh
+uv run veilix dataset generate smoke
+uv run veilix dataset verify smoke
+```
+
+| Message | What to do |
+| --- | --- |
+| `api_unavailable` | Check the gateway address, process and timeout. |
+| `login_required` or `invalid_session` | Sign in again and check the account with `whoami`. |
+| `catalogue_required` or `schema_drift` | Have a catalogue manager run discovery on the named source. |
+| `filter_denied` or `permission_denied` | Inspect the account and its effective policy. |
+| `policy_version_conflict` | Read the latest policy and review the intended change before retrying. |
+| `export_path_exists` | Choose a new destination. |
+| `audit_unavailable` | Have the gateway administrator restore the audit store before retrying. The gateway withholds results. |
+
 ## BankBench and evidence
 
 ```sh
