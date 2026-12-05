@@ -159,6 +159,7 @@ Start the API separately from its configured directory. The CLI connects to the 
 ## BankBench and evidence
 
 ```sh
+which make
 make bankbench
 make bankbench-verify
 make evaluate
