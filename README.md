@@ -4,13 +4,45 @@ VEILIX is a relationship-aware SQL privacy gateway for ZENITH 2K26 BFSI-01, buil
 
 ## Local development
 
-Install Python 3.12 and uv, then run:
+Install Python 3.12 and uv. From the repository root, sync the locked dependencies and install VEILIX into the project's `.venv`.
 
 ```sh
-make setup lint test
-make api
-curl http://127.0.0.1:8000/v1/health
+uv sync --locked
 ```
+
+If PowerShell can't find `uv` and you installed it under `$env:USERPROFILE\.local\bin`, add that folder to your Windows user Path and restart VS Code. For the current terminal, you can run:
+
+```powershell
+$env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
+uv sync --locked
+```
+
+Activate the environment in each terminal that will run VEILIX. On Windows PowerShell:
+
+```powershell
+. .\.venv\Scripts\Activate.ps1
+(Get-Command veilix).Source
+veilix --version
+```
+
+The command path should end in `.venv\Scripts\veilix.exe`. If PowerShell blocks the local activation script, allow local scripts for this terminal only and retry:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+. .\.venv\Scripts\Activate.ps1
+```
+
+If an organization policy still blocks activation, you can run `.\.venv\Scripts\veilix.exe --help` directly.
+
+On Linux or macOS:
+
+```sh
+source .venv/bin/activate
+command -v veilix
+veilix --version
+```
+
+The command path should end in `.venv/bin/veilix`. Run `deactivate` when finished on either platform. The Makefile still provides `make lint test` for repository checks.
 
 For Compose, copy `.env.example` to `.env`, set a local PostgreSQL password, and run `docker compose up --build`. The API binds to localhost and PostgreSQL stays on the Compose network.
 
@@ -18,23 +50,16 @@ See [architecture](docs/architecture.md), [licensing](docs/licensing.md) and [pr
 
 ## Run the synthetic demo
 
-```sh
-make setup demo
-make api
-```
-
-In a second terminal:
+From the repository root, activate the environment and initialize the synthetic demo once. If you already have a demo `.env`, skip the initializer and start the API.
 
 ```sh
-make dashboard
-uv run veilix login dba
-uv run veilix discover sqlite
-uv run veilix logout
+python -m veilix.demo
+python -m uvicorn veilix.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
+
+Leave the API running. In a second terminal, activate the same environment and start the dashboard with `python -m streamlit run src/veilix/dashboard.py`. Use another activated terminal for the [CLI walkthrough](#command-line-workspace).
 
 Open Streamlit at `http://127.0.0.1:8501`. Generated demo credentials are stored in the owner-only file `data/demo/credentials.json`. Sign in as Support, run the SQL Workspace example, then switch accounts and repeat as Analyst, Auditor and DBA. Test a denied query with `SELECT id FROM accounts WHERE balance > 42500` as Support. Use Audit Explorer as Auditor or DBA to verify the ledger.
-
-Each demo role uses an independently authenticated account. For CLI, `uv run veilix --help` lists commands and `--json` enables machine-readable output. Pipe SQL to `uv run veilix query run sqlite` or use `--file`. Use `--export` to save an authorized CSV to a new file.
 
 For both engines, provision PostgreSQL separately with an owner and configure a dedicated reader. [Source configuration](docs/architecture.md#source-setup) and [SQL and policy contract](docs/sql-policy.md) describe the required grants, roles and supported queries.
 
@@ -48,49 +73,42 @@ Generate a 100,000-transaction synthetic fixture without connecting to any datab
 
 ```sh
 mkdir -p data
-uv run python -m veilix.dataset.fixture generate data/bank.json --transactions 100000
-uv run python -m veilix.dataset.fixture provision data/bank.json --sqlite data/bank.sqlite
+python -m veilix.dataset.fixture generate data/bank.json --transactions 100000
+python -m veilix.dataset.fixture provision data/bank.json --sqlite data/bank.sqlite
 ```
 
 ## Command-line workspace
 
-From the repository root, install Python 3.12 and uv, then run the following commands. Run the demo initializer once in a fresh checkout to create the synthetic SQLite bank, independent accounts and local configuration. If the demo is already configured, go straight to the API command.
+With the API running, activate `.venv` in a separate terminal and run the commands below from the repository root. The default API address is `http://127.0.0.1:8000`. Set `VEILIX_API` to the gateway's base URL for another installation. Remote addresses require HTTPS. Put global options such as `--json` and `--timeout 60` before the command group.
 
 ```sh
-uv sync --locked
-uv run --locked python -m veilix.demo
-uv run --locked uvicorn veilix.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
-```
-
-Leave that terminal running. In a second terminal, use the commands below. The default API address is `http://127.0.0.1:8000`. Set `VEILIX_API` to the gateway's base URL for another installation. Remote addresses require HTTPS. Put global options such as `--json` and `--timeout 60` before the command group.
-
-```sh
-uv run veilix --help
-uv run veilix login dba
-uv run veilix whoami
-uv run veilix --json sources list
-uv run veilix sources health sqlite
-uv run veilix schema inspect sqlite
-uv run veilix discover sqlite
-uv run veilix catalogue list sqlite --table customers --limit 10
-uv run veilix catalogue explain sqlite customers phone
-uv run veilix graph inspect sqlite
-uv run veilix policy list
-uv run veilix policy explain sqlite customers phone
+veilix --help
+veilix --version
+veilix login dba
+veilix whoami
+veilix --json sources list
+veilix sources health sqlite
+veilix schema inspect sqlite
+veilix discover sqlite
+veilix catalogue list sqlite --table customers --limit 10
+veilix catalogue explain sqlite customers phone
+veilix graph inspect sqlite
+veilix policy list
+veilix policy explain sqlite customers phone
 ```
 
 Enter the generated account password at the hidden prompt. The CLI verifies the identity with the gateway and saves the token in the system keyring, with a per-gateway file fallback. On Windows, protect the fallback directory and any exports with your user account's filesystem ACLs. Keep the demo credentials and environment file private.
 
 ```sh
-uv run veilix query validate sqlite --file examples/customer_query.sql
-uv run veilix query explain sqlite --file examples/customer_query.sql
-uv run veilix query run sqlite --file examples/customer_query.sql --export results.csv
-echo "SELECT id FROM accounts" | uv run veilix --json query run sqlite
-uv run veilix audit list --operation run --decision ALLOW --limit 5
-uv run veilix audit verify
-uv run veilix benchmark run sqlite --repetitions 1
-uv run veilix demo role-comparison --source sqlite
-uv run veilix logout
+veilix query validate sqlite --file examples/customer_query.sql
+veilix query explain sqlite --file examples/customer_query.sql
+veilix query run sqlite --file examples/customer_query.sql --export results.csv
+echo "SELECT id FROM accounts" | veilix --json query run sqlite
+veilix audit list --operation run --decision ALLOW --limit 5
+veilix audit verify
+veilix benchmark run sqlite --repetitions 1
+veilix demo role-comparison --source sqlite
+veilix logout
 ```
 
 The query table shows each output column's masking action. CSV contains the returned rows and formula-safe headers and values. Choose a fresh output filename for each export. SQL input accepts up to 8,192 characters. JSON output preserves the response structure on stdout. Errors go to stderr. Exit code 3 indicates authentication or authorization failure, 2 indicates a request or input problem, and 1 indicates a service or local I/O failure.
@@ -100,17 +118,17 @@ The comparison prompts for Support, Analyst, Auditor and DBA passwords in that o
 To **change policy** in a disposable demo, sign in as DBA, read the version with `policy list`, and substitute that version for `1` below. This adds a redaction restriction on Analyst access to the balance and affects subsequent queries. The gateway checks permissions and the expected version, audits the change, and returns the updated policy.
 
 ```sh
-uv run veilix login dba
-uv run veilix policy list
-uv run veilix policy restrict sqlite accounts balance ANALYST --expected-version 1
-uv run veilix logout
+veilix login dba
+veilix policy list
+veilix policy restrict sqlite accounts balance ANALYST --expected-version 1
+veilix logout
 ```
 
 Generate and verify a local synthetic dataset independently of the gateway.
 
 ```sh
-uv run veilix dataset generate smoke
-uv run veilix dataset verify smoke
+veilix dataset generate smoke
+veilix dataset verify smoke
 ```
 
 | Message | What to do |
@@ -122,6 +140,19 @@ uv run veilix dataset verify smoke
 | `policy_version_conflict` | Read the latest policy and review the intended change before retrying. |
 | `export_path_exists` | Choose a new destination. |
 | `audit_unavailable` | Have the gateway administrator restore the audit store before retrying. The gateway withholds results. |
+
+### Optional user-wide CLI installation
+
+If you want `veilix` available from other directories without activating the project, install it as a uv tool from the checkout:
+
+```sh
+uv tool install --python 3.12 .
+uv tool update-shell
+```
+
+Open a new terminal and run `veilix --version`. The tool uses its own environment and resolves dependencies separately from `uv.lock`. Use the project `.venv` for locked development and testing.
+
+Start the API separately from its configured directory. The CLI connects to the default local address or to the URL set in `VEILIX_API` in your terminal. Set it with `$env:VEILIX_API = "https://your-gateway.example"` in PowerShell or `export VEILIX_API=https://your-gateway.example` in a POSIX shell. When working outside the checkout, pass absolute paths for SQL files and CSV destinations. Local dataset commands resolve their default paths relative to the current directory.
 
 ## BankBench and evidence
 

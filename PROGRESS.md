@@ -73,3 +73,10 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Added a version-checked redaction command through the policy API and a demo comparison that authenticates, verifies and revokes four separate sessions while preserving the saved login.
 - `make lint test` passed with disposable PostgreSQL enabled. Ruff, formatting and ty passed. Pytest reported 58 passed and one POSIX permissions check skipped on Windows.
 - The live interface suite verified the four CLI and Streamlit roles across SQLite and PostgreSQL, masked CSV export, audit verification and unchanged source digests. Newman passed 49 requests and 84 assertions.
+
+## Direct CLI launch
+
+- Verified that `uv sync --locked` installs the existing entry point in the project environment. PowerShell activation resolves `veilix` to the project executable, and `veilix --version` reads the installed package metadata.
+- Updated the live interface test to execute the installed launcher from its disposable working directory. Ruff, formatting and ty passed. Pytest reported 59 passed with PostgreSQL enabled and one POSIX permissions check skipped on Windows.
+- The live launcher and Streamlit matched all four roles across SQLite and PostgreSQL. Newman passed 84 assertions, and the source digests matched before and after the suite.
+- Tested the optional isolated `uv tool install` on Windows. The installed launcher authenticated, ran a masked query, verified the audit ledger and logged out against a synthetic gateway from outside the checkout.

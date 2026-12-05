@@ -4,6 +4,7 @@ import os
 import re
 import sys
 from collections import Counter
+from importlib.metadata import version
 from pathlib import Path
 from typing import Annotated, Any, Never
 
@@ -42,11 +43,26 @@ for group_name, description in {
     app.add_typer(GROUPS[group_name], name=group_name)
 
 
+def print_version(value: bool) -> None:
+    if value:
+        typer.echo(f"veilix {version('veilix')}")
+        raise typer.Exit()
+
+
 @app.callback()
 def configure(
     ctx: typer.Context,
     json_output: Annotated[bool, typer.Option("--json", help="Print JSON")] = False,
     timeout: Annotated[float, typer.Option(min=0.1, max=120)] = 15,
+    show_version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            is_eager=True,
+            help="Print the installed VEILIX version and exit.",
+            callback=print_version,
+        ),
+    ] = False,
 ) -> None:
     ctx.obj = {"json": json_output, "timeout": timeout}
 

@@ -7,8 +7,10 @@ import os
 import shutil
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import time
+from importlib.metadata import version
 from pathlib import Path
 
 import httpx
@@ -96,7 +98,13 @@ def main() -> None:
 
 
 def verify(cwd: Path, passwords: dict[str, str]) -> None:
-    cli = [sys.executable, "-m", "veilix.cli", "--json"]
+    executable = Path(sysconfig.get_path("scripts")) / (
+        "veilix.exe" if os.name == "nt" else "veilix"
+    )
+    assert subprocess.check_output([executable, "--version"], cwd=cwd, text=True).strip() == (
+        f"veilix {version('veilix')}"
+    )
+    cli = [str(executable), "--json"]
 
     def command(*args: str, data: str = ""):
         result = subprocess.run([*cli, *args], input=data, cwd=cwd, text=True, capture_output=True)

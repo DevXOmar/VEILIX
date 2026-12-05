@@ -1,6 +1,7 @@
 import csv
 import json
 import os
+from importlib.metadata import version
 
 import pytest
 from typer.testing import CliRunner
@@ -22,6 +23,13 @@ def test_help_and_missing_session():
     assert "query" in runner.invoke(cli.app, ["--help"]).stdout
     result = runner.invoke(cli.app, ["--json", "whoami"])
     assert result.exit_code == 3 and not result.stdout and "login_required" in result.stderr
+
+
+def test_version_exits_without_a_subcommand():
+    result = runner.invoke(cli.app, ["--version"])
+    assert result.exit_code == 0
+    assert result.stdout.strip() == f"veilix {version('veilix')}"
+    assert not result.stderr
 
 
 def test_dataset_workflow(tmp_path):
