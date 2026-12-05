@@ -1,0 +1,15 @@
+{
+  "base": "distilbert/distilbert-base-multilingual-cased",
+  "base_revision": "45c032ab32cc946ad88a166f7cb282f58c753c2e",
+  "source_revision": "7a5350a495d6a91cb271cce6e8c903ab5b0bca25",
+  "seed": 42,
+  "length": 256,
+  "stride": 64,
+  "epochs": 4,
+  "learning_rate": 0.00002,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "batch": 8,
+  "accumulation": 4,
+  "stop_patience": 2
+}

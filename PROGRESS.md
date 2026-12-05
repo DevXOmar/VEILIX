@@ -80,3 +80,9 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Updated the live interface test to execute the installed launcher from its disposable working directory. Ruff, formatting and ty passed. Pytest reported 59 passed with PostgreSQL enabled and one POSIX permissions check skipped on Windows.
 - The live launcher and Streamlit matched all four roles across SQLite and PostgreSQL. Newman passed 84 assertions, and the source digests matched before and after the suite.
 - Tested the optional isolated `uv tool install` on Windows. The installed launcher authenticated, ran a masked query, verified the audit ledger and logged out against a synthetic gateway from outside the checkout.
+
+## VEILIX-ER corpus and training pipeline
+
+- Generated 120,000 token-labelled synthetic documents from pinned BankBench sources, including 9,000 challenge documents with verified text spans. The tracked manifest records split membership, counts, class coverage and digests.
+- Ran the first frozen-encoder Mac MPS pilot through checkpoint selection and held-out scoring. Corrected an ambiguous negative template before building the main corpus.
+- Submitted private Kaggle version 1 for one T4. Hugging Face release status remains gated by evaluation and corpus review.

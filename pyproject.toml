@@ -59,3 +59,9 @@ dev = [
     "ruff>=0.17.6",
     "ty>=1.1.0",
 ]
+er = [
+    "accelerate>=1.16.0",
+    "safetensors>=0.8.0",
+    "torch>=2.6",
+    "transformers>=4.51,<6",
+]

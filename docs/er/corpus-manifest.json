@@ -1,0 +1,122 @@
+{
+  "source": {
+    "dataset": "XOmar/VEILIX-BankBench",
+    "revision": "7a5350a495d6a91cb271cce6e8c903ab5b0bca25",
+    "license": "CC-BY-4.0",
+    "standard_manifest": "b01c0fcffd01c859116fae90c77cdf7a7e103c6da1126e0cb7dc5e759a431f54",
+    "challenge_manifest": "94948adc01ac8ce41a553bb425634a2169ab76e9a74effe42f87fb22a97ceb16",
+    "text_shards": {
+      "train": "de29e9f22f76b4853e18591f88d9c9500d11f20c567409ae8d1644fe7dd2cf19",
+      "validation": "5671431cf6898be7637cc1ff38bd73dd243754899becabc03ce9cc6e3983f73c",
+      "test": "8278eb08acbde91de2db3d34e9924cce812075e1b218cec2ffbcd90a847a3184"
+    },
+    "reference_inventory": null
+  },
+  "splits": {
+    "train": {
+      "documents": 100000,
+      "labels": {
+        "EMAIL": 20470,
+        "FINANCIAL_AMOUNT": 11974,
+        "ADDRESS": 12291,
+        "UPI": 12360,
+        "AADHAAR": 12614,
+        "CUSTOMER_ID": 12320,
+        "PERSON_NAME": 11616,
+        "BANK_ACCOUNT": 12577,
+        "DATE_OF_BIRTH": 12018,
+        "PAN": 12345,
+        "PHONE": 12187,
+        "CARD": 12291
+      },
+      "languages": {
+        "en": 19850,
+        "te": 21355,
+        "hi": 21414,
+        "ml": 18707,
+        "mixed": 18674
+      },
+      "origins": {
+        "text_entities": 123,
+        "privacy_challenge_spans": 8000,
+        "standard-relational": 91877
+      },
+      "sha256": "6d7c8ffe8bc6ebcdb0fdfe7ff4661f35c2639fa55559cc2b36caae0734800e42"
+    },
+    "validation": {
+      "documents": 10000,
+      "labels": {
+        "EMAIL": 2293,
+        "DATE_OF_BIRTH": 1093,
+        "UPI": 1193,
+        "PERSON_NAME": 1188,
+        "AADHAAR": 1114,
+        "PHONE": 1155,
+        "FINANCIAL_AMOUNT": 1132,
+        "PAN": 1095,
+        "CUSTOMER_ID": 1161,
+        "CARD": 1187,
+        "BANK_ACCOUNT": 1182,
+        "ADDRESS": 1152
+      },
+      "languages": {
+        "hi": 2250,
+        "en": 2081,
+        "te": 2097,
+        "ml": 1789,
+        "mixed": 1783
+      },
+      "origins": {
+        "text_entities": 123,
+        "privacy_challenge_spans": 1000,
+        "standard-relational": 8877
+      },
+      "sha256": "6c0c4d9750eac258490ccea8fcc5a92a97184cb08b3ec28aa41b0485f3d7caa1"
+    },
+    "test": {
+      "documents": 10000,
+      "labels": {
+        "EMAIL": 2323,
+        "BANK_ACCOUNT": 1154,
+        "ADDRESS": 1166,
+        "CARD": 1176,
+        "DATE_OF_BIRTH": 1207,
+        "FINANCIAL_AMOUNT": 1146,
+        "PHONE": 1170,
+        "PAN": 1131,
+        "PERSON_NAME": 1130,
+        "AADHAAR": 1135,
+        "CUSTOMER_ID": 1113,
+        "UPI": 1124
+      },
+      "languages": {
+        "ml": 1907,
+        "te": 2133,
+        "en": 2032,
+        "hi": 2141,
+        "mixed": 1787
+      },
+      "origins": {
+        "text_entities": 123,
+        "privacy_challenge_spans": 1000,
+        "standard-relational": 8877
+      },
+      "sha256": "882808af295a0326faab6b9019d7f4551637f34ba089da143083d9a47a8685a4"
+    }
+  },
+  "labels": [
+    "PERSON_NAME",
+    "ADDRESS",
+    "EMAIL",
+    "PHONE",
+    "DATE_OF_BIRTH",
+    "AADHAAR",
+    "PAN",
+    "BANK_ACCOUNT",
+    "CARD",
+    "UPI",
+    "CUSTOMER_ID",
+    "FINANCIAL_AMOUNT"
+  ],
+  "seed": 42
+}
