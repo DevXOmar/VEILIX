@@ -198,14 +198,38 @@ class Service:
         expected: int,
         principal: Principal,
         request_id: str,
+        *,
+        studio: bool = False,
     ) -> Policy:
         self.require(principal, "policy:manage")
         with self.control.connection() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            current = conn.execute("SELECT max(version) FROM policies").fetchone()[0]
-            if current != expected:
+            row = conn.execute("SELECT document FROM policies ORDER BY version DESC LIMIT 1")
+            current = Policy.model_validate_json(row.fetchone()[0])
+            if current.version != expected:
                 raise Error("policy_version_conflict", 409)
-            policy = update.model_copy(update={"version": current + 1})
+            if studio:
+
+                def protected(rule):
+                    return not rule.restrictive or rule.source not in principal.sources
+
+                if tuple(filter(protected, current.overrides)) != tuple(
+                    filter(protected, update.overrides)
+                ):
+                    raise Error("policy_rule_protected", 403)
+                for rule in set(update.overrides) - set(current.overrides):
+                    self.source(rule.source, principal)
+                    found = conn.execute(
+                        "SELECT document FROM catalogues WHERE source=? "
+                        "ORDER BY version DESC LIMIT 1",
+                        (rule.source,),
+                    ).fetchone()
+                    if found is None or not any(
+                        (entry.table, entry.column) == (rule.table, rule.column)
+                        for entry in Catalogue.model_validate_json(found[0]).columns
+                    ):
+                        raise Error("classification_required", 404)
+            policy = update.model_copy(update={"version": current.version + 1})
             conn.execute(
                 "INSERT INTO policies VALUES (?,?)", (policy.version, policy.model_dump_json())
             )
@@ -403,4 +427,10 @@ class Service:
                 )
             ),
             "recent_events": events[:10],
+            "catalogued_columns": sum(len(cat.columns) for cat in current),
+            "catalogued_sources": len(current),
+            "activity": [
+                {key: event[key] for key in ("timestamp", "decision", "operation")}
+                for event in events
+            ],
         }

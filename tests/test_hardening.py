@@ -14,7 +14,7 @@ from veilix.db.source import ReadSource
 from veilix.discovery import profile
 from veilix.domain import Action, Error, Kind, Tag
 from veilix.masking import REDACTED, mask
-from veilix.policy import Policy, Principal, Role
+from veilix.policy import Operation, Policy, Principal, Role, Rule, restrict
 from veilix.sql_guard import QueryGuard
 
 
@@ -190,3 +190,28 @@ def test_sqlite_statement_deadline(tmp_path: Path) -> None:
         snapshot.execute("SELECT COUNT(*) FROM " + from_clause, (), 1, 1024)
     with source.snapshot() as snapshot:
         assert snapshot.execute("SELECT COUNT(*) FROM transactions", (), 1, 1024)[1] == [(8,)]
+
+
+@given(
+    st.sampled_from(list(Action)),
+    st.lists(st.sampled_from(list(Operation)), unique=True).map(tuple),
+    st.lists(st.sampled_from(list(Operation)), unique=True).map(tuple),
+    st.sampled_from([None, Action.REDACT, Action.DENY]),
+)
+def test_studio_restrictions_cannot_expand_effective_permissions(
+    original, existing_operations, retained_operations, action
+):
+    rule = Rule(
+        role=Role.ANALYST,
+        source="bank",
+        table="accounts",
+        column="balance",
+        action=action,
+        computation=retained_operations,
+        restrictive=True,
+    )
+    restricted = restrict(original, existing_operations, [rule])
+    assert set(restricted.computation) == set(existing_operations) & set(retained_operations)
+    assert restricted.action in {original, Action.REDACT, Action.DENY}
+    if original == Action.DENY:
+        assert restricted.action == Action.DENY

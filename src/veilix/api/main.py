@@ -1,5 +1,6 @@
 import json
 import secrets
+from collections import Counter
 from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
@@ -15,6 +16,7 @@ from veilix.api.service import QueryResult, Service
 from veilix.audit import Checkpoint, Event
 from veilix.benchmark import ProfileRun, run_profile
 from veilix.config import Settings
+from veilix.dataset.research import research_record
 from veilix.db.models import Schema
 from veilix.discovery import Catalogue
 from veilix.domain import Error, Model, Role, Tag
@@ -50,6 +52,7 @@ class Review(Model):
 class PolicyUpdate(Model):
     expected_version: int = Field(ge=1)
     overrides: tuple[Rule, ...] = Field(max_length=250)
+    studio: bool = False
 
 
 class BenchmarkRequest(Model):
@@ -232,20 +235,48 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ]
 
     @app.get("/v1/sources/{source_id}/health")
-    def source_health(source_id: str, runtime: Runtime, principal: Identity) -> dict:
+    def source_health(
+        source_id: str, runtime: Runtime, principal: Identity, include_discovery: bool = False
+    ) -> dict:
         source = runtime.source(source_id, principal)
         with source.snapshot() as snapshot:
             schema = snapshot.schema()
         catalogue = runtime.control.catalogue(source_id)
+        discovery = (
+            runtime.ledger.search(
+                limit=1, before=2**63 - 1, operation="discover", source=source_id, decision="ALLOW"
+            )
+            if include_discovery
+            else []
+        )
         return {
             "status": "ok",
             "tables": len(schema.tables),
             "schema_version": schema.version,
+            "catalogue_revision": catalogue.revision if catalogue else None,
+            "policy_version": runtime.control.policy().version,
+            "classified_columns": len(catalogue.columns) if catalogue else 0,
+            "unknown_columns": sum(Tag.UNKNOWN in item.tags for item in catalogue.columns)
+            if catalogue
+            else 0,
+            "read_only_snapshot": True,
+            "last_discovery": discovery[0]["timestamp"] if discovery else None,
             "catalogue_state": "missing"
             if catalogue is None
             else "current"
             if catalogue.schema_version == schema.version
             else "stale",
+        }
+
+    @app.get("/v1/runtime")
+    def runtime_info(runtime: Runtime, _principal: Identity) -> dict:
+        return {
+            "status": "ready",
+            "policy_version": runtime.control.policy().version,
+            "query_timeout_ms": runtime.settings.query_ms,
+            "max_rows": runtime.settings.max_rows,
+            "max_result_bytes": runtime.settings.max_bytes,
+            "session_ttl_seconds": runtime.settings.token_seconds,
         }
 
     @app.get("/v1/sources/{source_id}/schema")
@@ -265,6 +296,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         runtime: Runtime,
         principal: Identity,
         search: str = "",
+        tag: Tag | None = None,
+        table: str | None = None,
+        review: bool | None = None,
         offset: Annotated[int, Query(ge=0)] = 0,
         limit: Annotated[int, Query(ge=1, le=256)] = 100,
     ) -> dict:
@@ -275,12 +309,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         matches = [
             entry
             for entry in current.columns
-            if search.casefold() in f"{entry.table}.{entry.column}".casefold()
+            if (table is None or entry.table == table)
+            and (tag is None or tag in entry.tags)
+            and (review is None or entry.review == review)
+            and search.casefold() in f"{entry.table}.{entry.column}".casefold()
         ]
         return {
             "revision": current.revision,
             "schema_version": current.schema_version,
             "total": len(matches),
+            "source_total": len(current.columns),
+            "tag_assignments": dict(Counter(tag for item in current.columns for tag in item.tags)),
+            "review_flagged": sum(item.review for item in current.columns),
+            "tables": sorted({item.table for item in current.columns}),
             "columns": [entry.model_dump() for entry in matches[offset : offset + limit]],
         }
 
@@ -312,14 +353,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             and active.schema_version == observed.version
             and active.relationships
         ):
+            nodes = {
+                node[-2:] for edge in active.relationships for node in (edge.origin, edge.target)
+            }
             return {
-                "nodes": sorted(
-                    {
-                        ".".join(node[-2:])
-                        for edge in active.relationships
-                        for node in (edge.origin, edge.target)
+                "nodes": sorted(".".join(node) for node in nodes),
+                "classifications": {
+                    f"{entry.table}.{entry.column}": {
+                        "tags": entry.tags,
+                        "provenance": entry.provenance,
+                        "confidence": entry.confidence,
                     }
-                ),
+                    for entry in active.columns
+                    if (entry.table, entry.column) in nodes
+                },
                 "edges": [
                     {
                         "from": ".".join(edge.origin[-2:]),
@@ -348,7 +395,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return active
         return active.model_copy(
             update={
-                "overrides": tuple(rule for rule in active.overrides if rule.role == principal.role)
+                "overrides": tuple(
+                    rule
+                    for rule in active.overrides
+                    if rule.role == principal.role and rule.source in {"*", *principal.sources}
+                )
             }
         )
 
@@ -382,13 +433,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if current
             else None
         )
-        if entry is None:
+        if current is None or entry is None:
             raise Error("classification_required", 404)
         policy = runtime.control.policy()
         if matrix:
             runtime.require(principal, "policy:manage")
             return {
                 "policy_version": policy.version,
+                "catalogue_revision": current.revision,
+                "overrides": [
+                    rule
+                    for rule in policy.overrides
+                    if rule.matches(rule.role, source, table, column)
+                ],
                 "roles": [
                     {
                         "role": role,
@@ -398,12 +455,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                             source,
                             entry,
                         ).model_dump(),
+                        "default": decide(
+                            Policy(),
+                            principal.model_copy(update={"role": role, "purpose": "audit-case"}),
+                            source,
+                            entry,
+                        ),
                     }
                     for role in Role
                 ],
             }
         return {
             "policy_version": policy.version,
+            "catalogue_revision": current.revision,
+            "tags": entry.tags,
+            "overrides": [
+                rule
+                for rule in policy.overrides
+                if rule.matches(principal.role, source, table, column)
+            ],
             **decide(policy, principal, source, entry).model_dump(),
         }
 
@@ -419,6 +489,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             payload.expected_version,
             principal,
             request.state.id,
+            studio=payload.studio,
         )
 
     @app.post("/v1/query/{operation}")
@@ -438,9 +509,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         limit: Annotated[int, Query(ge=1, le=100)] = 30,
         before: Annotated[int, Query(ge=1, le=2**63 - 1)] = 2**63 - 1,
         decision: Literal["ALLOW", "DENY", "FAIL"] | None = None,
+        operation: Annotated[str | None, Query(max_length=64)] = None,
     ) -> dict:
         runtime.require(principal, "audit:read")
-        events = runtime.ledger.search(limit=limit, before=before, decision=decision)
+        events = runtime.ledger.search(
+            limit=limit, before=before, decision=decision, operation=operation
+        )
         return {
             "events": events,
             "next_before": events[-1]["sequence"] if len(events) == limit else None,
@@ -489,7 +563,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     "upstream_rows_ingested": data["upstream_rows_ingested"],
                 }
             )
-        return {"available": bool(editions), "editions": editions}
+        return {
+            "available": bool(editions),
+            "editions": editions,
+            **research_record(runtime.settings.research_path),
+        }
 
     @app.post("/v1/benchmarks")
     def benchmark(payload: BenchmarkRequest, runtime: Runtime, principal: Identity) -> ProfileRun:

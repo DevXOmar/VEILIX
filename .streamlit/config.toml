@@ -1,10 +1,22 @@
 [theme]
 base = "dark"
-primaryColor = "#66d7c4"
-backgroundColor = "#101722"
-secondaryBackgroundColor = "#1a2634"
-textColor = "#eaf2fa"
+primaryColor = "#7057e8"
+backgroundColor = "#101521"
+secondaryBackgroundColor = "#1b2234"
+textColor = "#edf0fa"
+borderColor = "#303950"
+showWidgetBorder = true
+baseRadius = "0.65rem"
+buttonRadius = "0.55rem"
+metricValueFontSize = "1.75rem"
 font = "sans serif"
+headingFontWeights = [650, 630, 620, 600, 600, 600]
+paddingTop = "1.4rem"
+
+[theme.sidebar]
+paddingTop = "0.8rem"
+backgroundColor = "#141a29"
+secondaryBackgroundColor = "#222b41"
 
 [server]
 address = "127.0.0.1"

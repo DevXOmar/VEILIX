@@ -1296,6 +1296,18 @@ wheels = [
 ]
 
 [[package]]
+name = "streamlit-shadcn-ui"
+version = "1.6.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "streamlit" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/fa/20/d267f20c48fd45886c6a38f701b5e3f20cc2431c7ee69a85042ddabde5d0/streamlit_shadcn_ui-1.6.0.tar.gz", hash = "sha256:cc6c7ec09b7854b0a153dad27f1c2c9912bf9e1631d229ab120cb53ab0332daf", size = 490146, upload-time = "2026-12-01T22:42:36.766Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6e/52/9a53661c62547ca3cd2c8850bcb3116536ec8f08923e8e36a9835a98bf5b/streamlit_shadcn_ui-1.6.0-py3-none-any.whl", hash = "sha256:b231777a2edef5c89209ac23ea371a58726a6cb9cebbfd0b46401a4c0fc1a957", size = 513121, upload-time = "2026-12-01T22:42:34.843Z" },
+]
+
+[[package]]
 name = "tqdm"
 version = "4.70.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1433,6 +1445,7 @@ dependencies = [
     { name = "sqlalchemy" },
     { name = "sqlglot" },
     { name = "streamlit" },
+    { name = "streamlit-shadcn-ui" },
     { name = "typer" },
     { name = "uvicorn" },
 ]
@@ -1468,6 +1481,7 @@ requires-dist = [
     { name = "sqlalchemy", specifier = ">=2.1.9" },
     { name = "sqlglot", specifier = ">=30.38.0" },
     { name = "streamlit", specifier = ">=1.68.0" },
+    { name = "streamlit-shadcn-ui", specifier = ">=1.4,<2" },
     { name = "typer", specifier = ">=0.29.3" },
     { name = "uvicorn", specifier = ">=0.55.0" },
 ]

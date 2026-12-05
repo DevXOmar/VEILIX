@@ -4,6 +4,7 @@ COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
+COPY docs ./docs
 RUN uv sync --locked --no-dev --no-editable && useradd --create-home --uid 10001 veilix \
     && install -d -o veilix -g veilix -m 0700 /state
 ENV PATH="/app/.venv/bin:$PATH"

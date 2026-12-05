@@ -130,12 +130,15 @@ def verify(cwd: Path, passwords: dict[str, str]) -> None:
         ui.text_input[1].set_value(passwords[role])
         ui.button[0].click().run()
         assert not ui.exception, "Streamlit sign-in failed"
-        ui.radio[0].set_value("SQL Workspace").run()
+        ui.button(key="nav_terminal").click().run()
         for source in ("sqlite", "postgres"):
             ui.selectbox[0].set_value(source).run()
             next(button for button in ui.button if button.label == "Run query").click().run()
             assert not ui.exception and not ui.error
-            expected_cell = ui.dataframe[-1].value.iloc[0].tolist()
+            expected_cell = [
+                cell.strip("` ") if isinstance(cell, str) else cell
+                for cell in ui.table[-1].value.iloc[0].tolist()
+            ]
             assert expected_cell[1] == values[1]
             assert (
                 expected_cell[0] == values[0] if values[0] else expected_cell[0].startswith("v1_")

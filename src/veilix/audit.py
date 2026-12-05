@@ -127,6 +127,8 @@ class Ledger:
         before: int,
         decision: str | None = None,
         principal: str | None = None,
+        operation: str | None = None,
+        source: str | None = None,
     ) -> list[dict]:
         clauses = ["sequence < ?"]
         args: list[int | str] = [before]
@@ -136,6 +138,12 @@ class Ledger:
         if principal:
             clauses.append("json_extract(document, '$.principal') = ?")
             args.append(principal)
+        if operation:
+            clauses.append("json_extract(document, '$.operation') = ?")
+            args.append(operation)
+        if source:
+            clauses.append("json_extract(document, '$.source') = ?")
+            args.append(source)
         args.append(limit)
         with self.control.connection() as conn:
             rows = conn.execute(

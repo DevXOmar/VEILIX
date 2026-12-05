@@ -58,3 +58,11 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Verified 7,003,133 physical and mapped rows in 383 Parquet files for both pinned Hub revisions. The repositories differ only in their cards.
 - The canonical Viewer reported 6,200,000 indexed rows and 39 pending configurations. The comparison Viewer reported 5,075,044 indexed rows and 40 pending configurations. Both recognized 121 splits, with zero failed jobs in the audit.
 - Integrated the privacy challenge into the release inventory and separated physical, streaming, and Viewer checks. The publisher leaves matching remote files and mappings untouched.
+
+## Privacy console overhaul
+
+- Replaced radio navigation with a grouped sidebar and authenticated account menu. Modularized the eight Streamlit pages and added the locked shadcn dependency and shared Plotly theme.
+- Confirmed the original joined query behaves as designed across all four roles on SQLite and PostgreSQL. Added a public-column preset and guarded CSV downloads with live session, policy, catalogue and schema checks.
+- Moved catalogue filters before pagination. Added durable session-local policy previews and version-checked policy drafts that can only restrict existing permissions. Added graph provenance, audit paging, offline BankBench publication and evaluation records, and sanitized runtime diagnostics.
+- Ruff and ty passed. All 46 tests passed with PostgreSQL enabled. Live CLI and Streamlit AppTest matched role results on both engines. Newman passed 49 requests and 84 assertions, and both source digests remained unchanged.
+- Chrome Playwright verified all eight pages at 1440, 1280, 768 and 390 pixels, plus sign-in, switching, revocation, policy publication and conflicts, all four CSV representations, and maintenance actions. Screenshots are under `artifacts/browser/before` and `artifacts/browser/after`.

@@ -28,6 +28,7 @@ class Settings(BaseSettings):
 
     control_path: Path = Path("data/control.sqlite")
     bankbench_path: Path = Path("data/bankbench")
+    research_path: Path = Path("docs")
     sources: tuple[SourceConfig, ...] = ()
     demo: bool = False
     jwt_key: SecretStr | None = None

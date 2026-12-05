@@ -1,5 +1,7 @@
 from enum import StrEnum
 
+from pydantic import model_validator
+
 from veilix.discovery import Classification
 from veilix.domain import Action, Kind, Model, Role, Tag
 
@@ -22,6 +24,25 @@ class Rule(Model):
     column: str = "*"
     action: Action | None = None
     computation: tuple[Operation, ...] | None = None
+    restrictive: bool = False
+
+    @model_validator(mode="after")
+    def validate_restriction(self) -> "Rule":
+        if self.restrictive and (
+            any(not value or value == "*" for value in (self.source, self.table, self.column))
+            or self.action not in {None, Action.REDACT, Action.DENY}
+            or (self.action is None and self.computation is None)
+        ):
+            raise ValueError("restrictions require an exact scope and restrictive decisions")
+        return self
+
+    def matches(self, role: Role, source: str, table: str, column: str) -> bool:
+        return (
+            self.role == role
+            and self.source in {"*", source}
+            and self.table in {"*", table}
+            and self.column in {"*", column}
+        )
 
 
 class Policy(Model):
@@ -53,17 +74,12 @@ def decide(policy: Policy, principal: Principal, source: str, entry: Classificat
     if role == Role.SUPPORT and entry.table not in {"customers", "accounts", "transactions"}:
         return Permission(action=Action.DENY, computation=())
     matches = [
-        rule
-        for rule in policy.overrides
-        if rule.role == role
-        and rule.source in {"*", source}
-        and rule.table in {"*", entry.table}
-        and rule.column in {"*", entry.column}
+        rule for rule in policy.overrides if rule.matches(role, source, entry.table, entry.column)
     ]
     if Tag.UNKNOWN in tags:
         if any(rule.action == Action.DENY for rule in matches):
             return Permission(action=Action.DENY, computation=())
-        return Permission(action=Action.REDACT, computation=(Operation.PROJECT,))
+        return restrict(Action.REDACT, (Operation.PROJECT,), matches)
     restricted = {
         Kind.AADHAAR,
         Kind.PAN,
@@ -107,10 +123,25 @@ def decide(policy: Policy, principal: Principal, source: str, entry: Classificat
         operations += (Operation.JOIN,)
     # Stable order preserves deterministic precedence for equally specific rules.
     for rule in sorted(
-        matches, key=lambda item: (item.source, item.table, item.column).count("*"), reverse=True
+        (rule for rule in matches if not rule.restrictive),
+        key=lambda item: (item.source, item.table, item.column).count("*"),
+        reverse=True,
     ):
         if rule.action is not None:
             action = rule.action
         if rule.computation is not None:
             operations = rule.computation
+    return restrict(action, operations, matches)
+
+
+def restrict(action: Action, operations: tuple[Operation, ...], matches: list[Rule]) -> Permission:
+    for rule in matches:
+        if not rule.restrictive:
+            continue
+        if rule.action == Action.DENY or (rule.action == Action.REDACT and action != Action.DENY):
+            action = rule.action
+        if rule.computation is not None:
+            operations = tuple(
+                operation for operation in operations if operation in rule.computation
+            )
     return Permission(action=action, computation=operations)

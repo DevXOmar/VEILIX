@@ -188,6 +188,9 @@ def test_expanded_sql_and_worked_example(gateway) -> None:
         row[0].startswith("v1_") and row[1] == 42500 for row in run(sql, Role.ANALYST)["rows"]
     )
     assert run(sql, Role.DBA)["rows"] == [["REDACTED", "REDACTED"]] * 8
+    public = run("SELECT id, channel FROM transactions ORDER BY id", Role.DBA)
+    assert [column["action"] for column in public["columns"]] == ["ALLOW", "ALLOW"]
+    assert public["rows"] == [[index, "UPI"] for index in range(1, 9)]
     assert run(
         "WITH selected AS (SELECT balance AS amount FROM accounts) SELECT amount FROM selected"
     )["rows"] == [["REDACTED"]]
@@ -258,3 +261,100 @@ def test_audit_rejected_request_bodies(gateway) -> None:
         ("support", "run", "request_size_limit"),
         ("support", "run", "invalid_request"),
     ]
+
+
+def test_catalogue_filters_precede_pagination(gateway) -> None:
+    client, tokens, _ = gateway
+    endpoint = "/v1/sources/bank/catalogue"
+    auth = tokens[Role.SUPPORT]
+    first = client.get(endpoint, params={"tag": "PII_HIGH", "limit": 1}, headers=auth).json()
+    second = client.get(
+        endpoint, params={"tag": "PII_HIGH", "offset": 1, "limit": 1}, headers=auth
+    ).json()
+    assert first["total"] == second["total"] == first["tag_assignments"]["PII_HIGH"]
+    assert first["total"] < first["source_total"]
+    assert first["columns"] != second["columns"]
+    assert all("PII_HIGH" in entry["tags"] for entry in first["columns"] + second["columns"])
+    focused = client.get(
+        endpoint,
+        params={"tag": "PII_HIGH", "table": "transactions", "search": "PAYER_NAME"},
+        headers=auth,
+    ).json()
+    assert focused["total"] == 1
+    assert focused["columns"][0]["provenance"]
+    graph = client.get("/v1/sources/bank/graph", headers=auth).json()
+    assert graph["classifications"]["transactions.payer_name"]["tags"] == ["PII_HIGH"]
+
+
+def test_studio_restriction_updates_effective_results_and_audit(gateway) -> None:
+    client, tokens, _ = gateway
+    rule = {
+        "role": "ANALYST",
+        "source": "bank",
+        "table": "accounts",
+        "column": "balance",
+        "action": "REDACT",
+        "restrictive": True,
+    }
+    payload = {"expected_version": 1, "overrides": [rule], "studio": True}
+    admin = tokens[Role.DBA]
+    analyst = tokens[Role.ANALYST]
+    endpoint = "/v1/policies"
+    assert client.put(endpoint, json=payload, headers=analyst).status_code == 403
+    for changed in ({"source": "*"}, {"action": "ALLOW"}):
+        invalid = {**payload, "overrides": [{**rule, **changed}]}
+        assert client.put(endpoint, json=invalid, headers=admin).status_code == 422
+    protected = {**payload, "overrides": [{**rule, "restrictive": False, "action": "ALLOW"}]}
+    assert client.put(endpoint, json=protected, headers=admin).status_code == 403
+    saved = client.put(endpoint, json=payload, headers=admin)
+    assert saved.status_code == 200, saved.json()
+    assert saved.json()["version"] == 2
+    assert client.get(endpoint, headers=admin).json() == saved.json()
+    assert client.put(endpoint, json=payload, headers=admin).status_code == 409
+    explanation = client.get(
+        f"{endpoint}/explain",
+        params={"source": "bank", "table": "accounts", "column": "balance"},
+        headers=analyst,
+    ).json()
+    assert explanation["action"] == "REDACT"
+    assert explanation["overrides"] == saved.json()["overrides"]
+    result = client.post(
+        "/v1/query/run", json={"source": "bank", "sql": PRESENTATION}, headers=analyst
+    ).json()
+    assert result["rows"][0][0].startswith("v1_")
+    assert result["rows"][0][1] == "REDACTED"
+    assert result["policy_version"] == 2
+    events = client.get("/v1/audit", params={"operation": "policy_update"}, headers=admin).json()
+    assert [event["policy_version"] for event in events["events"]] == [2]
+
+
+def test_browser_export_rejects_incompatible_versions_and_revoked_session(gateway, monkeypatch):
+    from veilix.client import csv_export
+    from veilix.console import workspace
+
+    client, tokens, runtime = gateway
+    admin = tokens[Role.DBA]
+    headers = tokens[Role.AUDITOR]
+    token = headers["Authorization"].removeprefix("Bearer ")
+    response = client.post(
+        "/v1/query/run", json={"source": "bank", "sql": PRESENTATION}, headers=headers
+    )
+    saved = {"source": "bank", "result": response.json()}
+
+    def request(method, path, *, token):
+        assert method == "GET"
+        response = client.get("/v1" + path, headers={"Authorization": f"Bearer {token}"})
+        if response.is_error:
+            raise Error(response.json()["error"]["code"], response.status_code)
+        return response.json()
+
+    monkeypatch.setattr(workspace, "request", request)
+    assert workspace.checked_csv(saved, token) == "client,balance\r\nAnaya,42500\r\n"
+    assert csv_export(["=heading"], [[" +value"], [-1]]) == "'=heading\r\n' +value\r\n-1\r\n"
+    client.put("/v1/policies", json={"expected_version": 1, "overrides": []}, headers=admin)
+    with pytest.raises(Error, match="export_no_longer_available"):
+        workspace.checked_csv(saved, token)
+    with runtime.control.connection() as conn:
+        conn.execute("UPDATE sessions SET expiry=0 WHERE principal='auditor'")
+    with pytest.raises(Error, match="invalid_session"):
+        workspace.checked_csv(saved, token)
