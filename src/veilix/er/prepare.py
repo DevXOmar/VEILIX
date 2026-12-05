@@ -302,13 +302,22 @@ def annotated(root: Path, challenge: Path, split: str, limit: int):
             break
 
 
-def prepare(root: Path, challenge: Path, output: Path, size: int, reports: Path | None) -> dict:
+def prepare(
+    root: Path,
+    challenge: Path,
+    output: Path,
+    size: int,
+    reports: Path | None,
+    holdout: str | None = None,
+) -> dict:
     source = source_check(root, challenge, reports)
     output.mkdir(parents=True, exist_ok=True)
     seen = set()
     skeletons = {}
     families = {}
     metadata = {"source": source, "splits": {}, "labels": list(SEMANTICS), "seed": 42}
+    if holdout:
+        metadata["held_out_language"] = holdout
     for split, amount in zip(
         SPLITS, (size, max(250, size // 10), max(250, size // 10)), strict=True
     ):
@@ -318,7 +327,7 @@ def prepare(root: Path, challenge: Path, output: Path, size: int, reports: Path 
         origins: Counter = Counter()
         pairs = itertools.chain(
             annotated(root, challenge, split, max(30, amount // 10)),
-            derived(root, split, amount * 4),
+            derived(root, split, amount * (10 if holdout else 4)),
         )
         schema = pa.schema(
             [
@@ -343,6 +352,12 @@ def prepare(root: Path, challenge: Path, output: Path, size: int, reports: Path 
         count = 0
         with pq.ParquetWriter(output / f"{split}.parquet", schema, compression="zstd") as writer:
             for row in pairs:
+                if holdout and (
+                    row["language"] != holdout
+                    if split == "test"
+                    else row["language"] in {holdout, "mixed"}
+                ):
+                    continue
                 text = row["text"]
                 validate_spans(text, row["entities"])
                 normalized = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
@@ -390,11 +405,23 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--train-documents", type=int, default=2000)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--holdout-language", choices=("hi", "te", "ml"))
     args = parser.parse_args()
     if args.download:
         remote(args.bank)
         args.challenge = args.bank / "labels/privacy_challenge"
-    print(json.dumps(prepare(args.bank, args.challenge, args.output, args.train_documents, None)))
+    print(
+        json.dumps(
+            prepare(
+                args.bank,
+                args.challenge,
+                args.output,
+                args.train_documents,
+                None,
+                args.holdout_language,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":

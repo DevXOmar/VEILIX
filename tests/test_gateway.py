@@ -445,3 +445,44 @@ def test_browser_export_rejects_incompatible_versions_and_revoked_session(gatewa
         conn.execute("UPDATE sessions SET expiry=0 WHERE principal='auditor'")
     with pytest.raises(Error, match="invalid_session"):
         workspace.checked_csv(saved, token)
+
+
+def test_hybrid_detector_only_caps_release_and_pins_catalogue(gateway, monkeypatch, tmp_path):
+    from veilix.discovery import ContextProfile
+    from veilix.er.runtime import LocalRecognizer
+    from veilix.er.spans import Prediction
+
+    client, tokens, runtime = gateway
+    path = "/v1/sources/bank"
+    query = {"sql": PRESENTATION, "source": "bank"}
+    assert client.get("/v1/detector").status_code == 401
+    assert client.get("/v1/detector", headers=tokens[Role.SUPPORT]).json()["mode"] == "rules"
+    assert client.post("/v1/detector/check", headers=tokens[Role.SUPPORT]).status_code == 403
+    baseline = client.post("/v1/query/run", json=query, headers=tokens[Role.AUDITOR]).json()
+    assert baseline["rows"][0][0] == "Anaya"
+    runtime.context = ContextProfile(mode="hybrid", revision="a" * 64, threshold=0.8)
+    runtime.recognizer = LocalRecognizer(tmp_path, "a" * 64, 0.8)
+
+    def fake_predict(_self, documents):
+        return [[Prediction(0, 1, "PERSON_NAME", 0.99)] for _ in documents]
+
+    monkeypatch.setattr(LocalRecognizer, "predict", fake_predict)
+    response = client.post("/v1/query/run", json=query, headers=tokens[Role.AUDITOR])
+    assert response.status_code == 409
+    assert (
+        client.get(f"{path}/health", headers=tokens[Role.DBA]).json()["catalogue_state"] == "stale"
+    )
+    result = client.post(f"{path}/discover", headers=tokens[Role.DBA]).json()
+    evidence = next(item for item in result["columns"] if item["column"] == "full_name")
+    assert evidence["rule_tags"] == ["PII_HIGH"]
+    assert any(e["rule"] == "model:PERSON_NAME" for e in evidence["evidence"])
+    for role in Role:
+        response = client.post("/v1/query/run", json=query, headers=tokens[role])
+        assert response.status_code == 200, response.json()
+        assert response.json()["rows"][0][0] == "REDACTED"
+    runtime.context = ContextProfile()
+    runtime.recognizer = None
+    result = client.post(f"{path}/discover", headers=tokens[Role.DBA]).json()
+    assert result["context"]["mode"] == "rules"
+    response = client.post("/v1/query/run", json=query, headers=tokens[Role.AUDITOR])
+    assert response.json()["rows"][0][0] == "REDACTED"

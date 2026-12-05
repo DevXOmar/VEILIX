@@ -26,10 +26,11 @@ def evaluate(documents, predictions, threshold: float, baseline=None) -> dict:
         gold = {(e["start"], e["end"], e["label"]) for e in doc["entities"]}
         proposed = {(a.start, a.end, a.label) for a in found if a.confidence >= threshold}
         if baseline:
-            proposed = baseline(doc["text"]) | {
-                x
-                for x in proposed
-                if not any(x[0] < b[1] and x[1] > b[0] for b in baseline(doc["text"]))
+            rules = baseline(doc["text"])
+            proposed = rules | {
+                span
+                for span in proposed
+                if not any(span[0] < end and span[1] > start for start, end, _ in rules)
             }
         for source, key in (
             (gold & proposed, "tp"),

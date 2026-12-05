@@ -264,7 +264,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "catalogue_state": "missing"
             if catalogue is None
             else "current"
-            if catalogue.schema_version == schema.version
+            if catalogue.schema_version == schema.version and catalogue.context == runtime.context
             else "stale",
         }
 
@@ -279,6 +279,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "max_result_bytes": runtime.settings.max_bytes,
             "session_ttl_seconds": runtime.settings.token_seconds,
         }
+
+    @app.get("/v1/detector")
+    def detector(runtime: Runtime, _principal: Identity) -> dict:
+        return runtime.detector_status()
+
+    @app.post("/v1/detector/check")
+    def check_detector(runtime: Runtime, principal: Identity, request: Request) -> dict:
+        return runtime.check_detector(principal, request.state.id)
 
     @app.get("/v1/sources/{source_id}/schema")
     def schema(source_id: str, runtime: Runtime, principal: Identity) -> Schema:
@@ -317,6 +325,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ]
         return {
             "revision": current.revision,
+            "context": current.context.model_dump(),
             "schema_version": current.schema_version,
             "total": len(matches),
             "source_total": len(current.columns),

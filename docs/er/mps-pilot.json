@@ -1,0 +1,24 @@
+{
+  "revision": "b2a1795e4855c03b2eab3da8579579e2653f4a245718bfe13e1a0567742a59e3",
+  "threshold": 0.5,
+  "device": "mps",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "batch_size": 16,
+  "local_load_seconds": 2.6799743749979825,
+  "weight_bytes": 539025580,
+  "process_peak_rss_bytes": 658030592,
+  "suites": {
+    "bankbench-er": {
+      "split": "test",
+      "documents": 250,
+      "documents_above_inference_cap": 0,
+      "chars_p50": 53,
+      "chars_max": 242,
+      "inference_seconds": 1.1731322910018207,
+      "documents_per_second": 213.10469579394777,
+      "batch_p50_ms": 41.73475000061444,
+      "batch_p95_ms": 323.81645900022704
+    }
+  }
+}

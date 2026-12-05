@@ -1,0 +1,264 @@
+{
+  "revision": "b2a1795e4855c03b2eab3da8579579e2653f4a245718bfe13e1a0567742a59e3",
+  "threshold": 0.5,
+  "suites": {
+    "standard_test": {
+      "rules": {
+        "labels": {
+          "PII_HIGH": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.952381,
+            "f1": 0.97561
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PUBLIC": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "UNKNOWN": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "exact_match": 43,
+        "total": 44,
+        "macro_sensitive_f1": 0.987805,
+        "macro_f1": 0.743903,
+        "samples": 3,
+        "p50_ms": 25.124,
+        "p95_ms": 75.509
+      },
+      "hybrid": {
+        "labels": {
+          "PII_HIGH": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.952381,
+            "f1": 0.97561
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PUBLIC": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "UNKNOWN": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "exact_match": 42,
+        "total": 44,
+        "macro_sensitive_f1": 0.987805,
+        "macro_f1": 0.743903,
+        "samples": 3,
+        "p50_ms": 496.531,
+        "p95_ms": 520.626
+      }
+    },
+    "challenge_test": {
+      "rules": {
+        "labels": {
+          "PII_HIGH": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "PUBLIC": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "UNKNOWN": {
+            "tp": 1,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          }
+        },
+        "exact_match": 6,
+        "total": 9,
+        "macro_sensitive_f1": 0.5,
+        "macro_f1": 0.35,
+        "samples": 3,
+        "p50_ms": 4.643,
+        "p95_ms": 4.785
+      },
+      "hybrid": {
+        "labels": {
+          "PII_HIGH": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "PUBLIC": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "UNKNOWN": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.166667,
+            "recall": 1.0,
+            "f1": 0.285714
+          }
+        },
+        "exact_match": 4,
+        "total": 9,
+        "macro_sensitive_f1": 0.5,
+        "macro_f1": 0.321429,
+        "samples": 3,
+        "p50_ms": 281.747,
+        "p95_ms": 319.465
+      }
+    },
+    "combined": {
+      "rules": {
+        "labels": {
+          "PII_HIGH": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.961538,
+            "f1": 0.980392
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.933333
+          },
+          "PUBLIC": {
+            "tp": 16,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.888889,
+            "recall": 0.888889,
+            "f1": 0.888889
+          },
+          "UNKNOWN": {
+            "tp": 1,
+            "fp": 4,
+            "fn": 0,
+            "precision": 0.2,
+            "recall": 1.0,
+            "f1": 0.333333
+          }
+        },
+        "exact_match": 49,
+        "total": 53,
+        "macro_sensitive_f1": 0.956862,
+        "macro_f1": 0.783987
+      },
+      "hybrid": {
+        "labels": {
+          "PII_HIGH": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.961538,
+            "f1": 0.980392
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.933333
+          },
+          "PUBLIC": {
+            "tp": 16,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.888889,
+            "recall": 0.888889,
+            "f1": 0.888889
+          },
+          "UNKNOWN": {
+            "tp": 1,
+            "fp": 7,
+            "fn": 0,
+            "precision": 0.125,
+            "recall": 1.0,
+            "f1": 0.222222
+          }
+        },
+        "exact_match": 46,
+        "total": 53,
+        "macro_sensitive_f1": 0.956862,
+        "macro_f1": 0.756209
+      }
+    }
+  }
+}

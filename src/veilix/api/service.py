@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 from collections import Counter
+from contextlib import suppress
 from dataclasses import dataclass
 from time import monotonic
 
@@ -9,8 +10,10 @@ from veilix.auth import Auth
 from veilix.config import Settings
 from veilix.control import Control
 from veilix.db.source import ReadSource, Scalar
-from veilix.discovery import Catalogue, Evidence, profile
+from veilix.discovery import Catalogue, Classification, ContextProfile, Evidence, profile
 from veilix.domain import Action, Error, Kind, Model, Tag, canonical
+from veilix.er.context import retain_restriction
+from veilix.er.runtime import LocalRecognizer
 from veilix.masking import mask
 from veilix.policy import Policy, Principal
 from veilix.sql_guard import Plan, QueryGuard
@@ -52,17 +55,58 @@ class Service:
             for config in self.settings.sources
         }
 
+        self.recognizer: LocalRecognizer | None = None
+        self.context = ContextProfile()
+        if self.settings.er_mode == "hybrid":
+            path, revision = self.settings.er_model_path, self.settings.er_revision
+            if path is None or revision is None:
+                raise ValueError("invalid contextual detector configuration")
+            self.recognizer = LocalRecognizer(path, revision, self.settings.er_threshold)
+            self.context = ContextProfile(
+                mode="hybrid", revision=revision, threshold=self.settings.er_threshold
+            )
+
+    def detector_status(self) -> dict:
+        return {
+            **self.context.model_dump(),
+            "state": self.recognizer.state if self.recognizer else "disabled",
+        }
+
+    def check_detector(self, principal: Principal, request_id: str) -> dict:
+        self.require(principal, "catalogue:manage")
+        if self.recognizer:
+            with suppress(RuntimeError):
+                self.recognizer.predict(["Synthetic detector health check."])
+        status = self.detector_status()
+        self.ledger.append(
+            Event(
+                request_id=request_id,
+                operation="detector_check",
+                decision="FAIL" if status["state"] == "unavailable" else "ALLOW",
+                reason="detector_" + status["state"],
+                principal=principal.id,
+                role=principal.role,
+            )
+        )
+        return status
+
     def source(self, source: str, principal: Principal) -> ReadSource:
         if source not in principal.sources or source not in self.sources:
             raise Error("source_denied", 403)
         return self.sources[source]
 
     @staticmethod
-    def preserve_review(observed, reviewed):
-        if reviewed is None:
+    def preserve_restrictions(
+        observed: Classification, previous: Classification | None
+    ) -> Classification:
+        if previous is None:
             return observed
+        observed = retain_restriction(observed, previous)
+        decisions = tuple(item for item in previous.evidence if item.rule.startswith("review:"))
+        if not decisions:
+            return observed
+        reviewed = previous
         tags = tuple(sorted((set(observed.tags) | set(reviewed.tags)) - {Tag.PUBLIC}))
-        decisions = tuple(item for item in reviewed.evidence if item.rule.startswith("review:"))
         return observed.model_copy(
             update={
                 "tags": tags,
@@ -76,7 +120,12 @@ class Service:
         self.require(principal, "catalogue:manage")
         source = self.source(source_id, principal)
         with source.snapshot() as snapshot:
-            catalogue = profile(snapshot, relationship_key=self.overlap_key)
+            catalogue = profile(
+                snapshot,
+                relationship_key=self.overlap_key,
+                context=self.context,
+                recognizer=self.recognizer,
+            )
         with self.control.connection() as conn:
             conn.execute("BEGIN IMMEDIATE")
             previous = conn.execute(
@@ -85,15 +134,11 @@ class Service:
             ).fetchone()
             if previous:
                 prior = Catalogue.model_validate_json(previous[0])
-                reviews = {
-                    (entry.table, entry.column): entry
-                    for entry in prior.columns
-                    if any(evidence.rule.startswith("review:") for evidence in entry.evidence)
-                }
+                old = {(entry.table, entry.column): entry for entry in prior.columns}
                 catalogue = catalogue.model_copy(
                     update={
                         "columns": tuple(
-                            reviews.get((entry.table, entry.column), entry)
+                            self.preserve_restrictions(entry, old.get((entry.table, entry.column)))
                             for entry in catalogue.columns
                         ),
                     }
@@ -316,6 +361,8 @@ class Service:
             if catalogue is None:
                 raise Error("catalogue_required", 409)
             catalogue_revision = catalogue.revision
+            if catalogue.context != self.context:
+                raise Error("catalogue_detector_mismatch", 409)
             with source.snapshot() as snapshot:
                 schema = snapshot.schema()
                 schema_version = schema.version

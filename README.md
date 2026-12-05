@@ -168,3 +168,7 @@ The local release includes Smoke, Standard, Large and Stress. Generation and run
 [VEILIX-BankBench on Hugging Face](https://huggingface.co/datasets/XOmar/VEILIX-BankBench) provides four editions and the privacy challenge extension, with 7,003,133 verified physical records. The Hub Viewer total can lag while configurations are pending. The [dataset documentation](docs/bankbench/README.md) describes local imports, source provenance, and release verification. See the [benchmark report](docs/evaluation.md), [requirement traceability](docs/traceability.md), and [demo script](docs/demo.md).
 
 For Compose, use `/sources` paths for any SQLite source and the `postgres` service hostname for PostgreSQL. The container runs as UID 10001. Grant it read access to source files and their directories. Configure the dedicated PostgreSQL reader in `VEILIX_SOURCES`; use the Compose database owner only for explicit provisioning. The named control volume is separate from source storage.
+
+## Optional contextual entity recognition
+
+VEILIX-ER adds local entity evidence to discovery. The gateway defaults to deterministic rules and keeps disclosure, computation, release and audit controls in force. The [corpus and setup guide](docs/er/README.md) documents optional installation and Kaggle training. The [pilot report](docs/er/evaluation.md) records synthetic gains, external regressions and the resulting publication decision.

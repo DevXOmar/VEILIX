@@ -13,3 +13,13 @@
 | Same query, four authorized representations | Exact join over inferred payer and account balance in Streamlit and gateway tests | Support received `A***` and `REDACTED`. Analyst received a scoped token and `42500`. Auditor received `Anaya` and `42500`. DBA received two redactions |
 | Streamlit, CLI and Postman | One authenticated HTTP contract and three clients | Live gateway interface checks, Newman collection and browser screenshots |
 | PPT metric targets | [BankBench report](evaluation.md) | Sensitive-tag macro-F1 met the 0.95 threshold in the labelled combined corpus. Four-class performance and remaining errors are disclosed separately |
+
+## Contextual discovery extension
+
+| Claim | Implementation | Verification |
+|---|---|---|
+| Training uses independent span annotations with isolated splits | `veilix.er.prepare` and `veilix.er.spans` | [Corpus manifest](er/corpus-manifest.json), repeated generation with equal shard digests, alignment on 120,000 documents |
+| Contextual evidence can only tighten deterministic release decisions | `veilix.er.context`, `veilix.policy.decide` and `Service.query` | Hypothesis monotonicity test, four-role SQLite and PostgreSQL catalogue-pinning and masking test |
+| Model inputs and entity strings stay inside discovery | `veilix.er.runtime` and aggregate-only catalogue evidence | Invalid input, unknown label, model failure and evidence sanitization tests |
+| Detector status and comparison results are available to operators | Authenticated detector endpoints, CLI and Streamlit Settings | API authorization tests and live browser checks |
+| Benefits and regressions are reported on paired datasets | `veilix.er.evaluate` and `scripts/er-evaluate-discovery.py` | [Pilot evaluation](er/evaluation.md) and [Telugu holdout](er/telugu-holdout.json) |

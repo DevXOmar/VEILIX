@@ -51,6 +51,14 @@ ALIASES = {
     "IFSC_CODE": "IFSC",
     "EMAIL_ADDRESS": "EMAIL",
 }
+# Keep ambiguous dates, currencies, generic account strings and address fragments distinct.
+CONTEXT_ALIASES = {
+    "AADHAAR_MASKED": "AADHAAR",
+    "BANK_ACCOUNT_IN": "BANK_ACCOUNT",
+    "INDIAN_ADDRESS": "ADDRESS",
+    "GIVENNAME": "PERSON_NAME",
+    "SURNAME": "PERSON_NAME",
+}
 COMMON = set(LABELS.values()) & set(SEMANTICS)
 EXPANDED = set(LABELS.values()) | set(SEMANTICS)
 
@@ -66,11 +74,13 @@ def external_documents(source, revision, split, text_field, annotation_field, li
                 "hard_negative",
             }:
                 continue
+            label = ALIASES.get(label, label)
             entities.append(
                 {
                     "start": item["start"],
                     "end": item["end"],
-                    "label": ALIASES.get(label, label),
+                    "label": CONTEXT_ALIASES.get(label, label),
+                    "baseline_label": label,
                 }
             )
         yield {
@@ -129,6 +139,18 @@ def run(model_dir: Path, corpus: Path | None, external: bool, device: str) -> di
             raise ValueError("no eligible evaluation documents")
         lengths = sorted(len(row["text"]) for row in docs)
         times.sort()
+        baseline_docs = [
+            dict(
+                row,
+                entities=[
+                    dict(e, label=e.get("baseline_label", e["label"])) for e in row["entities"]
+                ],
+            )
+            for row in docs
+        ]
+        no_model = [[] for _ in docs]
+        legacy_supported = compare(baseline_docs, no_model, 1, set(LABELS.values()))["rules"]
+        legacy_all = evaluate(baseline_docs, no_model, 1, detect_entities)
         reports[name] = {
             **metadata,
             "documents": len(docs),
@@ -142,9 +164,8 @@ def run(model_dir: Path, corpus: Path | None, external: bool, device: str) -> di
             "all_labels": compare(docs, predictions, threshold),
             "common_labels": compare(docs, predictions, threshold, COMMON),
             "expanded_labels": compare(docs, predictions, threshold, EXPANDED),
-            "original_rules_supported": compare(docs, predictions, threshold, set(LABELS.values()))[
-                "rules"
-            ]["micro"],
+            "original_rules_supported": legacy_supported["micro"],
+            "original_rules_all": legacy_all["micro"],
         }
     return {
         "revision": revision,

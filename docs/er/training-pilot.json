@@ -1,0 +1,1081 @@
+{
+  "device": "mps",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "seconds_this_run": 4.327860958001111,
+  "train_sequences": 2500,
+  "pilot": false,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.1412812564462518,
+      "validation_f1": 0.6802721088435374,
+      "mean_gradient_norm": 3.3394178766993026,
+      "threshold": 0.5
+    },
+    {
+      "epoch": 2,
+      "loss": 0.06161435747060913,
+      "validation_f1": 0.9364791288566243,
+      "mean_gradient_norm": 0.6660882128001768,
+      "threshold": 0.5
+    },
+    {
+      "epoch": 3,
+      "loss": 0.01622261412995168,
+      "validation_f1": 0.95,
+      "mean_gradient_norm": 0.17650529159869574,
+      "threshold": 0.5
+    },
+    {
+      "epoch": 4,
+      "loss": 0.011284539891115298,
+      "validation_f1": 0.9591474245115453,
+      "mean_gradient_norm": 0.10466730556910551,
+      "threshold": 0.5
+    }
+  ],
+  "config": {
+    "base": "distilbert/distilbert-base-multilingual-cased",
+    "base_revision": "45c032ab32cc946ad88a166f7cb282f58c753c2e",
+    "source_revision": "7a5350a495d6a91cb271cce6e8c903ab5b0bca25",
+    "seed": 42,
+    "length": 256,
+    "stride": 64,
+    "epochs": 4,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "batch": 8,
+    "accumulation": 4,
+    "stop_patience": 2
+  },
+  "corpus": {
+    "source": {
+      "dataset": "XOmar/VEILIX-BankBench",
+      "revision": "7a5350a495d6a91cb271cce6e8c903ab5b0bca25",
+      "license": "CC-BY-4.0",
+      "standard_manifest": "b01c0fcffd01c859116fae90c77cdf7a7e103c6da1126e0cb7dc5e759a431f54",
+      "challenge_manifest": "94948adc01ac8ce41a553bb425634a2169ab76e9a74effe42f87fb22a97ceb16",
+      "text_shards": {
+        "train": "de29e9f22f76b4853e18591f88d9c9500d11f20c567409ae8d1644fe7dd2cf19",
+        "validation": "5671431cf6898be7637cc1ff38bd73dd243754899becabc03ce9cc6e3983f73c",
+        "test": "8278eb08acbde91de2db3d34e9924cce812075e1b218cec2ffbcd90a847a3184"
+      },
+      "reference_inventory": null
+    },
+    "splits": {
+      "train": {
+        "documents": 2500,
+        "labels": {
+          "EMAIL": 655,
+          "FINANCIAL_AMOUNT": 294,
+          "ADDRESS": 285,
+          "UPI": 240,
+          "AADHAAR": 267,
+          "CUSTOMER_ID": 263,
+          "PERSON_NAME": 274,
+          "BANK_ACCOUNT": 281,
+          "DATE_OF_BIRTH": 275,
+          "PAN": 271,
+          "PHONE": 275,
+          "CARD": 276
+        },
+        "languages": {
+          "en": 635,
+          "te": 514,
+          "hi": 503,
+          "ml": 425,
+          "mixed": 423
+        },
+        "origins": {
+          "text_entities": 123,
+          "privacy_challenge_spans": 250,
+          "standard-relational": 2127
+        },
+        "sha256": "3c0572f35ca717812162588db4ce3fec7f50bac170740b24ea787c0d9a88d07a"
+      },
+      "validation": {
+        "documents": 250,
+        "labels": {
+          "EMAIL": 163,
+          "DATE_OF_BIRTH": 21,
+          "UPI": 11,
+          "PERSON_NAME": 18,
+          "AADHAAR": 10,
+          "PHONE": 7,
+          "FINANCIAL_AMOUNT": 14,
+          "PAN": 10,
+          "CUSTOMER_ID": 10,
+          "CARD": 7,
+          "BANK_ACCOUNT": 12,
+          "ADDRESS": 8
+        },
+        "languages": {
+          "hi": 156,
+          "en": 30,
+          "te": 27,
+          "ml": 19,
+          "mixed": 18
+        },
+        "origins": {
+          "text_entities": 123,
+          "privacy_challenge_spans": 30,
+          "standard-relational": 97
+        },
+        "sha256": "6dd09a56703a4ee30f1268daed82c704968648422df6e66d0f2330b15f1841af"
+      },
+      "test": {
+        "documents": 250,
+        "labels": {
+          "EMAIL": 166,
+          "BANK_ACCOUNT": 13,
+          "ADDRESS": 12,
+          "CARD": 14,
+          "DATE_OF_BIRTH": 14,
+          "FINANCIAL_AMOUNT": 8,
+          "PHONE": 10,
+          "PAN": 12,
+          "PERSON_NAME": 14,
+          "AADHAAR": 13,
+          "CUSTOMER_ID": 13,
+          "UPI": 5
+        },
+        "languages": {
+          "ml": 142,
+          "te": 25,
+          "en": 30,
+          "hi": 34,
+          "mixed": 19
+        },
+        "origins": {
+          "text_entities": 123,
+          "privacy_challenge_spans": 30,
+          "standard-relational": 97
+        },
+        "sha256": "d239bc7b249ee355abf5dbad6031ab620309f4f9dd6337c75bf19d42c0ebc1fa"
+      }
+    },
+    "labels": [
+      "PERSON_NAME",
+      "ADDRESS",
+      "EMAIL",
+      "PHONE",
+      "DATE_OF_BIRTH",
+      "AADHAAR",
+      "PAN",
+      "BANK_ACCOUNT",
+      "CARD",
+      "UPI",
+      "CUSTOMER_ID",
+      "FINANCIAL_AMOUNT"
+    ],
+    "seed": 42
+  },
+  "validation": {
+    "threshold": 0.5,
+    "metrics": {
+      "micro": {
+        "tp": 270,
+        "fp": 2,
+        "fn": 21,
+        "support": 291,
+        "precision": 0.9926470588235294,
+        "recall": 0.9278350515463918,
+        "f1": 0.9591474245115453,
+        "fnr": 0.07216494845360824
+      },
+      "macro": {
+        "precision": 0.9989775051124744,
+        "recall": 0.8996388807738501,
+        "f1": 0.9266879428229121
+      },
+      "classes": {
+        "AADHAAR": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "ADDRESS": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "BANK_ACCOUNT": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "support": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "CARD": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "CUSTOMER_ID": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 2,
+          "support": 10,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888,
+          "fnr": 0.2
+        },
+        "DATE_OF_BIRTH": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "support": 21,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "EMAIL": {
+          "tp": 161,
+          "fp": 2,
+          "fn": 2,
+          "support": 163,
+          "precision": 0.9877300613496932,
+          "recall": 0.9877300613496932,
+          "f1": 0.9877300613496932,
+          "fnr": 0.012269938650306749
+        },
+        "FINANCIAL_AMOUNT": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 3,
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.7857142857142857,
+          "f1": 0.88,
+          "fnr": 0.21428571428571427
+        },
+        "PAN": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "support": 10,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "PERSON_NAME": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 14,
+          "support": 18,
+          "precision": 1.0,
+          "recall": 0.2222222222222222,
+          "f1": 0.36363636363636365,
+          "fnr": 0.7777777777777778
+        },
+        "PHONE": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "UPI": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "support": 11,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        }
+      },
+      "languages": {
+        "hi": {
+          "tp": 157,
+          "fp": 0,
+          "fn": 7,
+          "support": 164,
+          "precision": 1.0,
+          "recall": 0.9573170731707317,
+          "f1": 0.9781931464174455,
+          "fnr": 0.042682926829268296
+        },
+        "en": {
+          "tp": 28,
+          "fp": 0,
+          "fn": 3,
+          "support": 31,
+          "precision": 1.0,
+          "recall": 0.9032258064516129,
+          "f1": 0.9491525423728814,
+          "fnr": 0.0967741935483871
+        },
+        "te": {
+          "tp": 37,
+          "fp": 0,
+          "fn": 2,
+          "support": 39,
+          "precision": 1.0,
+          "recall": 0.9487179487179487,
+          "f1": 0.9736842105263158,
+          "fnr": 0.05128205128205128
+        },
+        "ml": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 3,
+          "support": 32,
+          "precision": 1.0,
+          "recall": 0.90625,
+          "f1": 0.9508196721311475,
+          "fnr": 0.09375
+        },
+        "mixed": {
+          "tp": 19,
+          "fp": 2,
+          "fn": 6,
+          "support": 25,
+          "precision": 0.9047619047619048,
+          "recall": 0.76,
+          "f1": 0.8260869565217391,
+          "fnr": 0.24
+        }
+      },
+      "boundary_errors": 2,
+      "negative_documents": 19,
+      "negative_documents_flagged": 0,
+      "span_confidence_bins": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "count": 3,
+          "confidence": 1.6808001399040222,
+          "correct": 3
+        },
+        {
+          "count": 1,
+          "confidence": 0.6651647090911865,
+          "correct": 0
+        },
+        {
+          "count": 7,
+          "confidence": 5.261201083660126,
+          "correct": 6
+        },
+        {
+          "count": 16,
+          "confidence": 13.760131776332855,
+          "correct": 16
+        },
+        {
+          "count": 245,
+          "confidence": 235.91646885871887,
+          "correct": 245
+        }
+      ]
+    },
+    "revision": "b2a1795e4855c03b2eab3da8579579e2653f4a245718bfe13e1a0567742a59e3"
+  },
+  "test": {
+    "rules": {
+      "micro": {
+        "tp": 166,
+        "fp": 5,
+        "fn": 128,
+        "support": 294,
+        "precision": 0.9707602339181286,
+        "recall": 0.564625850340136,
+        "f1": 0.7139784946236559,
+        "fnr": 0.43537414965986393
+      },
+      "macro": {
+        "precision": 0.08089668615984405,
+        "recall": 0.08333333333333333,
+        "f1": 0.0820969337289812
+      },
+      "classes": {
+        "AADHAAR": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "support": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "ADDRESS": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "support": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "BANK_ACCOUNT": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "support": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "CARD": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 14,
+          "support": 14,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "CUSTOMER_ID": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "support": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "DATE_OF_BIRTH": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 14,
+          "support": 14,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "EMAIL": {
+          "tp": 166,
+          "fp": 5,
+          "fn": 0,
+          "support": 166,
+          "precision": 0.9707602339181286,
+          "recall": 1.0,
+          "f1": 0.9851632047477745,
+          "fnr": 0.0
+        },
+        "FINANCIAL_AMOUNT": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "support": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "PAN": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "support": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "PERSON_NAME": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 14,
+          "support": 14,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "PHONE": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "support": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "UPI": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        }
+      },
+      "languages": {
+        "ml": {
+          "tp": 124,
+          "fp": 0,
+          "fn": 24,
+          "support": 148,
+          "precision": 1.0,
+          "recall": 0.8378378378378378,
+          "f1": 0.9117647058823529,
+          "fnr": 0.16216216216216217
+        },
+        "te": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 29,
+          "support": 38,
+          "precision": 0.9,
+          "recall": 0.23684210526315788,
+          "f1": 0.375,
+          "fnr": 0.7631578947368421
+        },
+        "en": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 12,
+          "support": 26,
+          "precision": 0.9333333333333333,
+          "recall": 0.5384615384615384,
+          "f1": 0.6829268292682927,
+          "fnr": 0.46153846153846156
+        },
+        "hi": {
+          "tp": 18,
+          "fp": 1,
+          "fn": 30,
+          "support": 48,
+          "precision": 0.9473684210526315,
+          "recall": 0.375,
+          "f1": 0.5373134328358209,
+          "fnr": 0.625
+        },
+        "mixed": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 33,
+          "support": 34,
+          "precision": 0.3333333333333333,
+          "recall": 0.029411764705882353,
+          "f1": 0.05405405405405406,
+          "fnr": 0.9705882352941176
+        }
+      },
+      "boundary_errors": 0,
+      "negative_documents": 23,
+      "negative_documents_flagged": 0,
+      "span_confidence_bins": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "model": {
+      "micro": {
+        "tp": 244,
+        "fp": 1,
+        "fn": 50,
+        "support": 294,
+        "precision": 0.9959183673469387,
+        "recall": 0.8299319727891157,
+        "f1": 0.9053803339517625,
+        "fnr": 0.17006802721088435
+      },
+      "macro": {
+        "precision": 0.8055555555555555,
+        "recall": 0.6548345396236962,
+        "f1": 0.7137024931590149
+      },
+      "classes": {
+        "AADHAAR": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "support": 13,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "ADDRESS": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 1,
+          "support": 12,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348,
+          "fnr": 0.08333333333333333
+        },
+        "BANK_ACCOUNT": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 3,
+          "support": 13,
+          "precision": 1.0,
+          "recall": 0.7692307692307693,
+          "f1": 0.8695652173913043,
+          "fnr": 0.23076923076923078
+        },
+        "CARD": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "CUSTOMER_ID": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "support": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "DATE_OF_BIRTH": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 6,
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273,
+          "fnr": 0.42857142857142855
+        },
+        "EMAIL": {
+          "tp": 159,
+          "fp": 0,
+          "fn": 7,
+          "support": 166,
+          "precision": 1.0,
+          "recall": 0.9578313253012049,
+          "f1": 0.9784615384615385,
+          "fnr": 0.04216867469879518
+        },
+        "FINANCIAL_AMOUNT": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "support": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "PAN": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "support": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "PERSON_NAME": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 5,
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.6428571428571429,
+          "f1": 0.782608695652174,
+          "fnr": 0.35714285714285715
+        },
+        "PHONE": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 4,
+          "support": 10,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "fnr": 0.4
+        },
+        "UPI": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "support": 5,
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "fnr": 0.6
+        }
+      },
+      "languages": {
+        "ml": {
+          "tp": 134,
+          "fp": 0,
+          "fn": 14,
+          "support": 148,
+          "precision": 1.0,
+          "recall": 0.9054054054054054,
+          "f1": 0.950354609929078,
+          "fnr": 0.0945945945945946
+        },
+        "te": {
+          "tp": 22,
+          "fp": 0,
+          "fn": 16,
+          "support": 38,
+          "precision": 1.0,
+          "recall": 0.5789473684210527,
+          "f1": 0.7333333333333333,
+          "fnr": 0.42105263157894735
+        },
+        "en": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 3,
+          "support": 26,
+          "precision": 1.0,
+          "recall": 0.8846153846153846,
+          "f1": 0.9387755102040817,
+          "fnr": 0.11538461538461539
+        },
+        "hi": {
+          "tp": 38,
+          "fp": 0,
+          "fn": 10,
+          "support": 48,
+          "precision": 1.0,
+          "recall": 0.7916666666666666,
+          "f1": 0.8837209302325582,
+          "fnr": 0.20833333333333334
+        },
+        "mixed": {
+          "tp": 27,
+          "fp": 1,
+          "fn": 7,
+          "support": 34,
+          "precision": 0.9642857142857143,
+          "recall": 0.7941176470588235,
+          "f1": 0.8709677419354839,
+          "fnr": 0.20588235294117646
+        }
+      },
+      "boundary_errors": 1,
+      "negative_documents": 23,
+      "negative_documents_flagged": 0,
+      "span_confidence_bins": [
+        {},
+        {},
+        {},
+        {
+          "count": 1,
+          "confidence": 0.3609246611595154,
+          "correct": 1
+        },
+        {
+          "count": 3,
+          "confidence": 1.3558999001979828,
+          "correct": 3
+        },
+        {
+          "count": 9,
+          "confidence": 5.129358887672424,
+          "correct": 9
+        },
+        {
+          "count": 7,
+          "confidence": 4.758924961090088,
+          "correct": 7
+        },
+        {
+          "count": 20,
+          "confidence": 14.98921424150467,
+          "correct": 19
+        },
+        {
+          "count": 36,
+          "confidence": 30.651823818683624,
+          "correct": 36
+        },
+        {
+          "count": 173,
+          "confidence": 167.68884205818176,
+          "correct": 173
+        }
+      ]
+    },
+    "hybrid": {
+      "micro": {
+        "tp": 249,
+        "fp": 5,
+        "fn": 45,
+        "support": 294,
+        "precision": 0.9803149606299213,
+        "recall": 0.8469387755102041,
+        "f1": 0.9087591240875912,
+        "fnr": 0.15306122448979592
+      },
+      "macro": {
+        "precision": 0.7475633528265107,
+        "recall": 0.6250152625152625,
+        "f1": 0.6725942986828679
+      },
+      "classes": {
+        "AADHAAR": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "support": 13,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "ADDRESS": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 1,
+          "support": 12,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348,
+          "fnr": 0.08333333333333333
+        },
+        "BANK_ACCOUNT": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 3,
+          "support": 13,
+          "precision": 1.0,
+          "recall": 0.7692307692307693,
+          "f1": 0.8695652173913043,
+          "fnr": 0.23076923076923078
+        },
+        "CARD": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "CUSTOMER_ID": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "support": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "DATE_OF_BIRTH": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 6,
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "f1": 0.7272727272727273,
+          "fnr": 0.42857142857142855
+        },
+        "EMAIL": {
+          "tp": 166,
+          "fp": 5,
+          "fn": 0,
+          "support": 166,
+          "precision": 0.9707602339181286,
+          "recall": 1.0,
+          "f1": 0.9851632047477745,
+          "fnr": 0.0
+        },
+        "FINANCIAL_AMOUNT": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "support": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        },
+        "PAN": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "support": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "PERSON_NAME": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 5,
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.6428571428571429,
+          "f1": 0.782608695652174,
+          "fnr": 0.35714285714285715
+        },
+        "PHONE": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 4,
+          "support": 10,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "fnr": 0.4
+        },
+        "UPI": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "support": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fnr": 1.0
+        }
+      },
+      "languages": {
+        "ml": {
+          "tp": 138,
+          "fp": 0,
+          "fn": 10,
+          "support": 148,
+          "precision": 1.0,
+          "recall": 0.9324324324324325,
+          "f1": 0.965034965034965,
+          "fnr": 0.06756756756756757
+        },
+        "te": {
+          "tp": 24,
+          "fp": 1,
+          "fn": 14,
+          "support": 38,
+          "precision": 0.96,
+          "recall": 0.631578947368421,
+          "f1": 0.7619047619047619,
+          "fnr": 0.3684210526315789
+        },
+        "en": {
+          "tp": 24,
+          "fp": 1,
+          "fn": 2,
+          "support": 26,
+          "precision": 0.96,
+          "recall": 0.9230769230769231,
+          "f1": 0.9411764705882353,
+          "fnr": 0.07692307692307693
+        },
+        "hi": {
+          "tp": 37,
+          "fp": 1,
+          "fn": 11,
+          "support": 48,
+          "precision": 0.9736842105263158,
+          "recall": 0.7708333333333334,
+          "f1": 0.8604651162790697,
+          "fnr": 0.22916666666666666
+        },
+        "mixed": {
+          "tp": 26,
+          "fp": 2,
+          "fn": 8,
+          "support": 34,
+          "precision": 0.9285714285714286,
+          "recall": 0.7647058823529411,
+          "f1": 0.8387096774193549,
+          "fnr": 0.23529411764705882
+        }
+      },
+      "boundary_errors": 0,
+      "negative_documents": 23,
+      "negative_documents_flagged": 0,
+      "span_confidence_bins": [
+        {},
+        {},
+        {},
+        {
+          "count": 1,
+          "confidence": 0.3609246611595154,
+          "correct": 1
+        },
+        {
+          "count": 3,
+          "confidence": 1.3558999001979828,
+          "correct": 3
+        },
+        {
+          "count": 9,
+          "confidence": 5.129358887672424,
+          "correct": 9
+        },
+        {
+          "count": 7,
+          "confidence": 4.758924961090088,
+          "correct": 7
+        },
+        {
+          "count": 20,
+          "confidence": 14.98921424150467,
+          "correct": 19
+        },
+        {
+          "count": 36,
+          "confidence": 30.651823818683624,
+          "correct": 36
+        },
+        {
+          "count": 173,
+          "confidence": 167.68884205818176,
+          "correct": 173
+        }
+      ]
+    }
+  }
+}

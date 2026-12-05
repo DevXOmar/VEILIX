@@ -68,6 +68,22 @@ SCOPED = {"customers": "id", "accounts": "customer_id"}
 
 
 def decide(policy: Policy, principal: Principal, source: str, entry: Classification) -> Permission:
+    if entry.rule_tags is None:
+        return deterministic_permission(policy, principal, source, entry)
+    base = deterministic_permission(
+        policy, principal, source, entry.model_copy(update={"tags": entry.rule_tags})
+    )
+    return Permission(
+        action=Action.DENY if base.action == Action.DENY else Action.REDACT,
+        computation=tuple(
+            operation for operation in base.computation if operation == Operation.PROJECT
+        ),
+    )
+
+
+def deterministic_permission(
+    policy: Policy, principal: Principal, source: str, entry: Classification
+) -> Permission:
     role, kind, tags = principal.role, entry.kind, entry.tags
     if source not in principal.sources or (entry.table == "kyc" and role != Role.AUDITOR):
         return Permission(action=Action.DENY, computation=())

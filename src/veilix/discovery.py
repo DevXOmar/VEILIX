@@ -7,6 +7,7 @@ from typing import Literal
 from veilix.db.models import Column
 from veilix.db.source import Scalar, SourceSnapshot
 from veilix.domain import Kind, Model, Tag
+from veilix.er.runtime import Recognizer
 
 VERSION = "rules-1"
 type Ablation = Literal["schema", "regex", "checksum", "regex-only"]
@@ -123,12 +124,21 @@ class Classification(Model):
     nulls: int
     review: bool = False
     provenance: tuple[str, ...] = ()
+    rule_tags: tuple[Tag, ...] | None = None
+
+
+class ContextProfile(Model):
+    mode: Literal["rules", "hybrid"] = "rules"
+    revision: str | None = None
+    threshold: float = 0.8
+    evidence_version: str = "context-1"
 
 
 class Catalogue(Model):
     source: str
     schema_version: str
     detector_version: str = VERSION
+    context: ContextProfile = ContextProfile()
     revision: int = 0
     columns: tuple[Classification, ...]
     relationships: tuple[Relationship, ...] = ()
@@ -291,6 +301,8 @@ def profile(
     ablation: Ablation = "checksum",
     *,
     relationship_key: bytes | None = None,
+    context: ContextProfile | None = None,
+    recognizer: Recognizer | None = None,
 ) -> Catalogue:
     schema = snapshot.schema()
     entries = []
@@ -315,5 +327,17 @@ def profile(
     if relationship_key is not None:
         from veilix.relationships import enrich
 
-        return enrich(schema, catalogue, samples, relationship_key)
+        catalogue = enrich(schema, catalogue, samples, relationship_key)
+    if context is not None and context.mode == "hybrid":
+        if recognizer is None:
+            raise ValueError("hybrid discovery requires a recognizer")
+        from veilix.er.context import annotate
+
+        text_columns = {
+            (table.name, column.name)
+            for table in schema.tables
+            for column in table.columns
+            if column.family == "text"
+        }
+        catalogue = annotate(catalogue, samples, context, recognizer, text_columns)
     return catalogue

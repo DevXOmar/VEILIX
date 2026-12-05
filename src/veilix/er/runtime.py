@@ -17,13 +17,17 @@ class Recognizer(Protocol):
     def predict(self, documents: list[str]) -> list[list[Prediction]]: ...
 
 
-def predict_windows(tokenizer, model, documents: list[str], device, length=256, stride=64):
-    torch = import_module("torch")
-
+def validate_inputs(documents: list[str]) -> None:
     if len(documents) > MAX_DOCUMENTS or any(
         not isinstance(text, str) or len(text) > MAX_CHARS for text in documents
     ):
         raise ValueError("contextual input exceeds limits")
+
+
+def predict_windows(tokenizer, model, documents: list[str], device, length=256, stride=64):
+    torch = import_module("torch")
+
+    validate_inputs(documents)
     if not documents:
         return []
     data = tokenizer(
@@ -82,11 +86,9 @@ class LocalRecognizer:
 
         if artifact_revision(self.location) != self.revision:
             raise ValueError("contextual artifact revision mismatch")
-        tokenizer = transformers.AutoTokenizer.from_pretrained(
-            self.location,
-            use_fast=True,
-            local_files_only=True,
-            trust_remote_code=False,
+        # The serialized tokenizer captures normalization and offsets. Use only pinned files.
+        tokenizer = transformers.PreTrainedTokenizerFast(
+            tokenizer_file=str(self.location / "tokenizer.json"), pad_token="[PAD]"
         )
         model = transformers.AutoModelForTokenClassification.from_pretrained(
             self.location,
@@ -96,11 +98,14 @@ class LocalRecognizer:
             trust_remote_code=False,
         ).eval()
         mapping = model.config.id2label
-        if tokenizer is None or not tokenizer.is_fast or mapping != dict(enumerate(LABELS)):
+        if not tokenizer.is_fast or mapping != dict(enumerate(LABELS)):
             raise ValueError("incompatible contextual model")
         return tokenizer, model
 
     def predict(self, documents: list[str]) -> list[list[Prediction]]:
+        validate_inputs(documents)
+        if not documents:
+            return []
         with self._lock:
             if self.state == "unavailable":
                 raise RuntimeError("contextual detector unavailable")
