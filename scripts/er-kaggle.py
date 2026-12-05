@@ -4,6 +4,7 @@ import argparse
 import base64
 import io
 import json
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -28,6 +29,23 @@ def main() -> None:
     parser.add_argument("--kernel", required=True, help="Kaggle owner/slug")
     parser.add_argument("--documents", type=int, default=120_000)
     args = parser.parse_args()
+    versions = {
+        pkg["name"]: pkg["version"]
+        for pkg in tomllib.loads((ROOT / "uv.lock").read_text())["package"]
+    }
+    requirements = [
+        f"{package}=={versions[package]}"
+        for package in (
+            "accelerate",
+            "datasets",
+            "huggingface-hub",
+            "pyarrow",
+            "pydantic-settings",
+            "safetensors",
+            "sqlalchemy",
+            "transformers",
+        )
+    ]
     payload = io.BytesIO()
     with zipfile.ZipFile(payload, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for path in (
@@ -55,8 +73,7 @@ print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))
 def run(*args):
     subprocess.run([sys.executable, *args], check=True)
 
-run('-m', 'pip', 'install', '--quiet', 'transformers==5.26.0', 'accelerate>=1.10,<2',
-    'safetensors', 'datasets>=4,<6', 'sqlalchemy>=2,<3', 'pydantic-settings>=2,<3')
+run('-m', 'pip', 'install', '--quiet', *{requirements!r})
 corpus = 'corpus'
 if not Path(corpus, 'manifest.json').exists():
     run('-m', 'veilix.er.prepare', '--download', '--bank', 'source', '--output', corpus,
@@ -64,8 +81,8 @@ if not Path(corpus, 'manifest.json').exists():
 # To resume, mount the saved run and copy its best/ and resume/ directories here.
 args = ['--resume'] if Path('checkpoint/resume/run.json').exists() else []
 run('-m', 'veilix.er.train', corpus, 'checkpoint', '--require-cuda', *args)
-run('-m', 'veilix.er.evaluate', 'checkpoint/best', '--external', '--device', 'cuda',
-    '--output', 'checkpoint/external.json')
+run('-m', 'veilix.er.evaluate', 'checkpoint/best', '--corpus', corpus,
+    '--external', '--device', 'cuda', '--output', 'checkpoint/paired.json')
 """
     notebook = {
         "cells": [

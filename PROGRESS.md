@@ -79,3 +79,9 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Generated 120,000 token-labelled synthetic documents from pinned BankBench sources, including 9,000 challenge documents with verified text spans. The tracked manifest records split membership, counts, class coverage and digests.
 - Ran the first frozen-encoder Mac MPS pilot through checkpoint selection and held-out scoring. Corrected an ambiguous negative template before building the main corpus.
 - Submitted private Kaggle version 1 for one T4. Hugging Face release status remains gated by evaluation and corpus review.
+
+## VEILIX-ER pilot evaluation
+
+- Completed four all-layer DistilBERT epochs on MPS with 2,500 training documents. Held-out BankBench-ER exact-span F1 was 0.714 for rules, 0.905 for the model and 0.909 for the hybrid.
+- Reproduced both external rules baselines on pinned public evaluation samples. Hybrid F1 decreased on IndiaPII-Bench, and four-class structured macro F1 also decreased. The publication gate rejected the pilot.
+- The main corpus regenerated with identical manifests and all 120,000 documents aligned successfully with the pinned tokenizer. Kaggle accepted private notebook version 1 and was still queued when checked.

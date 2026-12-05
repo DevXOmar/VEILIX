@@ -32,3 +32,13 @@ kaggle kernels push -p artifacts/er-kaggle --accelerator NvidiaTeslaT4 -t 10800
 ```
 
 Enable Internet for pinned public downloads. The notebook checks CUDA, selects one GPU and stages output under `/kaggle/working/veilix-er/checkpoint`. To resume locally on the same hardware profile, restore the previous output including `best/` and `resume/` and repeat the training command with `--resume`. On Kaggle, mount the saved run and copy these directories into the working tree before running the training cell. Dataset data, cached downloads and weights stay under ignored directories.
+
+## Recorded results and promotion
+
+The [pilot report](evaluation.md) covers the all-layer MPS run and compares deterministic, model-only and hybrid detection. To run the publication checks against a full checkpoint, keep `best/`, `evaluation.json`, `paired.json` and `discovery.json` in the same run directory. Generate `discovery.json` with `scripts/er-evaluate-discovery.py`.
+
+```sh
+uv run --locked --group er python -m veilix.er.publish artifacts/er-run
+```
+
+A qualifying run can use the same command with `--publish --token-name NAME` to stage a private model under the authenticated XOmar account, verify its pinned weights by downloading and running it, then check anonymous access. The pilot's gate checks failed. A private staging failure leaves the repository private for explicit reconciliation. The derived corpus stays local pending separate language, privacy and licensing review.
