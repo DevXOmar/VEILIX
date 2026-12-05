@@ -30,12 +30,14 @@ bankbench:
 	uv run --locked veilix dataset generate standard --provenance docs/bankbench/sources.json
 	uv run --locked veilix dataset generate large --provenance docs/bankbench/sources.json
 	uv run --locked veilix dataset generate stress --provenance docs/bankbench/sources.json
+	uv run --locked python scripts/veilix_privacy_challenge.py generate
 
 bankbench-verify:
 	uv run --locked veilix dataset verify smoke --reproducible
 	uv run --locked veilix dataset verify standard --reproducible
 	uv run --locked veilix dataset verify large --reproducible
 	uv run --locked veilix dataset verify stress --reproducible
+	uv run --locked python scripts/veilix_privacy_challenge.py verify
 
 evaluate:
 	bash scripts/evaluate.sh

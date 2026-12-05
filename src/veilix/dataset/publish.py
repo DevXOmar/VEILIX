@@ -2,45 +2,25 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
-import pyarrow.parquet as pq
-from datasets import load_dataset
 from huggingface_hub import HfApi, get_token, hf_hub_download
 from huggingface_hub.utils import get_stored_tokens
 
-from veilix.dataset.generator import EDITIONS, SPLITS, TABLES
-from veilix.dataset.release import sha, supplement, verify
+from veilix.dataset.generator import EDITIONS, TABLES
+from veilix.dataset.inventory import inventory, resolve_mappings
+from veilix.dataset.release import sha, verify
 from veilix.domain import Error
 
 REPO = "XOmar/VEILIX-BankBench"
 MARKER = "VEILIX BankBench original synthetic release"
 
 
-def configurations(editions: list[str]) -> dict[str, dict[str, str]]:
-    configs = {
-        f"{edition}_{table}": {
-            split: f"editions/{edition}/{table}/{split}/*.parquet" for split in SPLITS
-        }
-        for edition in editions
-        for table in TABLES
-    }
-    configs.update(
-        {
-            "column_labels": {"train": "labels/columns.parquet"},
-            "relationship_labels": {"train": "labels/relationships.parquet"},
-            "query_policy": {"train": "labels/query_policy.parquet"},
-            "policy_evaluation": {"train": "labels/policy_evaluation.parquet"},
-            "text_entities": {split: f"labels/text/{split}.parquet" for split in SPLITS},
-            "relational_challenges": {
-                split: f"labels/relational/{split}.parquet" for split in SPLITS
-            },
-        }
-    )
-    return configs
-
-
-def dataset_card(editions: list[str], reports: list[dict], supplementary: dict[str, int]) -> str:
+def dataset_card(
+    editions: list[str],
+    reports: list[dict],
+    supplementary: dict[str, int],
+    mappings: dict[tuple[str, str], list[str]],
+) -> str:
     lines = [
         "---",
         "license: cc-by-4.0",
@@ -50,14 +30,16 @@ def dataset_card(editions: list[str], reports: list[dict], supplementary: dict[s
         "- banking",
         "configs:",
     ]
-    configs = configurations(editions)
+    configs: dict[str, dict[str, list[str]]] = {}
+    for (config, split), paths in mappings.items():
+        configs.setdefault(config, {})[split] = paths
     for config, files in configs.items():
         lines.append(f"- config_name: {config}")
         if config == "standard_transactions":
             lines.append("  default: true")
         lines.append("  data_files:")
         for split, path in files.items():
-            lines.extend([f"  - split: {split}", f'    path: "{path}"'])
+            lines.extend([f"  - split: {split}", f"    path: {json.dumps(path)}"])
     lines.extend(
         [
             "---",
@@ -183,114 +165,104 @@ def file_matches(local: Path, sibling) -> bool:
     return sibling.blob_id == digest.hexdigest()
 
 
-def publish(root: Path, make_public: bool = False) -> dict:
+def changed_files(files, siblings) -> list[str]:
+    return [name for name, local in files.items() if not file_matches(local, siblings.get(name))]
+
+
+def publish(root: Path, make_public: bool = False, *, extension: Path | None = None) -> dict:
+    from huggingface_hub import CommitOperationAdd
+
     if os.getenv("HF_DATASET_REPO", REPO).casefold() != REPO.casefold():
         raise ValueError("use the canonical BankBench repository")
+    local = inventory(root, extension or root.parent / "privacy-challenge-extension")
     api = publication_api()
-    existing = api.dataset_info(REPO, files_metadata=True)
-    if not existing.sha:
-        raise ValueError("missing current Hub revision")
-    remote_card = Path(hf_hub_download(REPO, "README.md", repo_type="dataset", token=api.token))
-    if MARKER not in remote_card.read_text():
-        raise ValueError("refusing to update an unrelated repository")
-    editions = list(EDITIONS)
-    reports = [verify(root, edition, reproducible=True) for edition in editions]
-    with TemporaryDirectory(prefix="bankbench-supplements-") as directory:
-        generated = Path(directory)
-        supplement(generated)
-        for source in generated.rglob("*"):
-            if source.is_file():
-                target = root / source.relative_to(generated)
-                if not target.exists() or sha(target) != sha(source):
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(source.read_bytes())
-    configs = configurations(editions)
-    supplementary = {
-        name: sum(pq.ParquetFile(root / path).metadata.num_rows for path in splits.values())
-        for name, splits in configs.items()
-        if name not in {f"{edition}_{table}" for edition in editions for table in TABLES}
-    }
-    card_path = root / "README.md"
-    card_path.write_text(
-        dataset_card(editions, reports, supplementary).replace("REPLACE_REPO", REPO)
-    )
-    paths = ["README.md", "dictionary.json", "sources.json", "sqlite.sql", "postgresql.sql"]
-    for edition in editions:
-        manifest = f"manifest-{edition}.json"
-        paths.append(manifest)
-        paths.extend(item["path"] for item in json.loads((root / manifest).read_text())["shards"])
-    paths.extend(path for name in supplementary for path in configs[name].values())
-    current = {s.rfilename: s for s in existing.siblings or []}
-    if set(current) - set(paths) - {".gitattributes"}:
-        raise ValueError("unexpected remote files require review")
-    changed = [path for path in paths if not file_matches(root / path, current.get(path))]
-    if changed:
-        branch = f"bankbench-stage-{existing.sha[:12]}"
-        api.create_branch(
-            REPO, repo_type="dataset", branch=branch, revision=existing.sha, exist_ok=True
-        )
-        stage = api.dataset_info(REPO, revision=branch, files_metadata=True)
-        staged = {s.rfilename: s for s in stage.siblings or []}
-        pending = [path for path in changed if not file_matches(root / path, staged.get(path))]
-        if pending:
-            api.upload_folder(
-                repo_id=REPO,
-                folder_path=root,
-                repo_type="dataset",
-                revision=branch,
-                allow_patterns=pending,
-                commit_message="Stage complete BankBench release",
-            )
-        stage = api.dataset_info(REPO, revision=branch, files_metadata=True)
-        inventory = {s.rfilename: s for s in stage.siblings or []}
-        if set(paths) != set(inventory) - {".gitattributes"} or any(
-            not file_matches(root / path, inventory[path]) for path in paths
-        ):
-            raise ValueError("staged inventory verification failed")
-        for config, splits in configs.items():
-            streamed = load_dataset(
-                REPO,
-                config,
-                revision=stage.sha,
-                streaming=True,
-                token=api.token,
-            )
-            if set(streamed) != set(splits):
-                raise ValueError(f"staged splits differ for {config}")
-            for split in splits:
-                next(iter(streamed[split]))
-        if not make_public:
-            return {
-                "repo": REPO,
-                "revision": stage.sha,
-                "branch": branch,
-                "promoted": False,
-                "verified": True,
-                "files": len(paths),
-                "editions": editions,
-            }
-        api.upload_folder(
-            repo_id=REPO,
-            folder_path=root,
+    before = api.dataset_info(REPO, files_metadata=True)
+    if not before.sha:
+        raise ValueError("missing Hub revision")
+    card = Path(
+        hf_hub_download(
+            REPO,
+            "README.md",
             repo_type="dataset",
-            parent_commit=existing.sha,
-            allow_patterns=changed,
-            commit_message="Complete and verify BankBench dataset",
+            revision=before.sha,
+            token=api.token,
         )
-    if make_public and existing.private:
-        api.update_repo_settings(REPO, repo_type="dataset", private=False)
-    remote = api.dataset_info(REPO, files_metadata=True, token=False if make_public else api.token)
-    inventory = {s.rfilename: s for s in remote.siblings or []}
-    checked = set(paths) == set(inventory) - {".gitattributes"} and all(
-        file_matches(root / path, inventory[path]) for path in paths
     )
-    if make_public and (remote.private or not checked):
-        raise ValueError("public inventory verification failed")
+    if MARKER not in card.read_text():
+        raise ValueError("unrelated Hub repository")
+    remote = {f.rfilename: f for f in before.siblings or []}
+    parquet = {path for path in local.files if path.endswith(".parquet")}
+    try:
+        mappings_ok = (
+            resolve_mappings((before.card_data or {}).get("configs", []), parquet) == local.mappings
+        )
+    except (ValueError, KeyError, AttributeError):
+        mappings_ok = False
+    if set(remote) - local.files.keys() - {"README.md", ".gitattributes"}:
+        raise ValueError("unexpected remote files require review")
+    changes = changed_files(local.files, remote)
+    if not changes and mappings_ok:
+        return {
+            "repo": REPO,
+            "revision": before.sha,
+            "changed": False,
+            "public": not before.private,
+        }
+    reports = [verify(root, edition, reproducible=True) for edition in EDITIONS]
+    supplementary: dict[str, int] = {}
+    for (config, _), count in local.counts.items():
+        if not any(config.startswith(edition + "_") for edition in EDITIONS):
+            supplementary[config] = supplementary.get(config, 0) + count
+    updates: dict[str, Path | bytes] = {name: local.files[name] for name in changes}
+    if not mappings_ok:
+        body = dataset_card(list(EDITIONS), reports, supplementary, local.mappings)
+        updates["README.md"] = body.replace("REPLACE_REPO", REPO).encode()
+    branch = f"bankbench-stage-{before.sha[:12]}"
+    api.create_branch(REPO, repo_type="dataset", branch=branch, revision=before.sha, exist_ok=True)
+
+    def apply(revision: str, parent: str | None):
+        return api.create_commit(
+            REPO,
+            repo_type="dataset",
+            revision=revision,
+            parent_commit=parent,
+            operations=[
+                CommitOperationAdd(path_in_repo=name, path_or_fileobj=value)
+                for name, value in updates.items()
+            ],
+            commit_message="Reconcile BankBench release artifacts",
+        )
+
+    staged = api.dataset_info(REPO, revision=branch, files_metadata=True)
+    staged_files = {f.rfilename: f for f in staged.siblings or []}
+    if changed_files(local.files, staged_files) or (
+        not mappings_ok and staged_files["README.md"].blob_id == remote["README.md"].blob_id
+    ):
+        apply(branch, staged.sha)
+        staged = api.dataset_info(REPO, revision=branch, files_metadata=True)
+        staged_files = {f.rfilename: f for f in staged.siblings or []}
+    if (
+        changed_files(local.files, staged_files)
+        or resolve_mappings(
+            (staged.card_data or {}).get("configs", []),
+            parquet,
+        )
+        != local.mappings
+    ):
+        raise ValueError("staging verification failed")
+    if not make_public:
+        return {"repo": REPO, "revision": staged.sha, "branch": branch, "promoted": False}
+    apply("main", before.sha)
+    if before.private:
+        api.update_repo_settings(REPO, repo_type="dataset", private=False)
+    published = api.dataset_info(REPO, files_metadata=True, token=False)
+    if changed_files(local.files, {f.rfilename: f for f in published.siblings or []}) or (
+        resolve_mappings((published.card_data or {}).get("configs", []), parquet) != local.mappings
+    ):
+        raise ValueError("public release verification failed")
     return {
         "repo": REPO,
-        "revision": remote.sha,
-        "public": not remote.private,
-        "verified": checked,
-        "files": len(paths),
-        "editions": editions,
+        "revision": published.sha,
+        "changed": True,
+        "public": not published.private,
     }

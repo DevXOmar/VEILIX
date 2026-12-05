@@ -91,27 +91,106 @@ def test_bankbench_postgres_and_sqlite_parity(tmp_path: Path) -> None:
         engine.dispose()
 
 
-def test_hub_configuration_mappings() -> None:
-    from huggingface_hub import DatasetCard
-    from hypothesis import given
-    from hypothesis import strategies as st
+def test_release_mappings_reject_orphans_and_duplicate_patterns() -> None:
+    from veilix.dataset.inventory import resolve_mappings
 
-    from veilix.dataset.generator import EDITIONS, SPLITS, TABLES
-    from veilix.dataset.publish import configurations, dataset_card
+    shard = "labels/privacy_challenge/train/part-00000.parquet"
+    wildcard = "labels/privacy_challenge/train/*.parquet"
+    configs: list[dict] = [
+        {
+            "config_name": "privacy_challenge",
+            "data_files": [
+                {"split": "train", "path": wildcard},
+            ],
+        }
+    ]
+    assert resolve_mappings(configs, {shard}) == {("privacy_challenge", "train"): [shard]}
+    with pytest.raises(ValueError, match="unmapped"):
+        resolve_mappings(configs, {shard, "unrelated.parquet"})
+    configs[0]["data_files"] = [{"split": "train", "path": [wildcard, shard]}]
+    with pytest.raises(ValueError, match="duplicate"):
+        resolve_mappings(configs, {shard})
 
-    @given(st.permutations(tuple(EDITIONS)))
-    def check(ordered):
-        configs = configurations(ordered)
-        card = DatasetCard(dataset_card(ordered, [], {})).data
-        assert len(configs) == len(EDITIONS) * len(TABLES) + 6
-        assert [item["config_name"] for item in card.get("configs") if item.get("default")] == [
-            "standard_transactions"
-        ]
-        assert len({path for splits in configs.values() for path in splits.values()}) == sum(
-            len(splits) for splits in configs.values()
+
+def test_incomplete_viewer_keeps_physical_counts_separate() -> None:
+    from veilix.dataset.inventory import viewer_status
+
+    entry = {"config": "column_labels", "split": "train", "num_rows": 44}
+    pending = {"config": "privacy_challenge"}
+    response = {
+        "size": {
+            "size": {"dataset": {"num_rows": 44}, "splits": [entry]},
+            "pending": [pending],
+            "partial": False,
+        },
+        "splits": {"splits": [entry]},
+        "parquet": {"parquet_files": [entry]},
+        "is-valid": {"viewer": True},
+    }
+    status = viewer_status(
+        {("column_labels", "train"): 44, ("privacy_challenge", "train"): 80000},
+        response,
+        still_current=True,
+    )
+    assert status["indexed_rows"] == 44
+    assert status["missing_counts"] == [["privacy_challenge", "train"]]
+    assert not status["ready"]
+    expected = {("column_labels", "train"): 44}
+    response["size"]["pending"] = []
+    assert viewer_status(expected, response, still_current=True)["ready"]
+    assert not viewer_status(expected, response, still_current=False)["ready"]
+
+
+def test_unchanged_remote_files_are_not_queued(tmp_path: Path) -> None:
+    import hashlib
+    from types import SimpleNamespace
+
+    from veilix.dataset.publish import changed_files
+
+    local = tmp_path / "shard"
+    local.write_bytes(b"verified")
+    digest = hashlib.sha256(b"verified").hexdigest()
+    remote = SimpleNamespace(size=8, lfs=SimpleNamespace(sha256=digest))
+    files = {"verified.parquet": local}
+    assert changed_files(files, {"verified.parquet": remote}) == []
+    assert changed_files(files, {}) == ["verified.parquet"]
+
+
+def test_manifest_inventory_includes_extension(tmp_path: Path, monkeypatch) -> None:
+    import json
+
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from veilix.dataset import inventory
+    from veilix.dataset.release import sha
+
+    monkeypatch.setattr(inventory, "EDITIONS", {})
+    monkeypatch.setattr(inventory, "SUPPLEMENTS", {})
+    counts = dict.fromkeys(("train", "validation", "test"), 1)
+    entries = []
+    for split in counts:
+        path = tmp_path / split / "part-00000.parquet"
+        path.parent.mkdir()
+        pq.write_table(pa.table({"case_id": [split]}), path)
+        entries.append(
+            {
+                "split": split,
+                "path": path.relative_to(tmp_path).as_posix(),
+                "rows": 1,
+                "bytes": path.stat().st_size,
+                "sha256": sha(path),
+            }
         )
-        for edition in ordered:
-            for table in TABLES:
-                assert tuple(configs[f"{edition}_{table}"]) == SPLITS
-
-    check()
+    (tmp_path / "manifest.json").write_text(
+        json.dumps(
+            {
+                "shards": entries,
+                "counts": counts,
+                "total_rows": sum(counts.values()),
+            }
+        )
+    )
+    release = inventory.inventory(tmp_path / "base", tmp_path)
+    assert release.counts == {("privacy_challenge", split): 1 for split in counts}
+    assert len(release.mappings) == 3

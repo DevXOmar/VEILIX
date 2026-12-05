@@ -32,7 +32,9 @@ The original BankBench dataset is released under [CC BY 4.0](https://creativecom
 
 The canonical repository is [XOmar/VEILIX-BankBench](https://huggingface.co/datasets/XOmar/VEILIX-BankBench).
 
-The four manifests total 6,100,120 transactions and 6,901,564 relational rows. The benchmark configurations add 1,569 supplementary records, for 6,903,133 records across 373 Parquet files. The card defines 42 configurations and 118 configuration/split pairs.
+The four edition manifests total 6,100,120 transactions and 6,901,564 relational rows. The original supplementary configurations add 1,569 records. The privacy challenge adds 100,000 records, for **7,003,133 records across 383 Parquet files, 43 configurations and 121 configuration/split pairs**.
+
+The canonical and comparison repositories contain the same Parquet payloads. The canonical Viewer reported 6,200,000 indexed rows across four configurations, and the comparison Viewer reported 5,075,044 across three. Both listed all 121 splits. The size and Parquet endpoints explicitly reported pending configuration jobs, with zero failed jobs in the audit. The Viewer totals reflect indexed subsets. See [pinned audit and missing configurations](viewer-audit.json).
 
 ```python
 from datasets import load_dataset
@@ -42,10 +44,11 @@ stream = load_dataset(repo, "standard_transactions", split="train", streaming=Tr
 labels = load_dataset(repo, "column_labels", split="train")
 ```
 
-Authenticate as `XOmar` with repository write access before publishing. The publisher uses a staging branch and verifies its inventory and streams before promoting changed files. Existing matching shards are reused.
+Authenticate as `XOmar` with repository write access before publishing. The publisher uses a staging branch and verifies its inventory and mappings before promoting changed files. It leaves a complete release untouched during Viewer indexing. Existing matching shards are reused.
 
 ```sh
 uv run hf auth login
 uv run veilix dataset publish --folder data/bankbench --public
-uv run python scripts/verify-hf-bankbench.py
+uv run python scripts/verify-hf-bankbench.py --revision 7a5350a495d6a91cb271cce6e8c903ab5b0bca25
+# Add --require-viewer to make incomplete indexing exit with status 2.
 ```

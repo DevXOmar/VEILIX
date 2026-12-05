@@ -51,3 +51,10 @@ Next phase: evaluate the gateway and dataset, inspect the browser workflow and f
 - Ruff, ty and all 35 tests passed locally. Newman passed 49 requests and 84 assertions. Playwright verified the running dashboard and captured desktop and mobile screenshots.
 - Runtime container startup remains unverified because the local Docker daemon is unavailable. Hugging Face publication remains blocked by the read-only token.
 - The first release CI run built the image but raced Uvicorn startup. Compose now probes the API inside its container and CI waits for both services to report healthy before testing the host port.
+
+
+## BankBench Hub reconciliation
+
+- Verified 7,003,133 physical and mapped rows in 383 Parquet files for both pinned Hub revisions. The repositories differ only in their cards.
+- The canonical Viewer reported 6,200,000 indexed rows and 39 pending configurations. The comparison Viewer reported 5,075,044 indexed rows and 40 pending configurations. Both recognized 121 splits, with zero failed jobs in the audit.
+- Integrated the privacy challenge into the release inventory and separated physical, streaming, and Viewer checks. The publisher leaves matching remote files and mappings untouched.
