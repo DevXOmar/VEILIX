@@ -2,6 +2,8 @@
 
 VEILIX is a relationship-aware SQL privacy gateway for ZENITH 2K26 BFSI-01, built by Perhaps.v4.
 
+**Dataset:** [VEILIX-BankBench on Hugging Face](https://huggingface.co/datasets/XOmar/VEILIX-BankBench)
+
 ## Local development
 
 Install Python 3.12 and uv. From the repository root, sync the locked dependencies and install VEILIX into the project's `.venv`.
